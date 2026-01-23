@@ -23,7 +23,7 @@ const projects = [
   {
     title: 'Chess',
     description: 'Semester 2 End of Term project featuring a fully functional chess game with move validation and game logic.',
-    link: '#',
+    link: 'https://github.com/Ali-Yousaf/chess',
     tags: ['C++', 'SFML']
   },
   {
