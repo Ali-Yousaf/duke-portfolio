@@ -22,7 +22,7 @@ function scrollToSection(id) {
 const projects = [
   {
     title: 'Chess',
-    description: 'Semester 2 End of Term project featuring a fully functional chess game with move validation and game logic.',
+    description: 'Semester 2 End of Term project featuring a fully functional chess game with move validation and complete game logic.',
     link: 'https://github.com/Ali-Yousaf/chess',
     tags: ['C++', 'SFML']
   },
@@ -61,6 +61,27 @@ const projects = [
     description: 'Real-time multiplayer implementation with networking, matchmaking, and smooth player interactions.',
     link: 'https://monsterduke.itch.io/tictactoe',
     tags: ['Unity', 'Multiplayer', 'Networking']
+  },
+
+  // 🔥 NEW PROJECTS 🔥
+
+  {
+    title: 'Flappy Bird (But Better)',
+    description: 'A modern take on the classic Flappy Bird with improved mechanics, upgrades, power-ups, and smoother gameplay feel.',
+    link: 'https://monsterduke.itch.io/', // replace with exact link if you want
+    tags: ['Unity', '2D']
+  },
+  {
+    title: 'Rocket League Auto Chat Plugin',
+    description: 'A custom Rocket League plugin that automatically sends “What a save!” in chat whenever a goal is scored.',
+    link: 'https://github.com/Ali-Yousaf/', // replace with plugin repo if public
+    tags: ['C++']
+  },
+  {
+    title: 'Pixelated UI Button Pack',
+    description: 'A pixel-art UI pack featuring Play, Pause, and Arrow buttons with four color variants, designed for indie and retro-style games.',
+    link: 'https://monsterduke.itch.io/', // replace with asset page if uploaded
+    tags: ['UI Design', '2D']
   }
 ];
 
