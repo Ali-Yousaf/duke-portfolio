@@ -152,58 +152,62 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 const skillsGrid = document.getElementById('skills-grid');
 
 const skillIcons = {
-  'Unity': techIcons['Unity'],
-  'C#': techIcons['C#'],
-  'C++': techIcons['C++'],
+  'Unity': '🎮',
+  'C# / C++': '💻',
   'Gameplay Systems': '🧩',
-  'UI/UX': techIcons['UI Design'],
-  'Networking': techIcons['Networking'],
+  'AI / FSMs': '🤖',
+  'Physics & Animation': '⚛️',
+  'UI / UX': '✨',
+  '2D / 3D Games': '📐',
+  'Shader Graph / VFX (basic)': '🌈',
   'Git': '⎇',
-  'Figma': techIcons['Figma'],
-  'Blender': '⬡',
-  'Optimization': '⚡'
+  'Aseprite': '🟪',
+  'Blender (Low Poly)': '⬡',
+  'Basics of Multiplayer': '🌐',
+  'Python (basic)': '🐍'
 };
+
 
 const skillCategories = [
   {
-    title: 'Game Dev',
-    subtitle: 'Unity + gameplay-focused engineering',
-    tags: ['Gameplay', 'Systems', 'Iteration'],
+    title: 'Game Development',
+    subtitle: 'Core gameplay engineering',
     skills: [
-      { name: 'Unity', level: 90, levelLabel: 'Advanced' },
-      { name: 'Gameplay Systems', level: 85, levelLabel: 'Advanced' },
-      { name: 'Optimization', level: 72, levelLabel: 'Intermediate' }
+      { name: 'Unity', tier: 'Expert' },
+      { name: 'Gameplay Systems', tier: 'Advanced' },
+      { name: 'AI / FSMs', tier: 'Intermediate' },
+      { name: 'Physics & Animation', tier: 'Advanced' },
+      { name: '2D / 3D Games', tier: 'Advanced' },
+      { name: 'Shader Graph / VFX (basic)', tier: 'Basic' }
     ]
   },
   {
     title: 'Programming',
-    subtitle: 'Core languages and fundamentals',
-    tags: ['Clean Code', 'Debugging', 'Architecture'],
+    subtitle: 'Languages & architecture',
     skills: [
-      { name: 'C#', level: 88, levelLabel: 'Advanced' },
-      { name: 'C++', level: 80, levelLabel: 'Advanced' },
-      { name: 'Networking', level: 65, levelLabel: 'Intermediate' }
+      { name: 'C# / C++', tier: 'Advanced' },
+      { name: 'Python (basic)', tier: 'Basic' }
     ]
   },
   {
-    title: 'Design',
-    subtitle: 'UI and player-facing polish',
-    tags: ['UI', 'Prototyping', 'UX'],
+    title: 'Design & Tools',
+    subtitle: 'Production workflow',
     skills: [
-      { name: 'UI/UX', level: 78, levelLabel: 'Advanced' },
-      { name: 'Figma', level: 70, levelLabel: 'Intermediate' }
+      { name: 'UI / UX', tier: 'Intermediate' },
+      { name: 'Git', tier: 'Intermediate' },
+      { name: 'Aseprite', tier: 'Intermediate' },
+      { name: 'Blender (Low Poly)', tier: 'Intermediate' }
     ]
   },
   {
-    title: 'Tools',
-    subtitle: 'Workflow and production tooling',
-    tags: ['Version Control', 'Collaboration'],
+    title: 'Networking',
+    subtitle: 'Multiplayer fundamentals',
     skills: [
-      { name: 'Git', level: 75, levelLabel: 'Intermediate' },
-      { name: 'Blender', level: 55, levelLabel: 'Basic' }
+      { name: 'Basics of Multiplayer', tier: 'Intermediate' }
     ]
   }
 ];
+
 
 function renderSkills() {
   skillsGrid.innerHTML = '';
@@ -212,29 +216,18 @@ function renderSkills() {
     const group = document.createElement('div');
     group.className = 'skill-group';
 
-    const tagsHTML = (category.tags || [])
-      .map(t => `<span class="skill-tag">${t}</span>`)
-      .join('');
-
     const skillsHTML = category.skills
       .map(s => {
         const icon = skillIcons[s.name] || '•';
-        const level = Math.max(0, Math.min(100, Number(s.level) || 0));
-        const levelLabel = s.levelLabel || `${level}%`;
 
         return `
-          <li class="skill-item">
-            <div class="skill-row">
-              <div class="skill-left">
-                <span class="skill-icon" aria-hidden="true">${icon}</span>
-                <span class="skill-label" title="${s.name}">${s.name}</span>
-              </div>
-              <span class="skill-value">${levelLabel}</span>
-            </div>
-            <div class="skill-bar" role="progressbar" aria-label="${s.name} proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${level}">
-              <span class="skill-bar-fill" style="--level: ${level}%;"></span>
-            </div>
-          </li>
+          <div class="skill-chip">
+            <span class="skill-chip-icon">${icon}</span>
+            <span class="skill-chip-name">${s.name}</span>
+            <span class="skill-chip-tier tier-${s.tier.toLowerCase()}">
+              ${s.tier}
+            </span>
+          </div>
         `;
       })
       .join('');
@@ -242,13 +235,15 @@ function renderSkills() {
     group.innerHTML = `
       <div class="skill-group-title">${category.title}</div>
       <div class="skill-group-subtitle">${category.subtitle}</div>
-      <ul class="skill-list">${skillsHTML}</ul>
-      <div class="skill-tags" aria-hidden="true">${tagsHTML}</div>
+      <div class="skill-chip-wrapper">
+        ${skillsHTML}
+      </div>
     `;
 
     skillsGrid.appendChild(group);
   });
 }
+
 
 renderSkills();
 
