@@ -1,4 +1,57 @@
+// ========================
+// Custom Cursor
+// ========================
+const cursorDot = document.querySelector('.cursor-dot');
+const cursorRing = document.querySelector('.cursor-ring');
+
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursorDot.style.left = mouseX + 'px';
+  cursorDot.style.top = mouseY + 'px';
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// ========================
+// Smooth Scroll
+// ========================
+function scrollToSection(id) {
+  const element = document.getElementById(id);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// ========================
+// Scroll Reveal
+// ========================
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = (i * 0.05) + 's';
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+);
+
+// ========================
 // Tech Icons Mapping
+// ========================
 const techIcons = {
   'Unity': '🎮',
   'C++': '⚙️',
@@ -15,15 +68,9 @@ const techIcons = {
   'C#': '💻'
 };
 
-// Smooth scroll to section
-function scrollToSection(id) {
-  const element = document.getElementById(id);
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth' });
-  }
-}
-
+// ========================
 // Projects Data
+// ========================
 const projects = [
   {
     title: 'Chess',
@@ -54,6 +101,13 @@ const projects = [
     category: 'Tools'
   },
   {
+    title: 'Better Flappy Bird',
+    description: 'Modern take with upgrades and power-ups.',
+    link: 'https://monsterduke.itch.io/better-flappy-bird',
+    tags: ['Unity', '2D'],
+    category: 'Games'
+  },
+  {
     title: 'Box Collider 2D',
     description: 'Physics-based puzzle game exploring collision mechanics.',
     link: 'https://monsterduke.itch.io/box-collider-2d',
@@ -75,13 +129,6 @@ const projects = [
     category: 'Games'
   },
   {
-    title: 'Flappy Bird (But Better)',
-    description: 'Modern take with upgrades and power-ups.',
-    link: 'https://monsterduke.itch.io/',
-    tags: ['Unity', '2D'],
-    category: 'Games'
-  },
-  {
     title: 'Rocket League Auto Chat Plugin',
     description: 'Custom plugin that auto-sends chat messages.',
     link: 'https://github.com/Ali-Yousaf/',
@@ -97,22 +144,34 @@ const projects = [
   }
 ];
 
+// ========================
 // Render Projects
+// ========================
 const projectsGrid = document.getElementById('projects-grid');
 
 function renderProjects(category = 'All') {
   projectsGrid.innerHTML = '';
-  
-  const filteredProjects = category === 'All' 
-    ? projects 
-    : projects.filter(p => p.category === category);
 
-  filteredProjects.forEach(p => {
+  const playableProjects = ['Box Collider 2D', 'Dungeon Crawler', 'Tic Tac Toe (Multiplayer)', 'Better Flappy Bird'];
+
+  const filteredProjects = (category === 'All'
+    ? projects
+    : projects.filter(p => p.category === category))
+    .slice()
+    .sort((a, b) => {
+      const aPlayable = playableProjects.includes(a.title) ? 0 : 1;
+      const bPlayable = playableProjects.includes(b.title) ? 0 : 1;
+      return aPlayable - bPlayable;
+    });
+
+  filteredProjects.forEach((p, index) => {
     const card = document.createElement('div');
-    card.className = 'project-card';
-    
-    const playableProjects = ['Box Collider 2D', 'Dungeon Crawler', 'Tic Tac Toe (Multiplayer)'];
-    const buttonText = playableProjects.includes(p.title) ? 'Play Game' : 'View Project';
+    card.className = 'project-card fade-in';
+    card.style.animationDelay = (index * 0.07) + 's';
+
+    const playableProjects2 = playableProjects;
+    const isPlayable = playableProjects2.includes(p.title);
+    const buttonText = isPlayable ? '▶ Play Game' : '→ View Project';
 
     const tagsHTML = p.tags
       .map(t => `<span class="project-tag"><span class="tag-icon">${techIcons[t] || '💻'}</span>${t}</span>`)
@@ -126,31 +185,29 @@ function renderProjects(category = 'All') {
       </div>
       <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="project-link">${buttonText}</a>
     `;
-    
+
     projectsGrid.appendChild(card);
+
+    // Register for scroll reveal
+    setTimeout(() => revealObserver.observe(card), 0);
   });
 }
 
 // Initial render
 renderProjects();
 
-// Filter Button Event Listeners
+// Filter Buttons
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    // Remove active class from all buttons
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    
-    // Add active class to clicked button
     btn.classList.add('active');
-    
-    // Render projects for selected category
     renderProjects(btn.dataset.category);
   });
 });
 
-// Render Skills
-const skillsGrid = document.getElementById('skills-grid');
-
+// ========================
+// Skills Data
+// ========================
 const skillIcons = {
   'Unity': '🎮',
   'C# / C++': '💻',
@@ -166,7 +223,6 @@ const skillIcons = {
   'Basics of Multiplayer': '🌐',
   'Python (basic)': '🐍'
 };
-
 
 const skillCategories = [
   {
@@ -208,46 +264,49 @@ const skillCategories = [
   }
 ];
 
+// ========================
+// Render Skills (Table Layout)
+// ========================
+const skillsGrid = document.getElementById('skills-grid');
 
 function renderSkills() {
   skillsGrid.innerHTML = '';
 
   skillCategories.forEach(category => {
     const group = document.createElement('div');
-    group.className = 'skill-group';
+    group.className = 'skill-group fade-in';
 
     const skillsHTML = category.skills
       .map(s => {
         const icon = skillIcons[s.name] || '•';
-
         return `
           <div class="skill-chip">
             <span class="skill-chip-icon">${icon}</span>
             <span class="skill-chip-name">${s.name}</span>
-            <span class="skill-chip-tier tier-${s.tier.toLowerCase()}">
-              ${s.tier}
-            </span>
+            <span class="skill-chip-tier tier-${s.tier.toLowerCase()}">${s.tier}</span>
           </div>
         `;
       })
       .join('');
 
     group.innerHTML = `
-      <div class="skill-group-title">${category.title}</div>
-      <div class="skill-group-subtitle">${category.subtitle}</div>
-      <div class="skill-chip-wrapper">
-        ${skillsHTML}
+      <div class="skill-group-header">
+        <div class="skill-group-title">${category.title}</div>
+        <div class="skill-group-subtitle">${category.subtitle}</div>
       </div>
+      <div class="skill-chip-wrapper">${skillsHTML}</div>
     `;
 
     skillsGrid.appendChild(group);
+    setTimeout(() => revealObserver.observe(group), 50);
   });
 }
 
-
 renderSkills();
 
+// ========================
 // Render Social Links
+// ========================
 const socialLinksDiv = document.getElementById('social-links');
 const socialLinks = [
   { name: 'GitHub', url: 'https://github.com/Ali-Yousaf/' },
@@ -260,10 +319,19 @@ const socialLinks = [
 
 socialLinks.forEach(s => {
   const link = document.createElement('a');
-  link.className = 'social-link';
+  link.className = 'social-link fade-in';
   link.href = s.url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.innerHTML = `<span class="social-name">${s.name}</span>`;
   socialLinksDiv.appendChild(link);
+  setTimeout(() => revealObserver.observe(link), 50);
+});
+
+// ========================
+// Scroll-triggered fade-in for static elements
+// ========================
+document.querySelectorAll('.about-inner, .section-tag, .section-title, .section-subtitle').forEach(el => {
+  el.classList.add('fade-in');
+  revealObserver.observe(el);
 });
