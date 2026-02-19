@@ -124,7 +124,7 @@ function renderProjects(category = 'All') {
         <p class="project-description">${p.description}</p>
         <div class="project-tags">${tagsHTML}</div>
       </div>
-      <a href="${p.link}" target="_blank" class="project-link">${buttonText}</a>
+      <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="project-link">${buttonText}</a>
     `;
     
     projectsGrid.appendChild(card);
@@ -150,23 +150,107 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 
 // Render Skills
 const skillsGrid = document.getElementById('skills-grid');
-const skills = [
-  'C++',
-  'C#',
-  'Unity Game Engine',
-  'Gameplay Programming',
-  'UI Design',
-  'Multiplayer Basics',
-  'Git / Version Control',
-  '3D Modelling'
+
+const skillIcons = {
+  'Unity': techIcons['Unity'],
+  'C#': techIcons['C#'],
+  'C++': techIcons['C++'],
+  'Gameplay Systems': '🧩',
+  'UI/UX': techIcons['UI Design'],
+  'Networking': techIcons['Networking'],
+  'Git': '⎇',
+  'Figma': techIcons['Figma'],
+  'Blender': '⬡',
+  'Optimization': '⚡'
+};
+
+const skillCategories = [
+  {
+    title: 'Game Dev',
+    subtitle: 'Unity + gameplay-focused engineering',
+    tags: ['Gameplay', 'Systems', 'Iteration'],
+    skills: [
+      { name: 'Unity', level: 90, levelLabel: 'Advanced' },
+      { name: 'Gameplay Systems', level: 85, levelLabel: 'Advanced' },
+      { name: 'Optimization', level: 72, levelLabel: 'Intermediate' }
+    ]
+  },
+  {
+    title: 'Programming',
+    subtitle: 'Core languages and fundamentals',
+    tags: ['Clean Code', 'Debugging', 'Architecture'],
+    skills: [
+      { name: 'C#', level: 88, levelLabel: 'Advanced' },
+      { name: 'C++', level: 80, levelLabel: 'Advanced' },
+      { name: 'Networking', level: 65, levelLabel: 'Intermediate' }
+    ]
+  },
+  {
+    title: 'Design',
+    subtitle: 'UI and player-facing polish',
+    tags: ['UI', 'Prototyping', 'UX'],
+    skills: [
+      { name: 'UI/UX', level: 78, levelLabel: 'Advanced' },
+      { name: 'Figma', level: 70, levelLabel: 'Intermediate' }
+    ]
+  },
+  {
+    title: 'Tools',
+    subtitle: 'Workflow and production tooling',
+    tags: ['Version Control', 'Collaboration'],
+    skills: [
+      { name: 'Git', level: 75, levelLabel: 'Intermediate' },
+      { name: 'Blender', level: 55, levelLabel: 'Basic' }
+    ]
+  }
 ];
 
-skills.forEach(s => {
-  const badge = document.createElement('div');
-  badge.className = 'skill-badge';
-  badge.innerHTML = `<span class="skill-name">${s}</span>`;
-  skillsGrid.appendChild(badge);
-});
+function renderSkills() {
+  skillsGrid.innerHTML = '';
+
+  skillCategories.forEach(category => {
+    const group = document.createElement('div');
+    group.className = 'skill-group';
+
+    const tagsHTML = (category.tags || [])
+      .map(t => `<span class="skill-tag">${t}</span>`)
+      .join('');
+
+    const skillsHTML = category.skills
+      .map(s => {
+        const icon = skillIcons[s.name] || '•';
+        const level = Math.max(0, Math.min(100, Number(s.level) || 0));
+        const levelLabel = s.levelLabel || `${level}%`;
+
+        return `
+          <li class="skill-item">
+            <div class="skill-row">
+              <div class="skill-left">
+                <span class="skill-icon" aria-hidden="true">${icon}</span>
+                <span class="skill-label" title="${s.name}">${s.name}</span>
+              </div>
+              <span class="skill-value">${levelLabel}</span>
+            </div>
+            <div class="skill-bar" role="progressbar" aria-label="${s.name} proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${level}">
+              <span class="skill-bar-fill" style="--level: ${level}%;"></span>
+            </div>
+          </li>
+        `;
+      })
+      .join('');
+
+    group.innerHTML = `
+      <div class="skill-group-title">${category.title}</div>
+      <div class="skill-group-subtitle">${category.subtitle}</div>
+      <ul class="skill-list">${skillsHTML}</ul>
+      <div class="skill-tags" aria-hidden="true">${tagsHTML}</div>
+    `;
+
+    skillsGrid.appendChild(group);
+  });
+}
+
+renderSkills();
 
 // Render Social Links
 const socialLinksDiv = document.getElementById('social-links');
