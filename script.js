@@ -101,13 +101,6 @@ const projects = [
     category: 'Tools'
   },
   {
-    title: 'Better Flappy Bird',
-    description: 'Modern take with upgrades and power-ups.',
-    link: 'https://monsterduke.itch.io/better-flappy-bird',
-    tags: ['Unity', '2D'],
-    category: 'Games'
-  },
-  {
     title: 'Box Collider 2D',
     description: 'Physics-based puzzle game exploring collision mechanics.',
     link: 'https://monsterduke.itch.io/box-collider-2d',
@@ -126,6 +119,20 @@ const projects = [
     description: 'Real-time multiplayer with networking and matchmaking.',
     link: 'https://monsterduke.itch.io/tictactoe',
     tags: ['Unity', 'Multiplayer', 'Networking'],
+    category: 'Games'
+  },
+  {
+    title: 'Better Flappy Bird',
+    description: 'Modern take with upgrades and power-ups.',
+    link: 'https://monsterduke.itch.io/better-flappy-bird',
+    tags: ['Unity', '2D'],
+    category: 'Games'
+  },
+  {
+    title: 'Blade in the Storm',
+    description: 'A fast-paced game jam entry for Chill Jam #14 built around the theme of constant chaos. Slash through relentless waves of enemies in a storm of nonstop action.',
+    link: 'https://monsterduke.itch.io/blade-in-the-storm',
+    tags: ['Unity', '2D'],
     category: 'Games'
   },
   {
@@ -152,7 +159,7 @@ const projectsGrid = document.getElementById('projects-grid');
 function renderProjects(category = 'All') {
   projectsGrid.innerHTML = '';
 
-  const playableProjects = ['Box Collider 2D', 'Dungeon Crawler', 'Tic Tac Toe (Multiplayer)', 'Better Flappy Bird'];
+  const playableProjects = ['Box Collider 2D', 'Dungeon Crawler', 'Tic Tac Toe (Multiplayer)', 'Better Flappy Bird', 'Blade in the Storm'];
 
   const filteredProjects = (category === 'All'
     ? projects
