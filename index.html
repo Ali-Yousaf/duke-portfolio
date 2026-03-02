@@ -11,41 +11,29 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <!-- Cursor -->
   <div class="cursor-dot"></div>
   <div class="cursor-ring"></div>
-
-  <!-- Nav -->
   <nav class="nav">
     <div class="nav-inner">
       <span class="nav-logo">DUKE<span class="nav-logo-dot">.</span></span>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
+        <a href="#jams">Game Jams</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
   </nav>
-
-  <!-- Hero Section -->
   <section class="hero-section">
     <div class="hero-bg-grid"></div>
     <div class="container">
       <div class="hero-content">
-        <div class="hero-badge reveal">
-          <span class="badge-dot"></span>Available for freelance
-        </div>
+        <div class="hero-badge reveal"><span class="badge-dot"></span>Available for freelance</div>
         <h1 class="hero-title reveal reveal-delay-1">Unity Game<br><span class="title-outline">Developer</span></h1>
-        <p class="hero-subtitle reveal reveal-delay-2">
-          Crafting engaging gameplay experiences through clean code and innovative mechanics
-        </p>
+        <p class="hero-subtitle reveal reveal-delay-2">Crafting engaging gameplay experiences through clean code and innovative mechanics</p>
         <div class="hero-cta reveal reveal-delay-3">
-          <button class="btn-primary" onclick="scrollToSection('projects')">
-            <span>View Projects</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </button>
+          <button class="btn-primary" onclick="scrollToSection('projects')"><span>View Projects</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
           <button class="btn-secondary" onclick="scrollToSection('contact')">Contact Me</button>
         </div>
         <div class="hero-stats reveal reveal-delay-3">
@@ -53,17 +41,12 @@
           <div class="stat-div"></div>
           <div class="stat"><span class="stat-num">1+</span><span class="stat-label">Years</span></div>
           <div class="stat-div"></div>
-          <div class="stat"><span class="stat-num">5★</span><span class="stat-label">Fiverr</span></div>
+          <div class="stat"><span class="stat-num">5&#9733;</span><span class="stat-label">Fiverr</span></div>
         </div>
       </div>
     </div>
-    <div class="hero-scroll-hint">
-      <span>scroll</span>
-      <div class="scroll-line"></div>
-    </div>
+    <div class="hero-scroll-hint"><span>scroll</span><div class="scroll-line"></div></div>
   </section>
-
-  <!-- About Section -->
   <section class="about-section" id="about">
     <div class="container">
       <div class="about-inner">
@@ -72,67 +55,56 @@
           <h2 class="section-title text-left">I build games,<br>break rules,<br><span class="title-outline">and rewrite reality.</span></h2>
         </div>
         <div class="about-right">
-          <p class="about-description">
-            I'm a passionate game developer specializing in Unity and C#, with a focus on building robust gameplay systems and engaging mechanics.
-          </p>
-          <p class="about-description">
-            My approach combines technical expertise with creative problem-solving, ensuring every system I build is functional, elegant, and maintainable.
-          </p>
-          <div class="about-tech-strip">
-            <span>Unity</span><span>C#</span><span>C++</span><span>SFML</span><span>x86 ASM</span><span>Figma</span>
-          </div>
+          <p class="about-description">I am a passionate game developer specializing in Unity and C#, with a focus on building robust gameplay systems and engaging mechanics.</p>
+          <p class="about-description">My approach combines technical expertise with creative problem-solving, ensuring every system I build is functional, elegant, and maintainable.</p>
+          <div class="about-tech-strip"><span>Unity</span><span>C#</span><span>C++</span><span>SFML</span><span>x86 ASM</span><span>Figma</span></div>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Projects Section -->
   <section class="projects-section" id="projects">
     <div class="container">
       <div class="section-tag center">// PROJECTS</div>
       <h2 class="section-title">Latest Work</h2>
       <p class="section-subtitle">Explore my game development projects and experiments</p>
-
       <div class="projects-filters">
         <button class="filter-btn active" data-category="All">All</button>
         <button class="filter-btn" data-category="Games">Games</button>
         <button class="filter-btn" data-category="Tools">Tools</button>
         <button class="filter-btn" data-category="Assets">Assets</button>
       </div>
-
       <div class="projects-grid" id="projects-grid"></div>
     </div>
   </section>
-
-  <!-- Skills Section -->
+  <section class="jams-section" id="jams">
+    <div class="container">
+      <div class="section-tag center">// GAME JAMS</div>
+      <h2 class="section-title">Jam History</h2>
+      <p class="section-subtitle">Building complete games under pressure and tight deadlines</p>
+      <div class="jams-list" id="jams-list"></div>
+    </div>
+  </section>
   <section class="skills-section" id="skills">
     <div class="container">
       <div class="section-tag center">// SKILLS</div>
-      <h2 class="section-title">Skills & Expertise</h2>
+      <h2 class="section-title">Skills &amp; Expertise</h2>
       <p class="section-subtitle">Technical proficiencies and areas of specialization</p>
       <div class="skills-grid" id="skills-grid"></div>
     </div>
   </section>
-
-  <!-- Contact Section -->
   <section class="contact-section" id="contact">
     <div class="container">
       <div class="section-tag center">// CONTACT</div>
       <h2 class="section-title">Get In Touch</h2>
-      <p class="section-subtitle">
-        Interested in working together? Let's connect on any of these platforms.
-      </p>
+      <p class="section-subtitle">Interested in working together? Let us connect on any of these platforms.</p>
       <div class="social-links" id="social-links"></div>
     </div>
   </section>
-
-  <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <p class="footer-text">© 2025 Duke<span class="footer-dot">.</span> Built with passion for games and code.</p>
+      <p class="footer-text">2025 Duke<span class="footer-dot">.</span> Built with passion for games and code.</p>
     </div>
   </footer>
-
   <script src="script.js"></script>
 </body>
 </html>
