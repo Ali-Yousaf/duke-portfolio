@@ -114,10 +114,71 @@
     });
   }
 
+  function initCursor() {
+    if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+
+    const dot = document.createElement('div');
+    dot.className = 'cursor-dot';
+    const ring = document.createElement('div');
+    ring.className = 'cursor-ring';
+    document.body.appendChild(dot);
+    document.body.appendChild(ring);
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let ringX = mouseX;
+    let ringY = mouseY;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.left = `${mouseX}px`;
+      dot.style.top = `${mouseY}px`;
+    });
+
+    document.addEventListener('mouseover', (e) => {
+      const target = e.target instanceof Element ? e.target : null;
+      const interactive = target && target.closest('a, button, input, textarea, select, .card, .skill-category, .jam-card, .article-card, .filter-chip, .social-links a, .theme-toggle, .btn');
+      document.body.classList.toggle('is-hovering', Boolean(interactive));
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      const related = e.relatedTarget instanceof Element ? e.relatedTarget : null;
+      if (!related || !document.body.contains(related)) {
+        document.body.classList.remove('is-hovering');
+      }
+    });
+
+    document.addEventListener('mousedown', () => document.body.classList.add('is-clicking'));
+    document.addEventListener('mouseup', () => document.body.classList.remove('is-clicking'));
+
+    function animate() {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      ring.style.left = `${ringX}px`;
+      ring.style.top = `${ringY}px`;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  }
+
+  function initBackgroundParallax() {
+    const root = document.documentElement;
+    window.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+      root.style.setProperty('--bg-shift-x', `${x * 2}px`);
+      root.style.setProperty('--bg-shift-y', `${y * 2}px`);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initReveal();
     initModal();
     initJournalSearch();
     initFooterYear();
+    initCursor();
+    initBackgroundParallax();
   });
 })();
