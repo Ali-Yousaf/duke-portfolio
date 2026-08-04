@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function(){
+    try{
+      var t = localStorage.getItem('dukeelabs-theme');
+      if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      document.documentElement.setAttribute('data-theme', t);
+    }catch(e){}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Dukeelabs</title>
+<meta name="description" content="Unity games, web tools, and experimental builds by Duke — filterable by category with live demos, source, and case studies.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects — Dukeelabs">
+<meta property="og:description" content="Unity games, web tools, and experimental builds by Duke.">
+<meta property="og:url" content="https://dukeelabs.com/projects.html">
+<link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+<link rel="canonical" href="https://dukeelabs.com/projects.html">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">D</span>
+      <span>Duke<span style="color:var(--accent)">e</span>labs</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="game-jams.html">Game Jams</a>
+      <a href="journal.html">Dev Journal</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-intro">
+    <span class="eyebrow">Selected work</span>
+    <h1>Projects</h1>
+    <p>Games, tools, and experiments — Unity builds, web utilities, coursework, and R&amp;D. Filter by category or open a card for the full breakdown.</p>
+  </div>
+
+  <div class="container section" style="padding-top:0;">
+
+    <div class="filter-bar" role="group" aria-label="Filter projects by category">
+      <button class="filter-chip is-active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="unity">Unity</button>
+      <button class="filter-chip" data-filter="web">Web</button>
+      <button class="filter-chip" data-filter="university">University</button>
+      <button class="filter-chip" data-filter="assets-tools">Assets/Tools</button>
+      <button class="filter-chip" data-filter="ai">AI</button>
+    </div>
+
+    <div class="grid grid-3">
+
+      <!-- Project 1 -->
+      <article class="card reveal" data-category="unity">
+        <div class="thumb">
+          <img src="assets/icons/gravityfalls.png" alt="Gravity Falls thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Gravity Falls</h3></div>
+          <p>Rotate gravity to solve minimalist 2D puzzles, guide the box through spikes, buttons, and stars, and reach the goal.</p>
+          <div class="card-tags">
+            <span class="tag">Unity</span><span class="tag">Puzzle</span><span class="tag">2D</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-gravity-falls">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="card reveal" data-category="unity">
+        <div class="thumb">
+          <img src="assets/icons/overdrive.png" alt="Overdrive thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Overdrive</h3></div>
+          <p>A frantic survival arena where a lone circle dodges endless enemies, upgrades weapons, and pushes for a new high score.</p>
+          <div class="card-tags">
+            <span class="tag">Unity</span><span class="tag">Survival</span><span class="tag">Arcade</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-overdrive">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="card reveal" data-category="unity">
+        <div class="thumb">
+          <img src="assets/icons/bladeinthestorm.png" alt="Blade in the Storm thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Blade in the Storm</h3></div>
+          <p>A fast melee survival experience with randomized controls, unpredictable enemy spawns, campfire healing, and constant adaptation.</p>
+          <div class="card-tags">
+            <span class="tag">Unity</span><span class="tag">Action</span><span class="tag">Roguelite</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-blade">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="card reveal" data-category="unity">
+        <div class="thumb">
+          <img src="assets/icons/betterflappybird.png" alt="Better Flappy Bird thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Better Flappy Bird</h3></div>
+          <p>Reimagines the classic flyer with powerups, progression, strategy, and a deeper run-based loop beyond pure reflexes.</p>
+          <div class="card-tags">
+            <span class="tag">Unity</span><span class="tag">Arcade</span><span class="tag">Gamejam</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-flappy">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 5 -->
+      <article class="card reveal" data-category="ai">
+        <div class="thumb">
+          <img src="assets/icons/betterflappybird.png" alt="Flapbot thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Flapbot</h3></div>
+          <p>An AI-powered Flappy Bird that learns to play itself, combining reinforcement learning ideas with a classic endless runner loop.</p>
+          <div class="card-tags">
+            <span class="tag">AI</span><span class="tag">Unity</span><span class="tag">Machine Learning</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-flapbot">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 6 -->
+      <article class="card reveal" data-category="unity">
+        <div class="thumb">
+          <img src="assets/icons/dungeoncrawler.png" alt="Dungeon Crawler thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Dungeon Crawler</h3></div>
+          <p>An action-focused top-down adventure with exploration, combat, quests, and a detailed player progression system.</p>
+          <div class="card-tags">
+            <span class="tag">Unity</span><span class="tag">RPG</span><span class="tag">Adventure</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-dungeon">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 7 -->
+      <article class="card reveal" data-category="unity">
+        <div class="thumb">
+          <img src="assets/icons/boxcollider2d.png" alt="Box Collider 2D thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Box Collider 2D</h3></div>
+          <p>An action-packed 2D learning project that experiments with power-ups, wave progression, and the cost of every advantage.</p>
+          <div class="card-tags">
+            <span class="tag">Unity</span><span class="tag">2D</span><span class="tag">Learning</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-box-collider">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 8 -->
+      <article class="card reveal" data-category="assets-tools">
+        <div class="thumb">
+          <img src="assets/icons/sucessprobability0.png" alt="Success Probability 0 thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Success Probability 0</h3></div>
+          <p>A collection of four absurdly low-chance minigames built around luck, precision, and patience.</p>
+          <div class="card-tags">
+            <span class="tag">Game Design</span><span class="tag">Minigames</span><span class="tag">Chaos</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-success-prob">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 9 -->
+      <article class="card reveal" data-category="unity">
+        <div class="thumb">
+          <img src="assets/icons/tictactoe.png" alt="Tic Tac Toe thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Tic Tac Toe</h3></div>
+          <p>A Unity multiplayer Tic Tac Toe project featuring relay-based online matches, lobbies, and rematches.</p>
+          <div class="card-tags">
+            <span class="tag">Unity</span><span class="tag">Multiplayer</span><span class="tag">Relay</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-tictactoe">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 10 -->
+      <article class="card reveal" data-category="web">
+        <div class="thumb">
+          <img src="assets/icons/pixelateduibuttonpack.png" alt="Pixelated UI Button Pack thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Pixelated UI Button Pack</h3></div>
+          <p>A compact set of pixel-style UI buttons designed for quick prototyping and retro-styled interfaces.</p>
+          <div class="card-tags">
+            <span class="tag">UI</span><span class="tag">Assets</span><span class="tag">Design</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-buttons">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 11 -->
+      <article class="card reveal" data-category="assets-tools">
+        <div class="thumb">
+          <img src="assets/icons/lowpolytoolpack.png" alt="Low Poly Tool Pack thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Low Poly Tool Pack</h3></div>
+          <p>A lightweight asset and workflow toolkit for low-poly scenes, modular modeling, and quick iteration.</p>
+          <div class="card-tags">
+            <span class="tag">Blender</span><span class="tag">Assets</span><span class="tag">Tooling</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-lowpoly-tool">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 12 -->
+      <article class="card reveal" data-category="university">
+        <div class="thumb">
+          <img src="assets/icons/favicon.svg" alt="Chess thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Chess</h3></div>
+          <p>An end-of-term semester 2 project built in C++ with SFML, focused on game logic, rules, and polished interaction.</p>
+          <div class="card-tags">
+            <span class="tag">C++</span><span class="tag">SFML</span><span class="tag">University</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-chess">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 13 -->
+      <article class="card reveal" data-category="university">
+        <div class="thumb">
+          <img src="assets/icons/favicon.svg" alt="Gem Oddesy thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Gem Oddesy</h3></div>
+          <p>An end-of-term semester 1 project created in C++ with SFML, exploring gameplay systems and a compact adventure loop.</p>
+          <div class="card-tags">
+            <span class="tag">C++</span><span class="tag">SFML</span><span class="tag">University</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-gem">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 14 -->
+      <article class="card reveal" data-category="unity">
+        <div class="thumb">
+          <img src="assets/icons/favicon.svg" alt="Pet Tracker App thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Pet Tracker App</h3></div>
+          <p>A Unity and Figma-driven tracker concept for managing pet care, routines, and reminders in a polished app experience.</p>
+          <div class="card-tags">
+            <span class="tag">Unity</span><span class="tag">Figma</span><span class="tag">App</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-pet-tracker">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 15 -->
+      <article class="card reveal" data-category="university">
+        <div class="thumb">
+          <img src="assets/icons/favicon.svg" alt="Maze Runner thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Maze Runner</h3></div>
+          <p>A maze-solving challenge built in x86 assembly, focused on low-level logic, control flow, and procedural navigation.</p>
+          <div class="card-tags">
+            <span class="tag">Assembly</span><span class="tag">x86</span><span class="tag">Systems</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-maze">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 16 -->
+      <article class="card reveal" data-category="assets-tools">
+        <div class="thumb">
+          <img src="assets/icons/favicon.svg" alt="Rocket League Auto Chat Plugin thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Rocket League Auto Chat Plugin</h3></div>
+          <p>A BakkesMod plugin that adds a custom DLL-driven auto-chat layer for Rocket League matches.</p>
+          <div class="card-tags">
+            <span class="tag">C++</span><span class="tag">BakkesMod</span><span class="tag">Plugin</span>
+          </div>
+          <div class="card-actions">
+            <a href="#" class="btn btn-sm btn-primary">Play</a>
+            <a href="#" class="btn btn-sm btn-secondary">Github</a>
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-rocket">Details</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="empty-state projects-empty" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <p>No projects in this category yet — check back soon.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><span class="brand-mark">D</span><span>Dukeelabs</span></a>
+        <p>Indie game developer &amp; software engineer.</p>
+      </div>
+      <div class="social-links">
+        <a href="https://dukeelabs.itch.io" aria-label="itch.io" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 7l2-4h14l2 4"/><path d="M9 12a2 2 0 0 1-4 0M19 12a2 2 0 0 1-4 0M14 12a2 2 0 0 1-4 0"/></svg>
+        </a>
+        <a href="https://github.com/dukeelabs" aria-label="GitHub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        </a>
+        <a href="https://youtube.com/@monsterduke" aria-label="YouTube" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>
+        </a>
+        <a href="https://discord.gg/dukeelabs" aria-label="Discord" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="6"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg>
+        </a>
+        <a href="https://fiverr.com/monsterduke" aria-label="Fiverr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21V9a3 3 0 0 1 3-3h3M6 9h6M9 12h9"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Dukeelabs. Built with HTML, CSS &amp; JS.</span>
+      <span>Lahore, Pakistan</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Project details">
+    <button class="modal-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal-body"></div>
+  </div>
+</div>
+
+<!-- Hidden templates consumed by main.js when a card's "Details" is clicked -->
+<template id="tpl-whisker">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Whisker &amp; Hearth</h3>
+  <p style="margin-top:10px;">A 2D cat-care sim built solo for a game jam. Built the stat system (Mood, Hunger, Love) as a tunable singleton, wired DOTween across the whole UI layer, and packed in two minigame types: a chess puzzle and a GeoGuessr-style guesser.</p>
+  <p><strong style="color:var(--text)">Features:</strong> Serialized, inspector-tunable stat sliders; scene-transition system; two embedded minigames.</p>
+  <p><strong style="color:var(--text)">Challenges:</strong> Canvas render-mode conflicts and minigame panel activation logic under a tight jam deadline.</p>
+  <p><strong style="color:var(--text)">Lessons:</strong> Keep gameplay systems serialized and inspector-first from day one — it pays off when the deadline gets close.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Unity</span><span class="tag tag-accent">C#</span><span class="tag tag-accent">DOTween</span></div>
+</template>
+
+<template id="tpl-rv">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l9 5-9 5-9-5 9-5z"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Class C RV — 3D Pipeline</h3>
+  <p style="margin-top:10px;">A detailed Class C recreational-vehicle model built directly in Blender through an MCP integration, with PBR materials assigned across roughly 89 individual mesh objects.</p>
+  <p><strong style="color:var(--text)">Features:</strong> Full exterior/interior mesh set, PBR material library, MCP-driven scripted workflow.</p>
+  <p><strong style="color:var(--text)">Challenges:</strong> Keeping material assignment consistent across a large, irregular mesh count.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Blender</span><span class="tag tag-accent">PBR</span><span class="tag tag-accent">MCP</span></div>
+</template>
+
+<template id="tpl-neat">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">NEAT Flappy Bird Study</h3>
+  <p style="margin-top:10px;">An educational walkthrough of an existing NEAT (NeuroEvolution of Augmenting Topologies) implementation, learning by reading rather than writing from scratch.</p>
+  <p><strong style="color:var(--text)">Focus areas:</strong> Genomes, fitness functions, species stagnation, and the NEAT config file.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Python</span><span class="tag tag-accent">NEAT</span></div>
+</template>
+
+<template id="tpl-theme">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Starfield itch.io Theme</h3>
+  <p style="margin-top:10px;">A dark, terminal-inspired CSS theme built for an itch.io creator profile, tuned carefully to fit inside itch.io's CSS character-limit constraints.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">CSS</span><span class="tag tag-accent">itch.io</span></div>
+</template>
+
+<template id="tpl-forest">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l4-10 4 6 3-4 5 8"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Low-Poly Forest Scene</h3>
+  <p style="margin-top:10px;">A stylized low-poly environment explored through Blender's MCP integration, testing procedural placement and lighting setups.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Blender</span><span class="tag tag-accent">Low-Poly</span></div>
+</template>
+
+<template id="tpl-safespace">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l9 4-9 4-9-4 9-4z"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">SafeSpace Civic App Deck</h3>
+  <p style="margin-top:10px;">A presentation built for a civic-safety concept app. Initial raw-XML slide generation caused file corruption, so the deck was rebuilt using python-pptx for reliability.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Python</span><span class="tag tag-accent">python-pptx</span></div>
+</template>
+
+<template id="tpl-geo">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">GeoGuessr-Style Minigame</h3>
+  <p style="margin-top:10px;">A location-guessing minigame embedded within a larger Unity project, including scoring logic and panel-activation handling.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Unity</span><span class="tag tag-accent">C#</span></div>
+</template>
+
+<template id="tpl-capstone">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Coursework Capstone</h3>
+  <p style="margin-top:10px;">A semester-long systems project covering core data structures alongside a small simulation engine, presented for final review.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">C++</span><span class="tag tag-accent">Systems</span></div>
+</template>
+
+<template id="tpl-gravity-falls">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M6 4v16M18 4v16"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Gravity Falls</h3>
+  <p style="margin-top:10px;">A minimalist 2D puzzle game that turns gravity manipulation into the core mechanic. Players rotate the world to guide a box through spikes, buttons, stars, and a goal without losing momentum.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Unity</span><span class="tag tag-accent">Puzzle</span><span class="tag tag-accent">2D</span></div>
+</template>
+
+<template id="tpl-overdrive">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14l4-4 3 3 5-6 4 5"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Overdrive</h3>
+  <p style="margin-top:10px;">A high-energy survival arena where a lone circle survives endless waves of enemies through precise movement, weapon upgrades, and increasingly chaotic enemy patterns.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Unity</span><span class="tag tag-accent">Survival</span><span class="tag tag-accent">Arcade</span></div>
+</template>
+
+<template id="tpl-blade">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 6h8M6 10h12M8 14h8M6 18h12"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Blade in the Storm</h3>
+  <p style="margin-top:10px;">A relentless melee survival game with randomized controls, unpredictable enemy spawns, campfire healing, and a constant need to adapt under pressure.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Unity</span><span class="tag tag-accent">Action</span><span class="tag tag-accent">Roguelite</span></div>
+</template>
+
+<template id="tpl-flappy">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8l7-4 7 4v8l-7 4-7-4z"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Better Flappy Bird</h3>
+  <p style="margin-top:10px;">A reimagined endless flyer with strategic powerups, progression, and run-based upgrades that turn reflexes into resource management.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Unity</span><span class="tag tag-accent">Arcade</span><span class="tag tag-accent">Gamejam</span></div>
+</template>
+
+<template id="tpl-dungeon">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M7 12h10M9 16h6"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Dungeon Crawler</h3>
+  <p style="margin-top:10px;">A top-down adventure built around exploration, combat, quests, and meaningful trade-offs in a layered dungeon progression system.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Unity</span><span class="tag tag-accent">RPG</span><span class="tag tag-accent">Adventure</span></div>
+</template>
+
+<template id="tpl-box-collider">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="14" rx="2"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Box Collider 2D</h3>
+  <p style="margin-top:10px;">A 2D action-learning project centered on power-ups, enemy variety, waves, and the idea that every advantage comes with a meaningful cost.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Unity</span><span class="tag tag-accent">2D</span><span class="tag tag-accent">Learning</span></div>
+</template>
+
+<template id="tpl-success-prob">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Success Probability 0</h3>
+  <p style="margin-top:10px;">A set of absurdly low-chance minigames that stress luck, timing, and patience, with every success feeling like a miracle.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Game Design</span><span class="tag tag-accent">Minigames</span><span class="tag tag-accent">Chaos</span></div>
+</template>
+
+<template id="tpl-tictactoe">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Tic Tac Toe</h3>
+  <p style="margin-top:10px;">A multiplayer Unity project that explored online lobbies, relay connections, and networked gameplay through a simple, familiar game.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Unity</span><span class="tag tag-accent">Multiplayer</span><span class="tag tag-accent">Relay</span></div>
+</template>
+
+<template id="tpl-buttons">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Pixelated UI Button Pack</h3>
+  <p style="margin-top:10px;">A compact collection of pixel-style interface buttons for quick prototyping and retro-inspired UI work.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">UI</span><span class="tag tag-accent">Assets</span><span class="tag tag-accent">Design</span></div>
+</template>
+
+<template id="tpl-lowpoly-tool">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19c3-5 11-5 16 0"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Low Poly Tool Pack</h3>
+  <p style="margin-top:10px;">A lightweight asset toolkit aimed at low-poly workflows, modular modeling, and fast scene creation.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Blender</span><span class="tag tag-accent">Assets</span><span class="tag tag-accent">Tooling</span></div>
+</template>
+
+<template id="tpl-chess">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8l8-4 8 4-8 4-8-4z"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Chess</h3>
+  <p style="margin-top:10px;">A semester 2 end-of-term project built in C++ with SFML, emphasizing rules, logic, and a polished turn-based experience.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">C++</span><span class="tag tag-accent">SFML</span><span class="tag tag-accent">University</span></div>
+</template>
+
+<template id="tpl-gem">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19h16"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Gem Oddesy</h3>
+  <p style="margin-top:10px;">A semester 1 end-of-term project created in C++ with SFML, exploring compact gameplay systems and a simple adventure loop.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">C++</span><span class="tag tag-accent">SFML</span><span class="tag tag-accent">University</span></div>
+</template>
+
+<template id="tpl-pet-tracker">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5h14v14H5z"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Pet Tracker App</h3>
+  <p style="margin-top:10px;">A Unity and Figma concept for tracking pet routines, reminders, and care activities through an approachable app interface.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Unity</span><span class="tag tag-accent">Figma</span><span class="tag tag-accent">App</span></div>
+</template>
+
+<template id="tpl-maze">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M8 4v16M16 4v16"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Maze Runner</h3>
+  <p style="margin-top:10px;">A maze-driven challenge built in x86 assembly that explores low-level control flow, navigation logic, and procedural problem solving.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">Assembly</span><span class="tag tag-accent">x86</span><span class="tag tag-accent">Systems</span></div>
+</template>
+
+<template id="tpl-rocket">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 5h10v14H7z"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Rocket League Auto Chat Plugin</h3>
+  <p style="margin-top:10px;">A BakkesMod plugin that adds a DLL-driven auto-chat layer for Rocket League, extending gameplay with custom in-match messaging.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">C++</span><span class="tag tag-accent">BakkesMod</span><span class="tag tag-accent">Plugin</span></div>
+</template>
+
+<template id="tpl-flapbot">
+  <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8l7-4 7 4v8l-7 4-7-4z"/></svg><span>Add screenshot</span></div></div>
+  <h3 style="margin-top:20px;">Flapbot</h3>
+  <p style="margin-top:10px;">An AI-flavored Flappy Bird experiment where a bot learns to play the game autonomously, testing the limits of self-learning movement and timing.</p>
+  <div class="card-tags" style="margin-top:14px;"><span class="tag tag-accent">AI</span><span class="tag tag-accent">Unity</span><span class="tag tag-accent">Machine Learning</span></div>
+</template>
+
+<script src="js/navigation.js"></script>
+<script src="js/darkmode.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
