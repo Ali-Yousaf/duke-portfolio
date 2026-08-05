@@ -275,11 +275,18 @@ html[data-theme="dark"] .filter-chip.is-active{ background: var(--accent); color
   overflow: hidden;
   transition: transform var(--dur-med) var(--ease), box-shadow var(--dur-med) var(--ease);
   display: flex; flex-direction: column;
+  height: 100%;
 }
 .article-card:hover{ transform: translateY(-4px); box-shadow: var(--shadow-md); }
 .article-card .card-body{ gap: 10px; }
 .article-card h3{ font-size: 1.05rem; }
 .article-card p{ font-size: 0.88rem; }
+
+/* Clickable wrapper rendered by journal.js — kept as its own class (rather
+   than an inline style) so it can be hidden by the search/filter JS in
+   main.js; inline styles would otherwise defeat the [hidden] attribute. */
+.article-card-link{ display: block; text-decoration: none; color: inherit; }
+.article-card-link[hidden]{ display: none; }
 
 .journal-toolbar{
   display: flex;
@@ -445,6 +452,26 @@ html[data-theme="dark"] .filter-chip.is-active{ background: var(--accent); color
   margin-bottom: 20px;
 }
 .article-tags{ display: flex; gap: 8px; flex-wrap: wrap; margin-top: 30px; max-width: 720px; margin-inline: auto; }
+
+/* ---------- Devlog list (article.html) ---------- */
+.devlog-list{ max-width: 720px; margin-inline: auto; display: flex; flex-direction: column; gap: 8px; }
+.devlog-entry{ padding-block: 8px; }
+.devlog-entry + .devlog-entry{ border-top: 1px solid var(--border); padding-top: 40px; margin-top: 8px; }
+.devlog-entry-head{ display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.devlog-badge{
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 100px;
+  padding: 4px 10px;
+  flex-shrink: 0;
+}
+.devlog-entry-head h3{ font-size: 1.15rem; margin: 0; }
+.devlog-entry .prose{ margin-inline: 0; max-width: none; }
+.devlog-entry .prose h5{ margin-top: 26px; margin-bottom: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-faint); }
+.devlog-entry .prose ul{ display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; padding-left: 20px; }
+.devlog-entry .prose li{ font-size: 0.96rem; color: var(--text-muted); }
 
 /* ---------- Empty state ---------- */
 .empty-state{

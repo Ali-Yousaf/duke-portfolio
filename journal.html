@@ -58,26 +58,8 @@
 
   <div class="container section" style="padding-top:0;">
 
-    <!-- Featured -->
-    <a href="article.html" style="display:block; text-decoration:none;">
-      <article class="featured-article reveal">
-        <div class="thumb">
-          <div class="thumb-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10v4M6 12h4M15 11h.01M17.5 13h.01"/></svg>
-            <span>Add cover image</span>
-          </div>
-        </div>
-        <div class="featured-body">
-          <span class="eyebrow">Featured · Postmortem</span>
-          <h2>How I Built Whisker &amp; Hearth in 72 Hours</h2>
-          <p style="color:var(--text-muted);">A full breakdown of the stat-driven cat-care sim I built for Cozy Autumn Jam 2025 — the DOTween UI system, two embedded minigames, and everything that broke along the way.</p>
-          <div class="article-meta">
-            <span>Aug 2, 2026</span>
-            <span class="dot-sep">9 min read</span>
-          </div>
-        </div>
-      </article>
-    </a>
+    <!-- Featured article — rendered by js/journal.js from js/articles-data.js -->
+    <div id="journal-featured"></div>
 
     <div class="journal-toolbar">
       <div class="filter-bar" style="margin-bottom:0;" role="group" aria-label="Filter articles by category">
@@ -94,81 +76,9 @@
       </div>
     </div>
 
-    <div class="grid grid-3">
-
-      <a href="article.html" data-article data-title="unity tips serialized fields" data-category="unity-tips" style="text-decoration:none;">
-        <article class="article-card reveal">
-          <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><span>Add cover</span></div></div>
-          <div class="card-body">
-            <span class="tag tag-accent">Unity Tips</span>
-            <h3>Inspector-Tunable Stat Systems, Done Right</h3>
-            <p>Why serialized fields and a singleton stat manager saved a jam project from itself.</p>
-            <div class="article-meta"><span>Jul 28, 2026</span><span class="dot-sep">5 min read</span></div>
-          </div>
-        </article>
-      </a>
-
-      <a href="article.html" data-article data-title="shader experiments toon outline" data-category="shaders" style="text-decoration:none;">
-        <article class="article-card reveal">
-          <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg><span>Add cover</span></div></div>
-          <div class="card-body">
-            <span class="tag tag-accent">Shaders</span>
-            <h3>Shader Experiments: A Cheap Toon Outline</h3>
-            <p>Getting a clean outline pass working in Shader Graph without tanking mobile performance.</p>
-            <div class="article-meta"><span>Jul 20, 2026</span><span class="dot-sep">7 min read</span></div>
-          </div>
-        </article>
-      </a>
-
-      <a href="article.html" data-article data-title="game jam postmortem checkmate cove" data-category="postmortem" style="text-decoration:none;">
-        <article class="article-card reveal">
-          <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg><span>Add cover</span></div></div>
-          <div class="card-body">
-            <span class="tag tag-accent">Postmortem</span>
-            <h3>Checkmate Cove: A 24-Hour Puzzle Postmortem</h3>
-            <p>What went right, what nearly didn't, in a solo 24-hour chess-puzzle sprint.</p>
-            <div class="article-meta"><span>Jul 12, 2026</span><span class="dot-sep">6 min read</span></div>
-          </div>
-        </article>
-      </a>
-
-      <a href="article.html" data-article data-title="devlog blender mcp rv model" data-category="devlog" style="text-decoration:none;">
-        <article class="article-card reveal">
-          <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l9 5-9 5-9-5 9-5z"/></svg><span>Add cover</span></div></div>
-          <div class="card-body">
-            <span class="tag tag-accent">Dev Log</span>
-            <h3>Modeling a Class C RV Through Blender MCP</h3>
-            <p>Notes from scripting material assignment across ~89 mesh objects instead of clicking through each one.</p>
-            <div class="article-meta"><span>Jul 5, 2026</span><span class="dot-sep">8 min read</span></div>
-          </div>
-        </article>
-      </a>
-
-      <a href="article.html" data-article data-title="technical tutorial dotween ui" data-category="tutorial" style="text-decoration:none;">
-        <article class="article-card reveal">
-          <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l4-10 4 6 3-4 5 8"/></svg><span>Add cover</span></div></div>
-          <div class="card-body">
-            <span class="tag tag-accent">Tutorial</span>
-            <h3>A Practical Guide to DOTween UI Animation</h3>
-            <p>The handful of DOTween patterns I reach for on every menu and HUD element.</p>
-            <div class="article-meta"><span>Jun 27, 2026</span><span class="dot-sep">10 min read</span></div>
-          </div>
-        </article>
-      </a>
-
-      <a href="article.html" data-article data-title="lessons learned neat flappy bird" data-category="devlog" style="text-decoration:none;">
-        <article class="article-card reveal">
-          <div class="thumb"><div class="thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/></svg><span>Add cover</span></div></div>
-          <div class="card-body">
-            <span class="tag tag-accent">Lessons Learned</span>
-            <h3>What Reading NEAT's Source Taught Me</h3>
-            <p>Genomes, fitness functions, and species stagnation — learning neuroevolution by reading, not writing.</p>
-            <div class="article-meta"><span>Jun 18, 2026</span><span class="dot-sep">6 min read</span></div>
-          </div>
-        </article>
-      </a>
-
-    </div>
+    <!-- Article Card grid — rendered by js/journal.js from js/articles-data.js.
+         Each card links to article.html?slug=... for the dedicated Article Page. -->
+    <div class="grid grid-3" id="journal-grid"></div>
 
     <div class="empty-state journal-empty" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -214,6 +124,8 @@
 
 <script src="js/navigation.js"></script>
 <script src="js/darkmode.js"></script>
+<script src="js/articles-data.js"></script>
+<script src="js/journal.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
