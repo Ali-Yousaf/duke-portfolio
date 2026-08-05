@@ -58,41 +58,7 @@
        A single-devlog article — proves the system works fine for a one-off
        write-up too, not just multi-part devlog series.
        ---------------------------------------------------------------------- */
-    {
-      slug: 'whisker-and-hearth',
-      title: 'How I Built Whisker & Hearth in 72 Hours',
-      excerpt: 'A full breakdown of the stat-driven cat-care sim I built for Cozy Autumn Jam 2025 — the DOTween UI system, two embedded minigames, and everything that broke along the way.',
-      category: 'postmortem',
-      categoryLabel: 'Postmortem',
-      date: '2026-08-02',
-      displayDate: 'Aug 2, 2026',
-      author: 'Duke',
-      featured: true,
-      coverImage: null,
-      tags: ['Postmortem', 'Unity', 'DOTween', 'Game Jam'],
-      devlogs: [
-        {
-          id: 'writeup',
-          title: 'How I Built Whisker & Hearth in 72 Hours',
-          date: '2026-08-02',
-          displayDate: 'Aug 2, 2026',
-          readTime: '9 min read',
-          html:
-            '<p>Cozy Autumn Jam 2025 gave us 72 hours and a theme — cozy companions — and I decided fairly early that I wanted to build something small, stat-driven, and a little silly: a cat-care sim where the cat\u2019s mood actually moves the story forward.</p>' +
-            '<h2>Starting with the stat system</h2>' +
-            '<p>Before touching any UI, I built the core loop as a singleton stat manager with three serialized sliders — Mood, Hunger, and Love. Keeping every value inspector-tunable meant I could rebalance decay rates and minigame rewards without touching code, which mattered a lot once playtesting started on day two.</p>' +
-            '<blockquote>If a number needs tuning more than once, it belongs in the inspector, not in code.</blockquote>' +
-            '<h2>Wiring up DOTween</h2>' +
-            '<p>Almost every UI element in the game — sliders, panel transitions, button feedback — runs through DOTween. It\u2019s a small dependency for a lot of leverage: sequenced tweens made the mood-slider \u201cwobble\u201d feel intentional instead of jarring, and panel fades made scene transitions feel considered even under a tight deadline.</p>' +
-            '<pre><code>transform.DOScale(1.05f, 0.15f).SetLoops(2, LoopType.Yoyo);</code></pre>' +
-            '<h2>Two minigames, one weekend</h2>' +
-            '<p>The chess puzzle and the GeoGuessr-style guesser were both meant to be quick side activities that fed back into the main stat loop. Getting their panels to activate and deactivate cleanly — without leaving stray colliders or canvases active in the background — turned out to be the trickiest debugging stretch of the whole jam.</p>' +
-            '<h2>What I\u2019d do differently</h2>' +
-            '<p>Canvas render-mode mismatches cost me a few hours I didn\u2019t have to spare. Next time, I\u2019m locking the render mode convention for every scene before building a single panel, not after the third one breaks.</p>'
-        }
-      ]
-    },
-
+       
     /* ----------------------------------------------------------------------
        ARTICLE: Dungeon Crawler devlogs
        A real multi-devlog series, rendered chronologically on article.html.
