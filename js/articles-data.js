@@ -39,7 +39,7 @@
 
      // OPTION A — write the HTML straight into the registry (recommended,
      // works with zero setup, no server required):
-     html: `<h5>What I worked on</h5><p>...manually written HTML...</p>`
+     html: `<h3>What I worked on</h3><p>...manually written HTML...</p>`
 
      // OPTION B — keep the devlog in its own .html file (handy if you're
      // already running a local server / editing in an HTML-aware tool) and
@@ -83,15 +83,15 @@
           displayDate: 'August 4, 2026',
           readTime: '4 min read',
           html:
-            '<h5>What I worked on</h5>' +
+            '<h3>What I worked on</h3>' +
             '<p>Implemented player movement, input handling, and basic animations for walking, running, and attacking to validate the feel of the core loop.</p>' +
-            '<h5>What changed</h5>' +
+            '<h3>What changed</h3>' +
             '<ul><li>Added player movement controller with acceleration and dodge roll</li><li>Hooked up walk/run/attack animation states</li></ul>' +
-            '<h5>Problems I hit</h5>' +
+            '<h3>Problems I hit</h3>' +
             '<p>Smooth acceleration felt off at higher speeds; attack collision missed fast-moving enemies.</p>' +
-            '<h5>What I learned</h5>' +
+            '<h3>What I learned</h3>' +
             '<p>Simpler, deterministic movement produces more reliable combat hits; small hitboxes and consistent frame-based checks improved responsiveness.</p>' +
-            '<h5>Next devlog</h5>' +
+            '<h3>Next devlog</h3>' +
             '<p>Polish combat feedback with particles and sound, and add one enemy type with patrol behavior.</p>'
         },
         {
@@ -101,15 +101,15 @@
           displayDate: 'August 4, 2026',
           readTime: '3 min read',
           html:
-            '<h5>What I worked on</h5>' +
+            '<h3>What I worked on</h3>' +
             '<p>Built a modular tilemap system and sketched the first playable level to test navigation and room flow.</p>' +
-            '<h5>What changed</h5>' +
+            '<h3>What changed</h3>' +
             '<ul><li>Implemented tilemap renderer and collision layers</li><li>Created a starter map with rooms and corridor transitions</li></ul>' +
-            '<h5>Problems I hit</h5>' +
+            '<h3>Problems I hit</h3>' +
             '<p>Tile collisions occasionally caused the player to snag on corners; some tiles needed separate collision shapes.</p>' +
-            '<h5>What I learned</h5>' +
+            '<h3>What I learned</h3>' +
             '<p>Separate collision geometry for walkable and blocking tiles simplified movement fixes and allowed visual-only tiles for decoration.</p>' +
-            '<h5>Next devlog</h5>' +
+            '<h3>Next devlog</h3>' +
             '<p>Iterate on tile collision and add props that affect player movement.</p>'
         },
         {
@@ -119,15 +119,15 @@
           displayDate: 'August 4, 2026',
           readTime: '4 min read',
           html:
-            '<h5>What I worked on</h5>' +
+            '<h3>What I worked on</h3>' +
             '<p>Implemented an enemy entity with basic AI: idle, patrol, chase, and attack states to test combat interactions.</p>' +
-            '<h5>What changed</h5>' +
+            '<h3>What changed</h3>' +
             '<ul><li>Added enemy prefab with state machine for AI</li><li>Created basic pathing and line-of-sight checks</li></ul>' +
-            '<h5>Problems I hit</h5>' +
+            '<h3>Problems I hit</h3>' +
             '<p>Pathing jittered in tight corridors and chasing could push enemies through thin walls if not clamped.</p>' +
-            '<h5>What I learned</h5>' +
+            '<h3>What I learned</h3>' +
             '<p>Simple state machines are sufficient early on; later iterations can add smoother steering and A* for more complex maps.</p>' +
-            '<h5>Next devlog</h5>' +
+            '<h3>Next devlog</h3>' +
             '<p>Refine enemy pathing, add patrol variations, and tune combat balance.</p>'
         }
 
@@ -145,49 +145,49 @@
           displayDate: 'August 11, 2026',
           readTime: '3 min read',
           html:
-            '<h5>What I worked on</h5><p>...</p>' +
-            '<h5>What changed</h5><ul><li>...</li></ul>' +
-            '<h5>Problems I hit</h5><p>...</p>' +
-            '<h5>What I learned</h5><p>...</p>' +
-            '<h5>Next devlog</h5><p>...</p>'
+            '<h3>What I worked on</h3><p>...</p>' +
+            '<h3>What changed</h3><ul><li>...</li></ul>' +
+            '<h3>Problems I hit</h3><p>...</p>' +
+            '<h3>What I learned</h3><p>...</p>' +
+            '<h3>Next devlog</h3><p>...</p>'
         }
         ------------------------------------------------------------------ */
       ]
+    },
+    
+    {
+  slug: 'co-op-horror-game',
+  title: 'Co-op Horror Game — Devlogs',
+  excerpt: 'Developing a multiplayer co-op horror survival game in Unity, focusing on networking, survival mechanics, and immersive gameplay.',
+  category: 'devlog',
+  categoryLabel: 'Devlog',
+  date: '2026-08-05',
+  displayDate: 'Aug 5, 2026',
+  author: 'Duke',
+  featured: false,
+  coverImage: null,
+  tags: ['Devlog', 'Unity', 'Co-op Horror', 'Netcode'],
+  devlogs: [
+    {
+      id: 'devlog-1',
+      title: 'Devlog #1: Built the Player Status System',
+      date: '2026-08-05',
+      displayDate: 'August 5, 2026',
+      readTime: '5 min read',
+      html:
+        '<h3>What I worked on</h3>' +
+        '<p>Today was focused on laying the foundation for the survival mechanics. I implemented a complete player status system with Hunger, Thirst, and Stamina, each featuring configurable drain and recovery rates. I also improved the interaction system by switching from an overlap sphere to a raycast, making interactions much more intuitive in first-person.</p>' +
+        '<h3>What changed</h3>' +
+        '<ul><li>Implemented Hunger, Thirst, and Stamina status bars.</li><li>Added stamina drain while sprinting and automatic regeneration when resting.</li><li>Disabled sprinting when stamina becomes too low and re-enabled it after recovering.</li><li>Added reusable functions to restore or drain player stats for future consumable items.</li><li>Replaced sphere-based interaction detection with a camera raycast.</li><li>Designed the foundation for a generic consumable item system using enums for different item types.</li><li>Set up a Git feature branch workflow for multiplayer development.</li></ul>' +
+        '<h3>Problems I hit</h3>' +
+        '<p>While designing consumable items, I realized that networked objects cannot simply be destroyed from a client. Since the game uses Unity Netcode, pickups will need to be handled by the host to keep all players synchronized.</p>' +
+        '<h3>What I learned</h3>' +
+        '<p>Planning systems with multiplayer in mind from the beginning prevents major refactoring later. Building reusable status functions and generic consumable logic will make adding new survival mechanics much easier as the project grows.</p>' +
+        '<h3>Next devlog</h3>' +
+        '<p>Probably finish the multiplayer-safe consumable item system, and add more consumeables.</p>'
     }
-
-    /* ------------------------------------------------------------------------
-       EXAMPLE — ADD A BRAND NEW ARTICLE
-       Copy this whole block, paste it above this comment (or anywhere in the
-       ARTICLES array, order doesn't matter), fill it in, and:
-         - it appears as a new Article Card on journal.html automatically
-         - it becomes viewable at article.html?slug=your-new-slug
-         - it shows up under the matching filter chip automatically
-       That's the entire process — one object, one file.
-    ------------------------------------------------------------------------
-    ,{
-      slug: 'your-new-project',                 // must be unique + URL-safe
-      title: 'Your New Project — Devlogs',
-      excerpt: 'A one or two sentence summary shown on the card.',
-      category: 'devlog',                       // all | devlog | unity-tips | shaders | postmortem | tutorial
-      categoryLabel: 'Devlog',
-      date: '2026-09-01',                       // most recent devlog date — controls grid ordering
-      displayDate: 'Sep 1, 2026',
-      author: 'Duke',
-      featured: false,
-      coverImage: null,                         // or 'assets/your-project-cover.jpg'
-      tags: ['Devlog', 'Unity'],
-      devlogs: [
-        {
-          id: 'devlog-1',
-          title: 'Devlog #1: Short descriptive title',
-          date: '2026-09-01',
-          displayDate: 'September 1, 2026',
-          readTime: '3 min read',
-          html: '<h5>What I worked on</h5><p>...</p>'
-        }
-      ]
-    }
-    ------------------------------------------------------------------------ */
+  ]
+}
   ];
 
   /* ---------------------------------------------------------------------
