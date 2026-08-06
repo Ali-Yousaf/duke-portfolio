@@ -164,7 +164,7 @@
     date: '2026-08-05',
     displayDate: 'Aug 5, 2026',
     author: 'Duke',
-    featured: false,
+    featured: true,
     coverImage: null,
     tags: ['Devlog', 'Unity', 'Co-op Horror', 'Netcode'],
     devlogs: [
@@ -206,7 +206,7 @@
         '<p>Continue expanding the survival mechanics by adding more usable items such as fuel cans, batteries, and medkits, while also beginning work on an inventory system and additional multiplayer interactions.</p>'
     }
   ]
-},
+    },
 
     {
       slug: 'better-flappy-bird',
@@ -330,9 +330,52 @@
             '<p>The project is feature complete. Future updates, if any, will focus on new content and additional quality-of-life improvements.</p>'
     }
   ]
-}
+    },
 
-  ];
+    {
+    slug: 'unity-component-caching',
+    title: 'Stop Calling GetComponent() Every Frame',
+    excerpt: 'A simple optimization that improves performance and keeps your Unity code cleaner by caching component references.',
+    category: 'unity-tips',
+    categoryLabel: 'Unity Tip',
+    date: '2026-08-06',
+    displayDate: 'Aug 6, 2026',
+    author: 'Duke',
+    featured: false,
+    coverImage: null,
+    tags: ['Unity', 'Performance', 'C#', 'Optimization'],
+    devlogs: [
+        {
+            id: 'tip-1',
+            title: 'Unity Tip #1: Cache Your Components',
+            date: '2026-08-06',
+            displayDate: 'August 6, 2026',
+            readTime: '3 min read',
+            html:
+                '<h3>The Problem</h3>' +
+                '<p>One of the most common mistakes beginners make is calling <code>GetComponent&lt;T&gt;()</code> inside <code>Update()</code>. Although Unity has optimized it over the years, it is still an unnecessary lookup that happens every frame.</p>' +
+
+                '<h3>The Wrong Way</h3>' +
+                '<pre><code>void Update()\n{\n    GetComponent&lt;Rigidbody&gt;().AddForce(Vector3.forward);\n}</code></pre>' +
+
+                '<h3>The Better Way</h3>' +
+                '<p>Cache the component once in <code>Awake()</code> or <code>Start()</code> and reuse the reference.</p>' +
+
+                '<pre><code>private Rigidbody rb;\n\nvoid Awake()\n{\n    rb = GetComponent&lt;Rigidbody&gt;();\n}\n\nvoid Update()\n{\n    rb.AddForce(Vector3.forward);\n}</code></pre>' +
+
+                '<h3>Why It Matters</h3>' +
+                '<ul><li>Reduces unnecessary component lookups.</li><li>Improves performance when used across many GameObjects.</li><li>Makes your code cleaner and easier to read.</li><li>Creates a good habit for larger projects.</li></ul>' +
+
+                '<h3>When Is It Okay?</h3>' +
+                '<p>If you only call <code>GetComponent()</code> once during initialization, there is nothing to worry about. The issue comes from repeatedly calling it every frame or inside frequently executed loops.</p>' +
+
+                '<h3>Takeaway</h3>' +
+                '<p>Cache component references whenever you use them repeatedly. It is a small habit that scales well as your project grows.</p>'
+        }
+    ]
+    },
+  
+];
 
   /* ---------------------------------------------------------------------
      Helpers — everything journal.html / article.html need. Nothing below
