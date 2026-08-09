@@ -57,6 +57,11 @@
   --dur-med: 320ms;
 }
 
+/* Hide the nav actions (light/dark) for now */
+.nav-actions{
+  display: none !important;
+}
+
 /* ---------- Theme variants ---------- */
 html[data-theme="light"]{
   --bg:            #F4F6FA;
