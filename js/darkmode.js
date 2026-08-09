@@ -19,10 +19,13 @@
     });
   }
 
+  // The `data-theme` attribute on <html> is the single source of truth —
+  // it's set before paint by the inline script in <head>, and applyTheme()
+  // keeps it in sync after every toggle. Reading from localStorage here too
+  // (as a second source of truth) is what causes the toggle to misfire when
+  // the two disagree, so this only ever reads the live DOM state.
   function currentTheme() {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === 'light' || stored === 'dark') return stored;
-    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
   document.addEventListener('DOMContentLoaded', () => {
