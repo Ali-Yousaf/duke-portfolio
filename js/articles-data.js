@@ -53,16 +53,6 @@
 (function () {
   var ARTICLES = [
 
-    /* ----------------------------------------------------------------------
-       ARTICLE: Whisker & Hearth postmortem
-       A single-devlog article — proves the system works fine for a one-off
-       write-up too, not just multi-part devlog series.
-       ---------------------------------------------------------------------- */
-       
-    /* ----------------------------------------------------------------------
-       ARTICLE: Dungeon Crawler devlogs
-       A real multi-devlog series, rendered chronologically on article.html.
-       ---------------------------------------------------------------------- */
     {
       slug: 'dungeon-crawler',
       title: 'Dungeon Crawler — Devlogs',
@@ -154,6 +144,38 @@
         ------------------------------------------------------------------ */
       ]
     },
+
+    {
+  slug: 'Pakistan Game Jam',
+  title: 'Pakistan Game Jam — Devlogs',
+  excerpt: 'Building a desktop game where you play as a Dinosaur having a 9-5 job.',
+  category: 'devlog',
+  categoryLabel: 'Devlog',
+  date: '2026-08-11',
+  displayDate: 'Aug 11, 2026',
+  author: 'Duke',
+  featured: true,
+  coverImage: null,
+  tags: ['Unity', 'DOTween', 'UI', 'Game Jam'],
+  devlogs: [
+    {
+      id: 'devlog-1',
+      title: 'Devlog #1: Built the Desktop System',
+      date: '2026-08-11',
+      displayDate: 'August 11, 2026',
+      readTime: '3 min read',
+      html:
+        '<h3>What I worked on</h3>' +
+        '<p>Today I focused on building the computer desktop that will serve as the main interface for my dinosaur-themed 9-to-5 game.</p>' +
+        '<p>I added the taskbar, app icons, reusable app windows, and a system for opening and closing applications. Windows can also be minimized, maximized, restored, and brought to the front.</p>' +
+        '<h3>Small details</h3>' +
+        '<p>I added DOTween animations for opening and minimizing windows, randomized their spawn positions, and created a taskbar system that lets the player switch between open apps.</p>' +
+        '<p>I also added an in-game clock displaying both the time and date, which will later drive the workday and task deadlines.</p>' +
+        '<h3>Next</h3>' +
+        '<p>Next I will start building the individual office applications and connect them to a central task system.</p>'
+    }
+  ]
+},
     
     {
     slug: 'co-op-horror-game',
@@ -164,7 +186,7 @@
     date: '2026-08-05',
     displayDate: 'Aug 5, 2026',
     author: 'Duke',
-    featured: true,
+    featured: false,
     coverImage: null,
     tags: ['Devlog', 'Unity', 'Co-op Horror', 'Netcode'],
     devlogs: [
@@ -392,7 +414,7 @@
   
 ];
 
-  /* ---------------------------------------------------------------------
+  /* ------------------- NOTHING TO BE CHANGED UNDER THIS LINE --------------------------------------------------
      Helpers — everything journal.html / article.html need. Nothing below
      this line needs to change when you add content above.
      --------------------------------------------------------------------- */
