@@ -175,7 +175,7 @@
         '<p>Next I will start building the individual office applications and connect them to a central task system.</p>'
     }
   ]
-},
+    },
     
     {
     slug: 'co-op-horror-game',
@@ -368,6 +368,8 @@
     }
   ]
     },
+    
+    // UNITY TIPS ----------------------------
 
     {
     slug: 'unity-component-caching',
@@ -409,8 +411,72 @@
                 '<h3>Takeaway</h3>' +
                 '<p>Cache component references whenever you use them repeatedly. It is a small habit that scales well as your project grows.</p>'
         }
-    ]
+      ]
     },
+
+    {
+    slug: 'unity-centralized-update-system',
+    title: 'Stop Putting Update() on Everything',
+    excerpt: 'A scalable Unity architecture for reducing unnecessary Update() calls and gaining better control over large gameplay systems.',
+    category: 'unity-tips',
+    categoryLabel: 'Unity Tip',
+    date: '2026-08-16',
+    displayDate: 'Aug 16, 2026',
+    author: 'Duke',
+    featured: false,
+    coverImage: null,
+    tags: ['Unity', 'Performance', 'C#', 'Architecture', 'Optimization'],
+    devlogs: [
+        {
+            id: 'tip-2',
+            title: 'Unity Tip #2: Stop Putting Update() on Everything',
+            date: '2026-08-16',
+            displayDate: 'August 16, 2026',
+            readTime: '5 min read',
+            html:
+                '<h3>The Problem</h3>' +
+                '<p>One common scalability issue in Unity projects is having hundreds of gameplay objects each running their own <code>Update()</code> method. Enemies, projectiles, pickups, interactables, and other systems may all be receiving an Update call every frame, even when they do not actually need to perform any work.</p>' +
+
+                '<pre><code>public class Enemy : MonoBehaviour\n{\n    private void Update()\n    {\n        CheckForPlayer();\n        UpdateMovement();\n        UpdateTarget();\n    }\n}</code></pre>' +
+
+                '<p>A single Update call is usually cheap, but unnecessary per-frame work can become significant when multiplied across hundreds or thousands of objects.</p>' +
+
+                '<h3>A Better Approach</h3>' +
+                '<p>For larger systems, you can centralize your update logic and allow only registered objects to receive a custom tick. An interface is a simple way to define this behaviour.</p>' +
+
+                '<pre><code>public interface ITickable\n{\n    void Tick(float deltaTime);\n}</code></pre>' +
+
+                '<p>Your gameplay objects can then implement the interface instead of relying directly on <code>MonoBehaviour.Update()</code>.</p>' +
+
+                '<pre><code>public class Enemy : MonoBehaviour, ITickable\n{\n    public void Tick(float deltaTime)\n    {\n        CheckForPlayer();\n        UpdateMovement(deltaTime);\n    }\n}</code></pre>' +
+
+                '<h3>Centralized Tick Manager</h3>' +
+                '<p>A manager can maintain a list of active tickable objects and update them from one central loop.</p>' +
+
+                '<pre><code>public class TickManager : MonoBehaviour\n{\n    private readonly List&lt;ITickable&gt; tickables = new();\n\n    private void Update()\n    {\n        float deltaTime = Time.deltaTime;\n\n        for (int i = 0; i &lt; tickables.Count; i++)\n        {\n            tickables[i].Tick(deltaTime);\n        }\n    }\n\n    public void Register(ITickable tickable)\n    {\n        if (!tickables.Contains(tickable))\n            tickables.Add(tickable);\n    }\n\n    public void Unregister(ITickable tickable)\n    {\n        tickables.Remove(tickable);\n    }\n}</code></pre>' +
+
+                '<h3>Why It Matters</h3>' +
+                '<p>The biggest advantage is not simply reducing the number of <code>Update()</code> methods. A centralized system gives you control over <strong>when</strong> and <strong>how often</strong> different gameplay systems are updated.</p>' +
+
+                '<ul><li>Register only active gameplay objects.</li><li>Unregister objects that no longer need updates.</li><li>Update distant AI less frequently.</li><li>Skip unnecessary processing for objects outside the gameplay area.</li><li>Centralize and profile gameplay update logic more easily.</li></ul>' +
+
+                '<h3>Updating Distant Objects Less Frequently</h3>' +
+                '<p>You can take this concept further by changing the update frequency based on distance or importance. For example, an enemy far away from the player might not need to perform expensive AI calculations every frame.</p>' +
+
+                '<pre><code>if (distanceToPlayer &gt; 30f)\n{\n    // Update AI less frequently.\n}</code></pre>' +
+
+                '<p>This approach can be especially useful for games with large numbers of enemies, NPCs, projectiles, environmental systems, or simulated objects.</p>' +
+
+                '<h3>Do not Over-Optimize</h3>' +
+                '<p>This does not mean every Unity project needs a custom update manager. If your game only has a few dozen active objects, normal <code>Update()</code> methods are usually perfectly reasonable.</p>' +
+
+                '<p>The important lesson is to optimize based on an actual performance problem rather than removing Unity features simply because they might be inefficient.</p>' +
+
+                '<h3>Takeaway</h3>' +
+                '<p><code>Update()</code> is convenient, but convenience does not always scale. For larger systems, a centralized tick architecture can give you much more control over what gets updated, when it gets updated, and how frequently it runs.</p>'
+        }
+    ]
+},
   
 ];
 
