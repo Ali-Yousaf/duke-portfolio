@@ -154,7 +154,7 @@
   date: '2026-08-11',
   displayDate: 'Aug 11, 2026',
   author: 'Duke',
-  featured: true,
+  featured: false,
   coverImage: null,
   tags: ['Unity', 'DOTween', 'UI', 'Game Jam'],
   devlogs: [
@@ -186,7 +186,7 @@
     date: '2026-08-05',
     displayDate: 'Aug 5, 2026',
     author: 'Duke',
-    featured: false,
+    featured: true,
     coverImage: null,
     tags: ['Devlog', 'Unity', 'Co-op Horror', 'Netcode'],
     devlogs: [
@@ -229,17 +229,41 @@
           },
 
           {
-          id: 'devlog-3',
-          title: 'Devlog #3: 3D Models',
-          date: '2026-08-07',
-          displayDate: 'August 7, 2026',
-          readTime: '1 min read',
-          html:
-          '<h3>What I worked on</h3>' +
-          '<p>Fixed the previous camper model and added in game assets/objects.</p>' +
-          '<h3>Next devlog</h3>' +
-          '<p>No idea for now :)</p>'
-          }
+            id: 'devlog-3',
+            title: 'Devlog #3: 3D Models',
+            date: '2026-08-07',
+            displayDate: 'August 7, 2026',
+            readTime: '1 min read',
+            html:
+            '<h3>What I worked on</h3>' +
+            '<p>Fixed the previous camper model and added in game assets/objects.</p>' +
+            '<h3>Next devlog</h3>' +
+            '<p>No idea for now :)</p>'
+          },
+          
+          {
+            id: 'devlog-4',
+            title: 'Devlog #4: Modular Interactions, Keys & Doors',
+            date: '2026-08-19',
+            displayDate: 'August 19, 2026',
+            readTime: '3 min read',
+            html:
+            '<h3>What I worked on</h3>' +
+            '<p>Added a throw force bar UI. Built a modular interaction framework using IInteractable, IPickupable, and IUsable.</p>' +
+            '<h3>What changed</h3>' +
+            '<ul><li>Charge-up throw bar with DOTween fade and color shift.</li>' +
+            '<li>Unified pickup and interact under one E-press path.</li>' +
+            '<li>Keys are now held items that unlock doors via left-click, like the flashlight.</li>' +
+            '<li>Doors use an Animator trigger instead of a DOTween rotation.</li>' +
+            '<li>Networked door lock/open state with NetworkVariables.</li>' +
+            '<li>Added an IAutoInteractable interface so keyless doors open on sight.</li></ul>' +
+            '<h3>Problems I hit</h3>' +
+            '<p>A UI script disabled its own GameObject, killing its own Update loop. Fixed by using CanvasGroup alpha instead. Also avoided two components both implementing IPickupable on the same object.</p>' +
+            '<h3>What I learned</h3>' +
+            '<p>Small, composable interfaces made it easy to redesign how keys worked without touching the rest of the interaction code.</p>' +
+            '<h3>Next devlog</h3>' +
+            '<p>Only God knows.</p>'
+            },
 
 
     ]
