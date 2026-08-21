@@ -392,7 +392,166 @@
     }
   ]
     },
-    
+
+    {
+  slug: 'minimalist-game-jam',
+  title: 'Minimalist Game Jam — Devlogs',
+  excerpt: 'Building a top-down survival shooter for a game jam in Unity — enemy variety, boss fights, powerup unlocks, and a maze finale.',
+  category: 'devlog',
+  categoryLabel: 'Devlog',
+  date: '2026-04-27',
+  displayDate: 'Apr 27, 2026',
+  author: 'Duke',
+  featured: true,
+  coverImage: null,
+  tags: ['Devlog', 'Unity', 'Game Jam', 'Survival Shooter'],
+  devlogs: [
+    {
+      id: 'devlog-1',
+      title: 'Devlog #1: Core Shooting Loop and Enemy Variety',
+      date: '2026-02-28',
+      displayDate: 'February 28, 2026',
+      readTime: '2 min read',
+      html:
+        '<h3>What I worked on</h3>' +
+        '<p>Kicked off the jam project with the core gameplay loop — shooting and enemies to shoot at. Got the base movement and shooting working first, then layered enemy variety on top.</p>' +
+        '<h3>What changed</h3>' +
+        '<ul><li>Set up the initial project and shooting mechanic.</li><li>Added multiple enemy types with distinct behavior.</li><li>Added upgrade milestones tied to progression.</li><li>Added sound effects and particle effects for feedback.</li><li>Added an enemy spawner and did an early polish pass.</li></ul>' +
+        '<h3>Problems I hit</h3>' +
+        '<p>Getting the spawner to scale enemy variety without overwhelming the player early on took some tuning.</p>' +
+        '<h3>What I learned</h3>' +
+        '<p>Adding audio and particles early, even placeholder ones, makes it much easier to judge if a mechanic actually feels good.</p>' +
+        '<h3>Next devlog</h3>' +
+        '<p>Add UI, scoring, and push toward a shippable first build.</p>'
+    },
+    {
+      id: 'devlog-2',
+      title: 'Devlog #2: Stats, Scoring, and First Ship',
+      date: '2026-03-03',
+      displayDate: 'March 3, 2026',
+      readTime: '2 min read',
+      html:
+        '<h3>What I worked on</h3>' +
+        '<p>Focused on wrapping the core loop into an actual playable build — stats, a pause menu, scoring, and a satisfying &quot;clear the screen&quot; moment.</p>' +
+        '<h3>What changed</h3>' +
+        '<ul><li>Added a stats display and pause menu.</li><li>Added a highscore and per-enemy-type kill counter.</li><li>Added a rocket ability that kills all enemies on screen.</li><li>Ran several polish passes and fixed a small upgrade manager bug.</li><li>Shipped the first playable version.</li></ul>' +
+        '<h3>Problems I hit</h3>' +
+        '<p>The upgrade manager had an edge case that only showed up after multiple upgrade milestones stacked — took a couple passes to track down.</p>' +
+        '<h3>What I learned</h3>' +
+        '<p>&quot;Final polish&quot; is never actually final — better to timebox it and ship than keep chasing small tweaks.</p>' +
+        '<h3>Next devlog</h3>' +
+        '<p>Start layering in powerups, beginning with a player shield.</p>'
+    },
+    {
+      id: 'devlog-3',
+      title: 'Devlog #3: Player Shield Powerup',
+      date: '2026-03-23',
+      displayDate: 'March 23, 2026',
+      readTime: '1 min read',
+      html:
+        '<h3>What I worked on</h3>' +
+        '<p>Added the first defensive powerup — a player shield — and got it fully hooked into the existing damage pipeline.</p>' +
+        '<h3>What changed</h3>' +
+        '<ul><li>Added a player shield powerup.</li><li>Fixed shield activation and damage-absorption logic.</li><li>Hooked the shield into the player&apos;s existing health and damage flow.</li></ul>' +
+        '<h3>Problems I hit</h3>' +
+        '<p>The shield initially absorbed damage in the wrong order relative to other damage modifiers, which needed a logic fix.</p>' +
+        '<h3>What I learned</h3>' +
+        '<p>Defensive powerups need to plug into a single, well-defined damage pipeline — bolting them on separately causes ordering bugs.</p>' +
+        '<h3>Next devlog</h3>' +
+        '<p>Introduce a new enemy type with area-of-effect explosions.</p>'
+    },
+    {
+      id: 'devlog-4',
+      title: 'Devlog #4: Bomber Enemy and Explosive Bullets',
+      date: '2026-03-26',
+      displayDate: 'March 26, 2026',
+      readTime: '2 min read',
+      html:
+        '<h3>What I worked on</h3>' +
+        '<p>Built a new bomber enemy type along with an explosive bullet variant, both centered around area damage and proximity-based tension.</p>' +
+        '<h3>What changed</h3>' +
+        '<ul><li>Added the bomber enemy with movement and explosion logic.</li><li>Added proximity ticking so the bomber telegraphs its explosion.</li><li>Built explosive bullets end-to-end: canvas feedback, core logic, and directional explosion effects.</li><li>Fixed a bug in the bomber&apos;s behavior and cleaned up audio issues.</li></ul>' +
+        '<h3>Problems I hit</h3>' +
+        '<p>Getting the bomber&apos;s proximity ticking to feel threatening without being unfair required several iterations on timing.</p>' +
+        '<h3>What I learned</h3>' +
+        '<p>Telegraphing enemy attacks (audio and visual ticking) matters as much as the mechanic itself — players need to see danger coming.</p>' +
+        '<h3>Next devlog</h3>' +
+        '<p>Add a dash ability and start work on a proper boss encounter.</p>'
+    },
+    {
+      id: 'devlog-5',
+      title: 'Devlog #5: Dash Movement and Tank Boss',
+      date: '2026-03-28',
+      displayDate: 'March 28, 2026',
+      readTime: '2 min read',
+      html:
+        '<h3>What I worked on</h3>' +
+        '<p>Added a dash movement option for the player and introduced the first boss encounter — a tank enemy with its own health system and spawner.</p>' +
+        '<h3>What changed</h3>' +
+        '<ul><li>Added dash movement for more mobility options.</li><li>Added the tank boss and a dedicated spawner for it.</li><li>Built a tank health bar and wired up tank health tracking.</li><li>Fixed tank movement and enemy spawning issues.</li></ul>' +
+        '<h3>Problems I hit</h3>' +
+        '<p>Tank movement initially fought with the spawner&apos;s placement logic, causing it to occasionally spawn stuck against level geometry.</p>' +
+        '<h3>What I learned</h3>' +
+        '<p>Boss enemies benefit from their own dedicated spawner and health system rather than reusing the generic enemy pipeline — it is worth the extra setup.</p>' +
+        '<h3>Next devlog</h3>' +
+        '<p>Finish the tank boss and add unlockable powerups.</p>'
+    },
+    {
+      id: 'devlog-6',
+      title: 'Devlog #6: Tank Boss Complete and Unlockable Powerups',
+      date: '2026-04-01',
+      displayDate: 'April 1, 2026',
+      readTime: '2 min read',
+      html:
+        '<h3>What I worked on</h3>' +
+        '<p>Closed out the tank boss with a rocket attack and a difficulty manager, then shifted focus to a progression system built around unlockable powerups.</p>' +
+        '<h3>What changed</h3>' +
+        '<ul><li>Added a tank rocket attack.</li><li>Built a difficulty manager to scale challenge over time.</li><li>Added a testing script and fixed audio issues.</li><li>Marked the tank boss as complete.</li><li>Added unlockable powerups and fixed the unlocking logic.</li></ul>' +
+        '<h3>Problems I hit</h3>' +
+        '<p>The unlocking logic had a state bug where powerups could unlock out of order under certain conditions.</p>' +
+        '<h3>What I learned</h3>' +
+        '<p>Writing a small testing script early made it much faster to verify boss attack patterns without playtesting the whole loop each time.</p>' +
+        '<h3>Next devlog</h3>' +
+        '<p>Build a proper entry scene and sequence for the unlock system.</p>'
+    },
+    {
+      id: 'devlog-7',
+      title: 'Devlog #7: Tank Entry Scene and Unlock Sequence',
+      date: '2026-04-12',
+      displayDate: 'April 12, 2026',
+      readTime: '2 min read',
+      html:
+        '<h3>What I worked on</h3>' +
+        '<p>Built a dedicated entry scene for the tank encounter and got the full powerup unlock sequence working end-to-end.</p>' +
+        '<h3>What changed</h3>' +
+        '<ul><li>Added a tank entry scene and fixed issues within it.</li><li>Fixed tank movement carried over from the boss work.</li><li>Implemented the unlocking sequence for powerups.</li><li>Fixed unlocking logic bugs and got the full sequence working reliably.</li></ul>' +
+        '<h3>Problems I hit</h3>' +
+        '<p>The unlock sequence needed several passes before state transitions (locked to unlocking to unlocked) were consistent across replays.</p>' +
+        '<h3>What I learned</h3>' +
+        '<p>Sequenced UI and gameplay moments like unlocks are much more reliable as an explicit state machine than as a chain of flags.</p>' +
+        '<h3>Next devlog</h3>' +
+        '<p>Polish the unlock sequence and build out the maze section.</p>'
+    },
+    {
+      id: 'devlog-8',
+      title: 'Devlog #8: Maze Section, Dialogue, and Reward Unlocking',
+      date: '2026-04-27',
+      displayDate: 'April 27, 2026',
+      readTime: '3 min read',
+      html:
+        '<h3>What I worked on</h3>' +
+        '<p>Polished the unlock sequence and then built out an entirely new maze section — including lighting, dialogue, and a reward-unlocking flow to cap it off.</p>' +
+        '<h3>What changed</h3>' +
+        '<ul><li>Polished the powerup unlock sequence.</li><li>Added the maze using a tile map, with darkness and a global URP lighting variable for atmosphere.</li><li>Switched maze lighting from a point light to a spot light and fixed camera size issues.</li><li>Added flares, music, and a dialogue manager for the maze section.</li><li>Added a new boss and fixed minor maze issues.</li><li>Got reward unlocking fully working, then fixed the maze manager and added entry, exit, and ending triggers.</li></ul>' +
+        '<h3>Problems I hit</h3>' +
+        '<p>The maze manager had a bug where the ending trigger could fire before the reward-unlocking sequence had finished, so I had to add an explicit check to gate it.</p>' +
+        '<h3>What I learned</h3>' +
+        '<p>Atmosphere-heavy sections like a dark maze need lighting decisions (point vs spot, global URP settings) made early — retrofitting them after gameplay is built is much more disruptive.</p>' +
+        '<h3>Next devlog</h3>' +
+        '<p>Final testing pass and wrap-up before submission.</p>'
+    }
+  ]
+},
     // UNITY TIPS ----------------------------
 
     {
