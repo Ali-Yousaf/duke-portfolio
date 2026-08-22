@@ -241,28 +241,26 @@
             '<p>No idea for now :)</p>'
           },
           
-          {
-            id: 'devlog-4',
-            title: 'Devlog #4: Modular Interactions, Keys & Doors',
-            date: '2026-08-19',
-            displayDate: 'August 19, 2026',
+ {
+            id: 'devlog-5',
+            title: 'Devlog #5: Chest Loot System and Audio Manager',
+            date: '2026-08-22',
+            displayDate: 'August 22, 2026',
             readTime: '3 min read',
             html:
             '<h3>What I worked on</h3>' +
-            '<p>Added a throw force bar UI. Built a modular interaction framework using IInteractable, IPickupable, and IUsable.</p>' +
+            '<p>Built a random loot system for chests, plus assorted audio hooks for the flashlight and door/chest interactions and more.</p>' +
             '<h3>What changed</h3>' +
-            '<ul><li>Charge-up throw bar with DOTween fade and color shift.</li>' +
-            '<li>Unified pickup and interact under one E-press path.</li>' +
-            '<li>Keys are now held items that unlock doors via left-click, like the flashlight.</li>' +
-            '<li>Doors use an Animator trigger instead of a DOTween rotation.</li>' +
-            '<li>Networked door lock/open state with NetworkVariables.</li>' +
-            '<li>Added an IAutoInteractable interface so keyless doors open on sight.</li></ul>' +
-            '<h3>Problems I hit</h3>' +
-            '<p>A UI script disabled its own GameObject, killing its own Update loop. Fixed by using CanvasGroup alpha instead. Also avoided two components both implementing IPickupable on the same object.</p>' +
+            '<ul><li>AudioManager singleton with positional SFX playback via PlayClipAtPoint.</li>' +
+            '<li>Flashlight now plays a toggle sound on both on and off through its existing NetworkVariable callback.</li>' +
+            '<li>Added debug logging across ChestObject for lock, unlock, and open state transitions.</li>' +
+            '<li>Copied the door/key unlock pattern onto a new ChestObject and Item_ChestKey.</li>' +
+            '<li>Built ChestRewardDispenser: server picks a random reward index and spawns the real networked item at a holder position.</li>' +
+            '<li>Iterated the reward reveal from a full spinning roulette display down to a simple direct spawn, once the added complexity wasn\'t worth it.</li></ul>' +
             '<h3>What I learned</h3>' +
-            '<p>Small, composable interfaces made it easy to redesign how keys worked without touching the rest of the interaction code.</p>' +
+            '<p>Random outcomes in coop always need to be decided on the server first and broadcast, never rolled independently per client. Also, cosmetic flourishes are easy to over-build - (simpler is often the better call).</p>' +
             '<h3>Next devlog</h3>' +
-            '<p>Only God knows.</p>'
+            '<p>WEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.</p>'
             },
 
 
