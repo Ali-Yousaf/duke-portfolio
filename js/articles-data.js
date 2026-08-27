@@ -282,7 +282,7 @@
                 '<h3>What I learned</h3>' +
                 '<p>Centralizing keybinds makes input changes much easier and prevents gameplay scripts from becoming filled with hardcoded keys. I also got a better understanding of how important it is to separate local input from networked gameplay logic when working with multiplayer weapons.</p>' +
                 '<h3>Next devlog</h3>' +
-                '<p>More multiplayer systems, more weapons, and probably another bug I\'ll have no idea how to fix.</p>'
+                '<p>More multiplayer systems, more weapons RAHHHHHHH.</p>'
             },
 
 
