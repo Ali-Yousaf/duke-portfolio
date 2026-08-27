@@ -241,7 +241,7 @@
             '<p>No idea for now :)</p>'
           },
           
- {
+          {
             id: 'devlog-5',
             title: 'Devlog #5: Chest Loot System and Audio Manager',
             date: '2026-08-22',
@@ -261,6 +261,28 @@
             '<p>Random outcomes in coop always need to be decided on the server first and broadcast, never rolled independently per client. Also, cosmetic flourishes are easy to over-build - (simpler is often the better call).</p>' +
             '<h3>Next devlog</h3>' +
             '<p>WEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.</p>'
+            },
+
+            {
+                id: 'devlog-6',
+                title: 'Devlog #6: Added KeyBindsManager.cs and GunSystem.cs',
+                date: '2026-08-26',
+                displayDate: 'August 26, 2026',
+                readTime: '3 min read',
+                html:
+                '<h3>What I worked on</h3>' +
+                '<p>This update focused on improving input management and continuing work on the multiplayer gun system. I added a centralized keybind manager so gameplay scripts no longer need to rely on hardcoded keys.</p>' +
+                '<h3>What changed</h3>' +
+                '<ul><li>Added KeyBindsManager.cs to store and manage the game\'s keybinds from a single place.</li>' +
+                '<li>Added getter and setter methods for gameplay actions such as interact, drop item, sprint, RV controls, and item usage.</li>' +
+                '<li>Added support for mouse buttons as keybinds, including left click through KeyCode.Mouse0.</li>' +
+                '<li>Updated item interaction code to use the KeyBindsManager instead of hardcoded Q and mouse button inputs.</li>' +
+                '<li>Added GunSystem.cs for handling the core weapon functionality.</li>' +
+                '<li>Started integrating the gun system with Unity Netcode so weapon actions can work correctly in multiplayer.</li></ul>' +
+                '<h3>What I learned</h3>' +
+                '<p>Centralizing keybinds makes input changes much easier and prevents gameplay scripts from becoming filled with hardcoded keys. I also got a better understanding of how important it is to separate local input from networked gameplay logic when working with multiplayer weapons.</p>' +
+                '<h3>Next devlog</h3>' +
+                '<p>More multiplayer systems, more weapons, and probably another bug I\'ll have no idea how to fix.</p>'
             },
 
 
