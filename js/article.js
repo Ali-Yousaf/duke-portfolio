@@ -28,11 +28,17 @@
 
   function renderCover(article) {
     var el = document.getElementById('article-cover');
-    el.innerHTML = article.coverImage
-      ? '<div class="thumb"><img src="' + escapeHtml(article.coverImage) + '" alt="" loading="lazy"></div>'
-      : '<div class="thumb"><div class="thumb-placeholder">' +
+    if (!el) return;
+    if (article.coverImage) {
+      el.innerHTML = '<div class="thumb"><img src="' + escapeHtml(article.coverImage) + '" alt="" loading="lazy"></div>';
+    } else if (window.ArticleThumbnails && window.ArticleThumbnails.getCategoryThumbnail) {
+      el.innerHTML = window.ArticleThumbnails.getCategoryThumbnail(article);
+    } else {
+      el.innerHTML =
+        '<div class="thumb"><div class="thumb-placeholder">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10v4M6 12h4M15 11h.01M17.5 13h.01"/></svg>' +
-        '<span>Add cover image</span></div></div>';
+        '<span>' + escapeHtml(article.categoryLabel) + '</span></div></div>';
+    }
   }
 
   function renderHeader(article) {
@@ -46,8 +52,10 @@
     document.getElementById('article-title').textContent = article.title;
 
     var meta = document.getElementById('article-meta');
+    var readTime = window.ArticleThumbnails ? window.ArticleThumbnails.getArticleReadTime(article) : '';
     meta.innerHTML =
       '<span>' + escapeHtml(article.displayDate) + '</span>' +
+      (readTime ? '<span class="dot-sep">' + escapeHtml(readTime) + '</span>' : '') +
       '<span class="dot-sep">' + escapeHtml(store.entryCountLabel(article)) + '</span>' +
       (article.author ? '<span class="dot-sep">By ' + escapeHtml(article.author) + '</span>' : '');
   }
@@ -86,8 +94,6 @@
 
     container.innerHTML = list.map(devlogBlockSkeleton).join('');
 
-    // Fill each devlog body once its content resolves — works whether the
-    // content was written inline (`html`) or lives in a separate file.
     list.forEach(function (devlog) {
       var section = document.getElementById(devlog.id);
       var body = section && section.querySelector('[data-devlog-body]');
@@ -100,15 +106,21 @@
     });
   }
 
-  var slug = new URLSearchParams(location.search).get('slug');
-  var article = slug ? store.getBySlug(slug) : store.getFeatured();
+  var params = new URLSearchParams(location.search);
+  var slug = params.get('slug');
+  if (!slug) {
+    renderNotFound();
+    return;
+  }
 
+  var article = store.getBySlug(slug);
   if (!article) {
     renderNotFound();
-  } else {
-    renderHeader(article);
-    renderCover(article);
-    renderDevlogs(article);
-    renderTags(article);
+    return;
   }
+
+  renderHeader(article);
+  renderCover(article);
+  renderDevlogs(article);
+  renderTags(article);
 })();

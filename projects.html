@@ -53,23 +53,58 @@
   <div class="container page-intro">
     <span class="eyebrow">Selected work</span>
     <h1>Projects</h1>
-    <p>Games, tools, and experiments — Unity builds, web utilities, coursework, and R&amp;D. Filter by category or open a card for the full breakdown.</p>
+    <p>Games, 3D models, tools, and technical experiments — Unity builds, Blender assets, AI systems, and interactive coursework. Search or filter below.</p>
+  </div>
   </div>
 
   <div class="container section" style="padding-top:0;">
 
-    <div class="filter-bar" role="group" aria-label="Filter projects by category">
-      <button class="filter-chip is-active" data-filter="all">All</button>
-      <button class="filter-chip" data-filter="games">Games</button>
-      <button class="filter-chip" data-filter="assets-tools">Assets/Tools</button>
-      <button class="filter-chip" data-filter="ai">AI</button>
-      <button class="filter-chip" data-filter="extra">Extra</button>
+    <div class="projects-toolbar reveal">
+      <div class="projects-search-row">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.3-4.3"/>
+          </svg>
+          <input
+            type="text"
+            class="search-input"
+            id="projects-search"
+            placeholder="Search projects by title, tag, or tech (e.g. Unity, C#, 3D, Blender)..."
+            aria-label="Search projects"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button class="search-clear-btn" id="search-clear" aria-label="Clear search">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="search-meta-count" id="search-counter">
+          Showing <strong>18</strong> projects
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        <button class="filter-chip is-active" data-filter="all">All</button>
+        <button class="filter-chip" data-filter="games">Games</button>
+        <button class="filter-chip" data-filter="art-3d">3D &amp; Art</button>
+        <button class="filter-chip" data-filter="assets-tools">Assets/Tools</button>
+        <button class="filter-chip" data-filter="ai">AI</button>
+        <button class="filter-chip" data-filter="extra">Extra</button>
+      </div>
     </div>
 
     <div class="grid grid-3">
 
       <!-- Project 1 -->
-      <article class="card reveal" data-category="games">
+      <article class="card reveal hud-corner-box" data-category="games">
+        <div class="card-header-bar">
+          <span class="category-label">Games</span>
+          <span class="card-game-status">Shipped</span>
+        </div>
         <div class="thumb">
           <img src="assets/icons/gravityfalls.png" alt="Gravity Falls thumbnail" loading="lazy">
         </div>
@@ -88,7 +123,11 @@
       </article>
 
       <!-- Project 2 -->
-      <article class="card reveal" data-category="games">
+      <article class="card reveal hud-corner-box" data-category="games">
+        <div class="card-header-bar">
+          <span class="category-label">Games</span>
+          <span class="card-game-status">Shipped</span>
+        </div>
         <div class="thumb">
           <img src="assets/icons/overdrive.png" alt="Overdrive thumbnail" loading="lazy">
         </div>
@@ -107,7 +146,11 @@
       </article>
 
       <!-- Project 3 -->
-      <article class="card reveal" data-category="games">
+      <article class="card reveal hud-corner-box" data-category="games">
+        <div class="card-header-bar">
+          <span class="category-label">Games</span>
+          <span class="card-game-status">Jam Entry</span>
+        </div>
         <div class="thumb">
           <img src="assets/icons/bladeinthestorm.png" alt="Blade in the Storm thumbnail" loading="lazy">
         </div>
@@ -126,7 +169,11 @@
       </article>
 
       <!-- Project 4 -->
-      <article class="card reveal" data-category="games">
+      <article class="card reveal hud-corner-box" data-category="games">
+        <div class="card-header-bar">
+          <span class="category-label">Games</span>
+          <span class="card-game-status">Complete</span>
+        </div>
         <div class="thumb">
           <img src="assets/icons/betterflappybird.png" alt="Better Flappy Bird thumbnail" loading="lazy">
         </div>
@@ -145,7 +192,11 @@
       </article>
 
       <!-- Project 5 -->
-      <article class="card reveal" data-category="ai">
+      <article class="card reveal hud-corner-box" data-category="ai">
+        <div class="card-header-bar">
+          <span class="category-label">AI</span>
+          <span class="card-game-status">Autonomous</span>
+        </div>
         <div class="thumb">
           <img src="assets/flapbot.png" alt="Flapbot thumbnail" loading="lazy">
         </div>
@@ -163,7 +214,11 @@
       </article>
 
       <!-- Project 6 -->
-      <article class="card reveal" data-category="games">
+      <article class="card reveal hud-corner-box" data-category="games">
+        <div class="card-header-bar">
+          <span class="category-label">Games</span>
+          <span class="card-game-status">Playable</span>
+        </div>
         <div class="thumb">
           <img src="assets/icons/dungeoncrawler.png" alt="Dungeon Crawler thumbnail" loading="lazy">
         </div>
@@ -182,7 +237,11 @@
       </article>
 
       <!-- Project 7 -->
-      <article class="card reveal" data-category="games">
+      <article class="card reveal hud-corner-box" data-category="games">
+        <div class="card-header-bar">
+          <span class="category-label">Games</span>
+          <span class="card-game-status">Prototype</span>
+        </div>
         <div class="thumb">
           <img src="assets/icons/boxcollider2d.png" alt="Box Collider 2D thumbnail" loading="lazy">
         </div>
@@ -201,7 +260,11 @@
       </article>
 
       <!-- Project 8 -->
-      <article class="card reveal" data-category="games">
+      <article class="card reveal hud-corner-box" data-category="games">
+        <div class="card-header-bar">
+          <span class="category-label">Games</span>
+          <span class="card-game-status">Minigames</span>
+        </div>
         <div class="thumb">
           <img src="assets/icons/sucessprobability0.png" alt="Success Probability 0 thumbnail" loading="lazy">
         </div>
@@ -220,7 +283,11 @@
       </article>
 
       <!-- Project 9 -->
-      <article class="card reveal" data-category="games">
+      <article class="card reveal hud-corner-box" data-category="games">
+        <div class="card-header-bar">
+          <span class="category-label">Games</span>
+          <span class="card-game-status">Multiplayer</span>
+        </div>
         <div class="thumb">
           <img src="assets/icons/tictactoe.png" alt="Tic Tac Toe thumbnail" loading="lazy">
         </div>
@@ -239,7 +306,11 @@
       </article>
 
       <!-- Project 10 -->
-      <article class="card reveal" data-category="assets-tools">
+      <article class="card reveal hud-corner-box" data-category="assets-tools">
+        <div class="card-header-bar">
+          <span class="category-label">Assets/Tools</span>
+          <span class="card-game-status">Asset Pack</span>
+        </div>
         <div class="thumb">
           <img src="assets/icons/pixelateduibuttonpack.png" alt="Pixelated UI Button Pack thumbnail" loading="lazy">
         </div>
@@ -257,7 +328,11 @@
       </article>
 
       <!-- Project 11 -->
-      <article class="card reveal" data-category="assets-tools">
+      <article class="card reveal hud-corner-box" data-category="assets-tools">
+        <div class="card-header-bar">
+          <span class="category-label">Assets/Tools</span>
+          <span class="card-game-status">Asset Pack</span>
+        </div>
         <div class="thumb">
           <img src="assets/icons/lowpolytoolpack.png" alt="Low Poly Tool Pack thumbnail" loading="lazy">
         </div>
@@ -275,7 +350,11 @@
       </article>
 
       <!-- Project 12 -->
-      <article class="card reveal" data-category="extra">
+      <article class="card reveal hud-corner-box" data-category="extra">
+        <div class="card-header-bar">
+          <span class="category-label">Extra</span>
+          <span class="card-game-status">C++ / SFML</span>
+        </div>
         <div class="thumb">
           <img src="assets/chess.png" alt="Chess thumbnail" loading="lazy">
         </div>
@@ -293,7 +372,11 @@
       </article>
 
       <!-- Project 13 -->
-      <article class="card reveal" data-category="extra">
+      <article class="card reveal hud-corner-box" data-category="extra">
+        <div class="card-header-bar">
+          <span class="category-label">Extra</span>
+          <span class="card-game-status">C++ / SFML</span>
+        </div>
         <div class="thumb">
           <img src="assets/gemoddessy.png" alt="Gem Oddesy thumbnail" loading="lazy">
         </div>
@@ -311,7 +394,11 @@
       </article>
 
       <!-- Project 14 -->
-      <article class="card reveal" data-category="extra">
+      <article class="card reveal hud-corner-box" data-category="extra">
+        <div class="card-header-bar">
+          <span class="category-label">Extra</span>
+          <span class="card-game-status">Figma / Unity</span>
+        </div>
         <div class="thumb">
           <img src="assets/pettracker.png" alt="Pet Tracker App thumbnail" loading="lazy">
         </div>
@@ -328,7 +415,11 @@
       </article>
 
       <!-- Project 15 -->
-      <article class="card reveal" data-category="extra">
+      <article class="card reveal hud-corner-box" data-category="extra">
+        <div class="card-header-bar">
+          <span class="category-label">Extra</span>
+          <span class="card-game-status">x86 Assembly</span>
+        </div>
         <div class="thumb">
           <img src="assets/mazerunner.png" alt="Maze Runner thumbnail" loading="lazy">
         </div>
@@ -345,7 +436,11 @@
       </article>
 
       <!-- Project 16 -->
-      <article class="card reveal" data-category="extra">
+      <article class="card reveal hud-corner-box" data-category="extra">
+        <div class="card-header-bar">
+          <span class="category-label">Extra</span>
+          <span class="card-game-status">BakkesMod DLL</span>
+        </div>
         <div class="thumb">
           <img src="assets/rocketleagueplugin.png" alt="Rocket League Auto Chat Plugin thumbnail" loading="lazy">
         </div>
@@ -362,14 +457,63 @@
         </div>
       </article>
 
+
+      <!-- Project 17: Class C RV -->
+      <article class="card reveal hud-corner-box" data-category="art-3d">
+        <div class="card-header-bar">
+          <span class="category-label">3D &amp; Art</span>
+          <span class="card-game-status">3D Model</span>
+        </div>
+        <div class="thumb">
+          <img src="assets/icons/lowpolytoolpack.png" alt="Class C RV 3D Model thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Class C RV — 3D Pipeline</h3></div>
+          <p>A comprehensive Class C recreational vehicle modeled in Blender with scripted MCP integration and full exterior/interior PBR materials.</p>
+          <div class="card-tags">
+            <span class="tag">Blender</span><span class="tag">3D Model</span><span class="tag">PBR</span><span class="tag">Vehicle</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-rv">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 18: Singularity Assets -->
+      <article class="card reveal hud-corner-box" data-category="art-3d">
+        <div class="card-header-bar">
+          <span class="category-label">3D &amp; Art</span>
+          <span class="card-game-status">Environment</span>
+        </div>
+        <div class="thumb">
+          <img src="assets/singularity.png" alt="Singularity Sci-Fi Assets thumbnail" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title-row"><h3>Singularity — Sci-Fi Assets</h3></div>
+          <p>Sci-fi environmental props and modular hard-surface models built for the SOFTEC Game Jam entry Singularity, focused on geometry and atmospheric lighting.</p>
+          <div class="card-tags">
+            <span class="tag">Blender</span><span class="tag">Unity</span><span class="tag">Sci-Fi</span><span class="tag">Environment</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-ghost" data-modal-open="tpl-singularity">Details</button>
+          </div>
+        </div>
+      </article>
     </div>
 
     <div class="empty-state projects-empty" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <p>No projects in this category yet — check back soon.</p>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M21 21l-4.3-4.3"/>
+      </svg>
+      <h3>No matching projects found</h3>
+      <p id="empty-state-msg">We couldn't find any projects matching your search. Try searching for different keywords or resetting filters.</p>
+      <button class="btn btn-secondary btn-sm" id="btn-reset-filters">Reset Filters</button>
     </div>
 
-  </div>
+  
+    
+</div>
 
 </main>
 

@@ -58,6 +58,9 @@
 
   <div class="container section" style="padding-top:0;">
 
+    <div class="hud-telemetry-stamp" style="margin-bottom: 12px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent); letter-spacing: 0.08em; display: flex; align-items: center; gap: 8px;">
+      <span class="status-indicator"></span> [JAM_TELEMETRY_STREAM // RECORDED_SPRINTS: 05]
+    </div>
     <div class="stats-strip reveal" style="margin-bottom:56px;">
       <div class="stat-cell"><span class="num">5</span><span class="label">Total Game Jams</span></div>
       <div class="stat-cell"><span class="num">5</span><span class="label">Games Completed</span></div>
@@ -65,9 +68,11 @@
       <div class="stat-cell"><span class="num">340+</span><span class="label">Hours Spent</span></div>
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:24px;">
+    <div class="jams-timeline-container">
 
-      <article class="jam-card reveal">
+      <article class="jam-card hud-corner-box reveal" data-tilt="card">
+        <span class="hud-bracket top-left"></span>
+        <span class="hud-bracket bottom-right"></span>
         <div class="thumb">
           <img src="assets/icons/bladeinthestorm.png" alt="Blade in the Storm thumbnail" loading="lazy">
         </div>
@@ -91,7 +96,9 @@
         </div>
       </article>
 
-      <article class="jam-card reveal">
+      <article class="jam-card hud-corner-box reveal" data-tilt="card">
+        <span class="hud-bracket top-left"></span>
+        <span class="hud-bracket bottom-right"></span>
         <div class="thumb">
           <img src="assets/icons/boxcollider2d.png" alt="Box Collider 2D thumbnail" loading="lazy">
         </div>
@@ -115,7 +122,9 @@
         </div>
       </article>
 
-      <article class="jam-card reveal">
+      <article class="jam-card hud-corner-box reveal" data-tilt="card">
+        <span class="hud-bracket top-left"></span>
+        <span class="hud-bracket bottom-right"></span>
         <div class="thumb">
           <img src="assets/icons/overdrive.png" alt="Overdrive thumbnail" loading="lazy">
         </div>
@@ -139,7 +148,9 @@
         </div>
       </article>
 
-      <article class="jam-card reveal">
+      <article class="jam-card hud-corner-box reveal" data-tilt="card">
+        <span class="hud-bracket top-left"></span>
+        <span class="hud-bracket bottom-right"></span>
         <div class="thumb">
           <img src="assets/icons/gravityfalls.png" alt="Gravity Falls thumbnail" loading="lazy">
         </div>
@@ -163,7 +174,9 @@
         </div>
       </article>
 
-      <article class="jam-card reveal">
+      <article class="jam-card hud-corner-box reveal" data-tilt="card">
+        <span class="hud-bracket top-left"></span>
+        <span class="hud-bracket bottom-right"></span>
         <div class="thumb">
           <img src="assets/singularity.png" alt="Singularity thumbnail" loading="lazy">
         </div>
