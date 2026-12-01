@@ -210,6 +210,7 @@
 
       const apply = () => {
         section.style.setProperty('--showcase-bg', game.bg);
+        section.setAttribute('data-bg', game.bg);
         section.setAttribute('data-polarity', game.polarity);
         section.setAttribute('data-header-polarity', game.polarity);
         section.setAttribute('data-header-bg', game.bg + 'EB');

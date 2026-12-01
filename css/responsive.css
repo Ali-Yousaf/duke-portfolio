@@ -73,6 +73,36 @@
     display: inline-flex;
   }
 
+  /* Clean stacked Manifesto on mobile/tablet (no scroll trap) */
+  .manifesto-track {
+    height: auto;
+    padding-top: clamp(72px, 10vw, 104px);
+    padding-bottom: 28px;
+  }
+  .manifesto-sticky {
+    position: static;
+    height: auto;
+    text-align: left;
+    align-items: flex-start;
+  }
+  .manifesto-beats-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-height: 0;
+  }
+  .manifesto-beat {
+    align-items: flex-start;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .manifesto-beat:not(:first-child) {
+    display: none;
+  }
+  .manifesto-progress-bar {
+    display: none;
+  }
+
   .hero-bottom-bar {
     grid-template-columns: 1fr;
     justify-items: center;

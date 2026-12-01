@@ -337,28 +337,99 @@
   transform: translateX(-50%) translateY(0);
 }
 
+/* Transparent section surfaces on homepage so .page-bg + #bg-3d flow seamlessly! */
+body.is-home .hero-studio,
+body.is-home .manifesto-section,
+body.is-home .showcase-section,
+body.is-home .scoreboard-section,
+body.is-home .collab-section {
+  background: transparent;
+}
+
 /* ==========================================================================
-   2. MANIFESTO / ABOUT DUKEELABS (Deep Plum-Ink)
+   2. MANIFESTO (Sticky 3-Beat Scrubbed Choreography) & ABOUT TOOLKIT
    ========================================================================== */
 .manifesto-section {
   background: var(--ink);
   color: var(--cream);
-  padding-block: clamp(88px, 11vw, 152px);
+  padding-block: 0 clamp(88px, 11vw, 148px);
   position: relative;
+}
+
+/* Scrubbed 3-Beat Sticky Track */
+.manifesto-track {
+  position: relative;
+  height: 235vh;
+}
+
+.manifesto-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-inline: var(--gutter);
   overflow: hidden;
 }
 
 .manifesto-eyebrow {
   color: var(--gold);
-  margin-bottom: clamp(22px, 3vw, 34px);
+  margin-bottom: clamp(18px, 2.4vw, 28px);
 }
 
-.manifesto-headline {
+.manifesto-beats-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  min-height: clamp(220px, 40vh, 420px);
+  display: grid;
+  place-items: center;
+}
+
+.manifesto-beat {
+  grid-area: 1 / 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.manifesto-beat-headline {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-variation-settings: "wdth" 64;
   font-size: clamp(3.1rem, 8.2vw, 7.8rem);
   color: var(--cream);
   line-height: 0.88;
-  max-width: 14ch;
-  margin-bottom: clamp(44px, 5.5vw, 76px);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  max-width: 15ch;
+}
+
+/* Inline 3D WebGL Toy Pop Slot inside Manifesto Typography! */
+.inline-3d-gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55em;
+  height: 0.96em;
+  vertical-align: middle;
+  margin-inline: 0.14em;
+  position: relative;
+  transform: translateY(-0.08em);
+}
+.inline-3d-fallback {
+  display: inline-block;
+  font-size: 0.55em;
+  color: var(--gold);
+}
+html.has-3d-world .inline-3d-fallback {
+  opacity: 0;
 }
 
 .manifesto-highlight {
@@ -367,35 +438,84 @@
   text-shadow:
     0 2px 0 var(--gold-lip),
     0 4px 0 var(--gold-lip),
-    0 6px 0 var(--gold-lip);
+    0 6px 0 var(--gold-lip),
+    0 8px 0 var(--gold-lip);
 }
 
 .manifesto-pill {
   display: inline-block;
   background: var(--brand);
   color: var(--cream);
-  padding: 0.04em 0.2em 0;
+  padding: 0.05em 0.2em 0.01em;
   border-radius: 0.14em;
   transform: rotate(2.5deg);
   box-shadow: 0 0.08em 0 var(--brand-deep);
 }
 
-/* Floating crisp geometric game props in manifesto background */
-.manifesto-prop {
+.manifesto-mint {
+  display: inline-block;
+  color: #2FE0A8;
+  text-shadow:
+    0 2px 0 #148A64,
+    0 4px 0 #148A64,
+    0 6px 0 #148A64;
+}
+
+/* Sparkle Glints on Beat 3 */
+.sparkle-wrap {
+  position: relative;
+  display: inline-block;
+}
+.sparkle-star {
   position: absolute;
+  width: 0.34em;
+  height: 0.34em;
+  color: var(--cream);
   pointer-events: none;
-  opacity: 0.92;
-  transition: transform 350ms var(--ease-out);
+  animation: sparklePulse 2.1s ease-in-out infinite;
 }
-.manifesto-prop--cube {
-  top: 10%;
-  right: clamp(24px, 7vw, 110px);
-  width: clamp(64px, 7vw, 108px);
+.sparkle-star--a { top: -0.22em; right: -0.26em; animation-delay: 0s; }
+.sparkle-star--b { bottom: 0.04em; left: -0.28em; width: 0.24em; height: 0.24em; color: var(--gold); animation-delay: 0.8s; }
+@keyframes sparklePulse {
+  0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.55; }
+  50%      { transform: scale(1.22) rotate(22deg); opacity: 1; }
 }
-.manifesto-prop--star {
-  top: 38%;
-  right: clamp(80px, 16vw, 240px);
-  width: clamp(44px, 4.5vw, 72px);
+
+/* Bottom Progress Indicator for Sticky Manifesto */
+.manifesto-progress-bar {
+  position: absolute;
+  bottom: clamp(22px, 4vh, 42px);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 244, 228, 0.08);
+  border: 1.5px solid rgba(255, 244, 228, 0.16);
+}
+.manifesto-progress-track {
+  width: 78px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 244, 228, 0.2);
+  overflow: hidden;
+}
+.manifesto-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  transform-origin: left center;
+  transform: scaleX(0.08);
+}
+
+/* Hide static 2D manifesto props once Three.js 3D fleet is live */
+html.has-3d-world .manifesto-prop {
+  display: none;
+}
+
+.about-details-wrap {
+  padding-top: clamp(24px, 4vw, 48px);
 }
 
 .about-split {
@@ -712,12 +832,24 @@
 }
 
 .score-row {
+  position: relative;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: end;
   gap: clamp(18px, 3vw, 44px);
-  padding-block: clamp(28px, 4vw, 46px);
-  border-bottom: 2px dashed rgba(255, 244, 228, 0.24);
+  padding-block: clamp(30px, 4.2vw, 52px);
+}
+.score-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-bottom: 2px dashed rgba(255, 244, 228, 0.28);
+  transform-origin: left center;
+  transform: scaleX(var(--row-progress, 1));
+  transition: transform 180ms linear;
 }
 .score-row:first-child {
   padding-top: 8px;
@@ -732,13 +864,28 @@
   color: var(--brand);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
+  transition: font-variation-settings 120ms linear;
 }
 
 .score-prop {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-bottom: 10px;
+  min-height: 112px;
+  padding-bottom: 6px;
+}
+
+/* Dedicated 3D WebGL Anchor Perch inside each Scoreboard Row */
+.score-3d-perch {
+  width: 120px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html.has-3d-world .score-3d-perch .score-token {
+  opacity: 0;
+  pointer-events: none;
 }
 .score-token {
   display: inline-flex;

@@ -20,7 +20,11 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+<body class="has-banner-3d">
+
+<div class="page-bg" style="background:#16111F;" aria-hidden="true"></div>
+<canvas id="bg-3d" aria-hidden="true"></canvas>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -181,5 +185,7 @@
 <script src="js/journal.js"></script>
 <script src="js/article.js"></script>
 <script src="js/main.js"></script>
+<script src="js/scroll-motion.js"></script>
+<script type="module" src="js/world3d.js"></script>
 </body>
 </html>

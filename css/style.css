@@ -122,6 +122,61 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+body.is-home {
+  background: var(--brand);
+}
+
+/* ---------- Persistent Studio Backdrop & 3D WebGL Stage ---------- */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--brand);
+  pointer-events: none;
+  will-change: background-color;
+}
+
+#bg-3d {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+main#main {
+  position: relative;
+  z-index: 2;
+}
+
+body.has-banner-3d .page-banner {
+  background: transparent;
+}
+body.has-banner-3d .catalog-section,
+body.has-banner-3d .article-body-section,
+body.has-banner-3d .jams-scoreboard {
+  position: relative;
+  z-index: 2;
+}
+body.has-banner-3d .article-page-head {
+  background: transparent;
+}
+
+/* Top Scroll Progress Hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 350;
+  background: var(--gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
 ::selection {
   background: var(--gold);
   color: var(--ink);
@@ -716,6 +771,10 @@ html.js-reveal .reveal:not(.is-visible) {
 .site-footer-wrap {
   background: var(--footer-top-bg, var(--cream-paper));
   position: relative;
+  z-index: 3;
+}
+body.is-home .site-footer-wrap {
+  background: transparent;
 }
 .site-footer-wrap--brand {
   --footer-top-bg: var(--brand);
