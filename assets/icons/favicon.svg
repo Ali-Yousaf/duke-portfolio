@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#B9860B"/>
-  <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="17" fill="#16171A">D</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="8" width="56" height="52" rx="14" fill="#A63308"/>
+  <rect x="4" y="4" width="56" height="52" rx="14" fill="#F25C24"/>
+  <path d="M21 17h12.5c9.2 0 15.5 5.4 15.5 13s-6.3 13-15.5 13H21V17zm9 7.2v11.6h3.2c4.1 0 6.8-2.2 6.8-5.8s-2.7-5.8-6.8-5.8H30z" fill="#FFF4E4"/>
 </svg>

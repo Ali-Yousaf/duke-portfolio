@@ -1,310 +1,520 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>
-  /* Applied before paint to avoid a flash of the wrong theme */
-  (function(){
-    try{
-      var t = localStorage.getItem('dukeelabs-theme');
-      if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
-      document.documentElement.setAttribute('data-theme', t);
-    }catch(e){}
-  })();
-</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Duke.</title>
-<meta name="description" content="Duke (Dukeelabs) is an indie game developer building in Unity and C#, entering game jams, and writing about the process. Explore projects, game jams, and dev logs.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dukeelabs — Indie Game Developer &amp; Interactive Worlds</title>
+  <meta name="description" content="Duke (Dukeelabs) is an indie game developer building Unity & C# games, 3D worlds in Blender, game jam sprints, and dev logs from Lahore.">
 
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Duke — Indie Game Developer & Software Engineer">
-<meta property="og:description" content="Portfolio of Duke (Dukeelabs): Unity games, game jam entries, and development journal.">
-<meta property="og:url" content="https://dukeelabs.com/">
-<meta property="og:image" content="/assets/images/og-cover.jpg">
-<meta name="twitter:card" content="summary_large_image">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dukeelabs — Small Worlds, Big Polish">
+  <meta property="og:description" content="Indie game developer building Unity games, game jam entries, 3D pipelines, and dev logs.">
+  <meta property="og:url" content="https://dukeelabs.com/">
+  <meta property="og:image" content="https://dukeelabs.com/assets/singularity.png">
+  <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
-<link rel="canonical" href="https://dukeelabs.com/">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="canonical" href="https://dukeelabs.com/">
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/responsive.css">
+  <!-- Studio Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,700..900&family=Caveat:wght@700&family=Figtree:wght@400;500;600;700;800&family=Martian+Mono:wdth,wght@75..112.5,500..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
-<a class="skip-link" href="#main" style="position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-text);padding:10px 16px;border-radius:8px;z-index:999;">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ============ HEADER ============ -->
-<header class="site-header">
+<!-- ============ FIXED STUDIO HEADER ============ -->
+<header class="site-header" data-polarity="dark-ink">
   <div class="container nav-inner">
-    <a href="index.html" class="brand">
-      <span class="brand-mark">D</span>
-      <span>Duke<span style="color:var(--accent)">e</span>labs</span>
-    </a>
+    <div class="brand-group">
+      <a href="index.html" class="brand" aria-label="Dukeelabs Home">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span>Dukeelabs</span>
+      </a>
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span class="brand-motto">Build. Ship. Play.</span>
+    </div>
 
-    <nav class="nav-links" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
-      <a href="game-jams.html">Game Jams</a>
-      <a href="journal.html">Dev Journal</a>
-    </nav>
-
-    <div class="nav-actions">
-      <button class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="game-jams.html">Game Jams</a>
+        <a href="journal.html">Dev Journal</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary nav-cta">Let's Talk</a>
+      <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
       </button>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
 </header>
 
+<!-- Mobile Full-Screen Drawer -->
+<div class="mobile-drawer" aria-hidden="true">
+  <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="game-jams.html">Game Jams</a>
+    <a href="journal.html">Dev Journal</a>
+  </nav>
+  <div class="mobile-drawer-foot">
+    <a href="#contact" class="btn btn-primary btn-lg">Start a Project</a>
+    <span class="mono" style="opacity:0.6;">Lahore, Pakistan · Unity &amp; C#</span>
+  </div>
+</div>
+
 <main id="main">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero hero-hud-frame">
-    <div class="container hero-inner">
-      <div class="hero-origin-marker">[ VIEWPORT: 0,0,0 // INDIE_DEV ]</div>
-      <div class="hero-telemetry hero-stagger">
-        <span class="hud-badge"><span class="hud-dot pulse"></span>SYS.ONLINE</span>
-        <span class="telemetry-sep">//</span>
-        <span class="telemetry-item">UNITY 2022.3 LTS</span>
-        <span class="telemetry-sep">//</span>
-        <span class="telemetry-item">C# &amp; BLENDER</span>
-        <span class="telemetry-sep">//</span>
-        <span class="telemetry-item" data-telemetry-coords>[X: 00.0 Y: 00.0]</span>
-        <span class="telemetry-sep">//</span>
-        <span class="telemetry-item">BUILD v1.4.2</span>
-      </div>
-      <span class="eyebrow hero-stagger">Available for freelance work</span>
-      <h1 class="hero-stagger">Duke — indie game developer building small worlds with big polish.</h1>
-      <p class="lead hero-stagger">I design and build games in Unity and C#, ship entries in game jams under tight deadlines, and write about what I learn along the way. One year deep into game dev, with a growing shelf of finished projects.</p>
-      <div class="hero-actions hero-stagger">
-        <div class="btn-magnetic">
-          <a href="projects.html" class="btn btn-primary btn-lg">
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16"/><path d="M7 3v4"/><path d="M17 3v4"/><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
-            <span>View Projects</span>
-          </a>
+  <!-- ============ 1. HERO + PLAYABLE ARCADE STAGE ============ -->
+  <section class="hero-studio" id="top" data-header-polarity="dark-ink">
+    <div class="container" style="display:flex; flex-direction:column; flex:1; justify-content:space-between;">
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title extrude-brand">
+            <span class="hero-title-line">Small Worlds</span>
+            <span class="hero-title-line"><span class="hero-sticker">Big</span> Polish</span>
+          </h1>
+          <p class="hero-lede">
+            I'm Duke — an indie game developer in Lahore building Unity &amp; C# games, game jam sprints, and 3D pipelines designed to feel sharp from the very first click.
+          </p>
+          <div class="hero-actions">
+            <a href="#games" class="btn btn-primary btn-lg">See my games</a>
+            <a href="#contact" class="btn btn-outline btn-lg">Get in touch</a>
+          </div>
         </div>
-        <div class="btn-magnetic">
-          <a href="#contact" class="btn btn-secondary btn-lg">
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-            <span>Get in Touch</span>
-          </a>
+
+        <div class="arcade-stage-col">
+          <div class="play-prompt" aria-hidden="true">
+            <span class="hand-note">Don't be shy — play right here!</span>
+            <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 6 C 24 8, 30 18, 28 34" stroke-dasharray="4 4"/>
+              <path d="M21 27 L 28 35 L 35 26"/>
+            </svg>
+          </div>
+
+          <div class="arcade-cabinet">
+            <div class="arcade-topbar">
+              <div class="arcade-game-label">
+                <span class="arcade-live-pill">Playable</span>
+                <span class="arcade-game-name" id="arcade-game-name">Overdrive</span>
+              </div>
+              <div class="arcade-hud-right">
+                <span class="arcade-score-pill" id="arcade-score">SCORE 000</span>
+                <button type="button" class="arcade-action-btn" id="arcade-action-btn">Reset</button>
+              </div>
+            </div>
+
+            <div class="arcade-screen-wrap">
+              <canvas id="hero-arcade" width="480" height="360" aria-label="Interactive playable preview of Dukeelabs indie games"></canvas>
+            </div>
+
+            <div class="arcade-hint-bar">
+              <span id="arcade-hint">Move cursor to dodge · Auto-fires · Click to shockwave</span>
+              <a id="arcade-itch-link" href="https://monsterduke.itch.io/overdrive" target="_blank" rel="noopener" class="arcade-hint-link">Full game ↗</a>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="hero-meta hero-stagger">
-        <div class="hero-meta-item"><span class="num">20+</span><span class="label">Projects Shipped</span></div>
-        <div class="hero-meta-item"><span class="num">5</span><span class="label">Game Jams</span></div>
-        <div class="hero-meta-item"><span class="num">2 yr</span><span class="label">Unity Experience</span></div>
-        <div class="hero-meta-item"><span class="num">2</span><span class="label">Jam Placements</span></div>
+
+      <div class="hero-bottom-bar">
+        <a href="#about" class="scroll-cue" aria-label="Scroll to manifesto">
+          <span class="mono">Scroll</span>
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+        </a>
+
+        <div class="game-dock" role="group" aria-label="Switch playable hero mini-game">
+          <button type="button" class="dock-btn is-active" data-arcade-game="overdrive" data-tooltip="Overdrive" aria-label="Play Overdrive mini-game" aria-pressed="true">
+            <img src="assets/icons/overdrive.png" alt="Overdrive">
+          </button>
+          <button type="button" class="dock-btn" data-arcade-game="gravity" data-tooltip="Gravity Falls" aria-label="Play Gravity Falls mini-game" aria-pressed="false">
+            <img src="assets/icons/gravityfalls.png" alt="Gravity Falls">
+          </button>
+          <button type="button" class="dock-btn" data-arcade-game="blade" data-tooltip="Blade in the Storm" aria-label="Play Blade in the Storm mini-game" aria-pressed="false">
+            <img src="assets/icons/bladeinthestorm.png" alt="Blade in the Storm">
+          </button>
+          <button type="button" class="dock-btn" data-arcade-game="flapbot" data-tooltip="FlapBot AI" aria-label="Play FlapBot AI mini-game" aria-pressed="false">
+            <img src="assets/flapbot.png" alt="FlapBot AI">
+          </button>
+        </div>
+
+        <div aria-hidden="true"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 2. STUDIO MANIFESTO & TOOLKIT ============ -->
+  <section class="manifesto-section" id="about" data-header-polarity="light-ink">
+    <!-- Crisp geometric game tokens (SVG, zero blur) -->
+    <svg class="manifesto-prop manifesto-prop--cube" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <polygon points="50,6 92,28 50,50 8,28" fill="#FFCA28"/>
+      <polygon points="8,28 50,50 50,94 8,72" fill="#F25C24"/>
+      <polygon points="92,28 50,50 50,94 92,72" fill="#B8420E"/>
+    </svg>
+    <svg class="manifesto-prop manifesto-prop--star" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+      <rect x="18" y="18" width="44" height="44" rx="10" transform="rotate(24 40 40)" fill="#2FE0A8"/>
+      <rect x="24" y="24" width="32" height="32" rx="7" transform="rotate(24 40 40)" fill="#16111F"/>
+      <circle cx="40" cy="40" r="7" fill="#FFCA28"/>
+    </svg>
+
+    <div class="container">
+      <span class="eyebrow manifesto-eyebrow reveal">About Dukeelabs</span>
+      <h2 class="manifesto-headline reveal">
+        Programmer first.<br>
+        Player <span class="manifesto-highlight">always.</span><br>
+        Built to <span class="manifesto-pill">play.</span>
+      </h2>
+
+      <div class="about-split reveal">
+        <div class="about-story">
+          <p>
+            I started making games because I couldn't stop thinking about the mechanics I wanted to play. That curiosity quickly grew into a discipline: shipping finished prototypes under tight deadlines, tuning game feel down to the millisecond, and writing clean architectures that hold up when scope expands.
+          </p>
+          <p>
+            Today I work primarily with <strong>Unity</strong> and <strong>C#</strong> — building modular gameplay systems, responsive UI, editor tools, networked multiplayer loops, and 3D assets in <strong>Blender</strong>. Whether it's a 48-hour game jam sprint or a client system on Fiverr, the goal stays simple: make it feel great in the player's hands.
+          </p>
+          <div class="about-story-actions">
+            <a href="projects.html" class="btn btn-primary">Explore 18 Projects</a>
+            <a href="journal.html" class="btn btn-outline-light">Read Dev Journal</a>
+          </div>
+        </div>
+
+        <div class="toolkit-rows" aria-label="Skills and technologies">
+          <div class="toolkit-row">
+            <span class="toolkit-cat">Game Dev</span>
+            <div class="toolkit-items">
+              <span class="toolkit-chip">Unity</span>
+              <span class="toolkit-chip">C#</span>
+              <span class="toolkit-chip">Gameplay Systems</span>
+              <span class="toolkit-chip">AI Behaviour</span>
+              <span class="toolkit-chip">NetCode for GameObjects</span>
+              <span class="toolkit-chip">DOTween</span>
+            </div>
+          </div>
+
+          <div class="toolkit-row">
+            <span class="toolkit-cat">Engineering</span>
+            <div class="toolkit-items">
+              <span class="toolkit-chip">C++</span>
+              <span class="toolkit-chip">SFML</span>
+              <span class="toolkit-chip">Python</span>
+              <span class="toolkit-chip">JavaScript</span>
+              <span class="toolkit-chip">x86 Assembly</span>
+              <span class="toolkit-chip">BakkesMod DLL</span>
+            </div>
+          </div>
+
+          <div class="toolkit-row">
+            <span class="toolkit-cat">3D &amp; Visuals</span>
+            <div class="toolkit-items">
+              <span class="toolkit-chip">Blender</span>
+              <span class="toolkit-chip">3D Modeling</span>
+              <span class="toolkit-chip">PBR Materials</span>
+              <span class="toolkit-chip">Shader Graph</span>
+              <span class="toolkit-chip">Aseprite</span>
+              <span class="toolkit-chip">Figma</span>
+            </div>
+          </div>
+
+          <div class="toolkit-row">
+            <span class="toolkit-cat">Craft &amp; Flow</span>
+            <div class="toolkit-items">
+              <span class="toolkit-chip">Rapid Prototyping</span>
+              <span class="toolkit-chip">Game Design</span>
+              <span class="toolkit-chip">Optimization</span>
+              <span class="toolkit-chip">Procedural Gen</span>
+              <span class="toolkit-chip">Git &amp; GitHub</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-<!-- ============ ABOUT ============ -->
-<section class="section reveal" id="about">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">About me</span>
-      <h2>Programmer first, player always.</h2>
-      <p>I started making games because I wanted to build the ideas I couldn't stop thinking about. That curiosity quickly turned into a passion for creating polished gameplay, experimenting with new mechanics, and continuously learning through real projects.</p>
-    </div>
+  <!-- ============ 3. FEATURED GAMES SHOWCASE (Full-Bleed Color Shifts) ============ -->
+  <section class="showcase-section" id="games" data-polarity="light-ink" data-header-polarity="light-ink">
+    <div class="container">
+      <div class="showcase-header-row">
+        <span class="eyebrow">Featured Games</span>
+        <span class="showcase-counter" id="showcase-counter">01 / 05</span>
+      </div>
 
-    <p style="max-width:680px;">
-      Today, I primarily work with <strong>Unity</strong> and <strong>C#</strong>, building modular gameplay systems, responsive UI, editor tools, and reusable frameworks. I also create 3D assets in Blender and enjoy exploring shaders, procedural generation, and AI-driven mechanics. Whether I'm developing client projects, participating in game jams, or experimenting with new ideas, my goal is always the same: build games that feel great to play and systems that are clean, flexible, and easy to extend.
-    </p>
-  </div>
-</section>
+      <div class="showcase-stage">
+        <div class="showcase-info">
+          <div class="showcase-icon-wrap">
+            <img id="showcase-icon" src="assets/icons/overdrive.png" alt="Overdrive icon">
+          </div>
+          <h2 class="showcase-title extrude-dark" id="showcase-title">Overdrive</h2>
+          <p class="showcase-tagline" id="showcase-tagline">One circle. Endless waves. Zero room to blink.</p>
+          <p class="showcase-desc" id="showcase-desc">
+            A high-tempo minimalist survival arena built for the Minimalist Game Jam — pairing ultra-clean geometric readability with tight dash movement, weapon upgrades, and escalating boss fights.
+          </p>
+          <div class="showcase-meta-line">
+            <span class="showcase-meta-badge" id="showcase-badge">5-DAY JAM</span>
+            <span aria-hidden="true">★</span>
+            <span id="showcase-meta">UNITY · C# · SOLO · SURVIVAL ARCADE</span>
+          </div>
+          <div class="showcase-actions">
+            <a id="showcase-play" href="https://monsterduke.itch.io/overdrive" target="_blank" rel="noopener" class="btn btn-ink">
+              <span>Play on itch.io</span>
+            </a>
+            <a id="showcase-github" href="https://github.com/Ali-Yousaf/minimalist-game-jam" target="_blank" rel="noopener" class="btn btn-outline-light">
+              <span>GitHub Repo</span>
+            </a>
+          </div>
+        </div>
 
-<!-- ============ SKILLS ============ -->
-<section class="section reveal" style="padding-top:0;">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Toolkit</span>
-      <h2>Skills &amp; technologies</h2>
-    </div>
-
-    <div class="skills-layout">
-
-      <div class="skill-category hud-corner-box">
-        <h3>🎮 Game Development</h3>
-        <div class="skill-list">
-          <span class="skill-pill"><span class="dot"></span>Unity</span>
-          <span class="skill-pill"><span class="dot"></span>C#</span>
-          <span class="skill-pill"><span class="dot"></span>Gameplay and Systems Programming</span>
-          <span class="skill-pill"><span class="dot"></span>AI Programming</span>
-          <span class="skill-pill"><span class="dot"></span>Basics of Networking</span>
+        <div class="showcase-visual-col">
+          <div class="showcase-frame">
+            <div class="showcase-frame-screen">
+              <img id="showcase-img" src="assets/icons/overdrive.png" alt="Overdrive artwork">
+            </div>
+            <div class="showcase-frame-bar">
+              <div class="showcase-frame-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span id="showcase-frame-label">UNITY 2D // MINIMALIST GAME JAM</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="skill-category hud-corner-box">
-        <h3>💻 Programming</h3>
-        <div class="skill-list">
-          <span class="skill-pill"><span class="dot"></span>C++</span>
-          <span class="skill-pill"><span class="dot"></span>C#</span>
-          <span class="skill-pill"><span class="dot"></span>Python</span>
-          <span class="skill-pill"><span class="dot"></span>JavaScript</span>
-          <span class="skill-pill"><span class="dot"></span>HTML5</span>
-          <span class="skill-pill"><span class="dot"></span>CSS3</span>
+      <div class="showcase-dock-row">
+        <div class="game-dock" role="group" aria-label="Switch featured game">
+          <button type="button" class="dock-btn is-active" data-showcase-idx="0" data-tooltip="Overdrive" aria-label="View Overdrive" aria-pressed="true">
+            <img src="assets/icons/overdrive.png" alt="Overdrive">
+          </button>
+          <button type="button" class="dock-btn" data-showcase-idx="1" data-tooltip="Gravity Falls" aria-label="View Gravity Falls" aria-pressed="false">
+            <img src="assets/icons/gravityfalls.png" alt="Gravity Falls">
+          </button>
+          <button type="button" class="dock-btn" data-showcase-idx="2" data-tooltip="Blade in the Storm" aria-label="View Blade in the Storm" aria-pressed="false">
+            <img src="assets/icons/bladeinthestorm.png" alt="Blade in the Storm">
+          </button>
+          <button type="button" class="dock-btn" data-showcase-idx="3" data-tooltip="Dungeon Crawler" aria-label="View Dungeon Crawler" aria-pressed="false">
+            <img src="assets/icons/dungeoncrawler.png" alt="Dungeon Crawler">
+          </button>
+          <button type="button" class="dock-btn" data-showcase-idx="4" data-tooltip="Singularity" aria-label="View Singularity" aria-pressed="false">
+            <img src="assets/singularity.png" alt="Singularity">
+          </button>
         </div>
-      </div>
 
-      <div class="skill-category hud-corner-box">
-        <h3>🎨 Design &amp; 3D</h3>
-        <div class="skill-list">
-          <span class="skill-pill"><span class="dot"></span>Blender</span>
-          <span class="skill-pill"><span class="dot"></span>3D Modeling</span>
-          <span class="skill-pill"><span class="dot"></span>Shader Graph</span>
-          <span class="skill-pill"><span class="dot"></span>Figma</span>
-          <span class="skill-pill"><span class="dot"></span>Aseprite</span>
-        </div>
-      </div>
-
-      <div class="skill-category hud-corner-box">
-        <h3>🛠️ Tools</h3>
-        <div class="skill-list">
-          <span class="skill-pill"><span class="dot"></span>Git</span>
-          <span class="skill-pill"><span class="dot"></span>GitHub</span>
-          <span class="skill-pill"><span class="dot"></span>Visual Studio</span>
-          <span class="skill-pill"><span class="dot"></span>VS Code</span>
-          <span class="skill-pill"><span class="dot"></span>DOTween</span>
-          <span class="skill-pill"><span class="dot"></span>NetCode for GameObjects</span>
-        </div>
-      </div>
-
-      <div class="skill-category hud-corner-box">
-        <h3>🚀 Extra</h3>
-        <div class="skill-list">
-          <span class="skill-pill"><span class="dot"></span>Game Design</span>
-          <span class="skill-pill"><span class="dot"></span>Rapid Prototyping</span>
-          <span class="skill-pill"><span class="dot"></span>Performance Optimization</span>
-          <span class="skill-pill"><span class="dot"></span>Procedural Generation</span>
-          <span class="skill-pill"><span class="dot"></span>Cybersecurity Fundamentals</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
- <!-- ============ EXPERIENCE ============ -->
-<section class="section reveal" style="padding-top:0;">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Experience</span>
-      <h2>Freelancing &amp; highlights</h2>
-    </div>
-
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-date">2025 — Present</div>
-        <div class="timeline-body">
-          <span class="role">Freelance Game Developer · Fiverr</span>
-          <h4>Building gameplay systems for indie developers</h4>
-          <p>Developing gameplay mechanics, UI systems, editor tools, and polished prototypes for indie clients. From rapid feature implementation to complete gameplay loops, I focus on creating scalable, maintainable systems.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">2025</div>
-        <div class="timeline-body">
-          <span class="role">Game Jam Participant</span>
-          <h4>Multiple jams, multiple shipped games</h4>
-          <p>Regularly participating in 48–72 hour game jams, designing and shipping complete games under tight deadlines. These events have strengthened my rapid prototyping, problem-solving, and teamwork skills.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">2024 — Present</div>
-        <div class="timeline-body">
-          <span class="role">Continuous Learning</span>
-          <h4>Expanding my game development toolkit</h4>
-          <p>Continuously improving my skills in Unity, C#, Blender, shaders, procedural generation, AI, and modern development workflows through hands-on projects and experimentation.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CTA / CONTACT ============ -->
-<section class="section reveal" style="padding-top:0;" id="contact">
-  <div class="container">
-    <div class="cta-band">
-      <div>
-        <span class="eyebrow">Let's build something</span>
-        <h2>Got a project, a game idea, or a job opportunity?</h2>
-        <p>I'm always interested in collaborating on exciting games, tools, and interactive experiences. If you have something in mind, I'd love to hear about it.</p>
-      </div>
-
-      <div class="cta-band-actions">
-        <a
-          href="mailto:aliyousaaf121@gmail.com?subject=Project%20Inquiry"
-          class="btn btn-primary btn-lg"
-        >
-          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 6h16v12H4z"/>
-            <path d="m4 7 8 6 8-6"/>
-          </svg>
-          <span>Email Me</span>
-        </a>
-
-        <a href="projects.html" class="btn btn-secondary btn-lg">
-          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 7h16"/>
-            <path d="M7 3v4"/>
-            <path d="M17 3v4"/>
-            <rect x="4" y="5" width="16" height="14" rx="2"/>
-            <path d="M8 13h8"/>
-            <path d="M8 17h5"/>
-          </svg>
-          <span>See My Work</span>
+        <a href="projects.html" class="showcase-all-link">
+          All 18 Projects →
         </a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- ============ 4. THE SCOREBOARD ============ -->
+  <section class="scoreboard-section" id="scoreboard" data-header-polarity="light-ink">
+    <div class="container">
+      <span class="eyebrow scoreboard-eyebrow reveal">The Scoreboard</span>
+
+      <div class="scoreboard-list">
+        <div class="score-row reveal">
+          <span class="score-num extrude-score" data-count="20+">20+</span>
+          <div class="score-prop" aria-hidden="true">
+            <span class="score-token score-token--gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M8 10v4M6 12h4M15.5 11h.01M18 13h.01"/></svg>
+            </span>
+          </div>
+          <span class="score-caption">Projects shipped across games, tools &amp; 3D</span>
+        </div>
+
+        <div class="score-row reveal">
+          <span class="score-num extrude-score" data-count="05">05</span>
+          <div class="score-prop" aria-hidden="true">
+            <span class="score-token score-token--mint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+            </span>
+          </div>
+          <span class="score-caption">Game jams completed under tight deadlines</span>
+        </div>
+
+        <div class="score-row reveal">
+          <span class="score-num extrude-score" data-count="340+">340+</span>
+          <div class="score-prop" aria-hidden="true">
+            <span class="score-token score-token--pink">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            </span>
+          </div>
+          <span class="score-caption">Hours logged shipping playable jam sprints</span>
+        </div>
+
+        <div class="score-row reveal">
+          <span class="score-num extrude-score" data-count="02">02</span>
+          <div class="score-prop" aria-hidden="true">
+            <span class="score-token score-token--cobalt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2 3 7l9 5 9-5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+            </span>
+          </div>
+          <span class="score-caption">Years building in Unity, C# &amp; Blender</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. EXPERIENCE & COLLABORATION (Kinetic Rows) ============ -->
+  <section class="collab-section" id="contact" data-header-polarity="dark-ink">
+    <div class="container">
+      <div class="collab-head reveal">
+        <span class="eyebrow">Experience &amp; Collaboration</span>
+        <h2 class="collab-title">Let's build<br>something fun_</h2>
+        <p class="collab-intro">
+          Got a game mechanic, Unity prototype, freelance project, or studio opportunity in mind? Here's where I ship and how we can team up.
+        </p>
+      </div>
+
+      <div class="kinetic-list reveal">
+        <a href="https://fiverr.com/ali_yousaf121" target="_blank" rel="noopener" class="kinetic-row">
+          <div class="kinetic-row-main">
+            <span class="kinetic-row-title">Freelance Game Developer</span>
+            <span class="kinetic-row-sub">Gameplay systems, responsive UI, editor tools &amp; prototypes for indie clients on Fiverr.</span>
+          </div>
+          <span class="kinetic-row-meta">2025 — Present</span>
+          <span class="kinetic-pill">Hire</span>
+        </a>
+
+        <a href="game-jams.html" class="kinetic-row">
+          <div class="kinetic-row-main">
+            <span class="kinetic-row-title">Game Jam Rapid Prototyping</span>
+            <span class="kinetic-row-sub">5 completed entries from 48-hour sprints to two-week challenges — solo and team builds.</span>
+          </div>
+          <span class="kinetic-row-meta">5 Shipped Jams</span>
+          <span class="kinetic-pill">Jams</span>
+        </a>
+
+        <a href="projects.html" class="kinetic-row">
+          <div class="kinetic-row-main">
+            <span class="kinetic-row-title">Unity, C# &amp; 3D Pipelines</span>
+            <span class="kinetic-row-sub">18 games, AI agents, SFML C++ builds, x86 Assembly &amp; Blender PBR asset packs.</span>
+          </div>
+          <span class="kinetic-row-meta">2024 — Present</span>
+          <span class="kinetic-pill">Work</span>
+        </a>
+
+        <a href="journal.html" class="kinetic-row">
+          <div class="kinetic-row-main">
+            <span class="kinetic-row-title">Dev Journal &amp; Unity Notes</span>
+            <span class="kinetic-row-sub">Build logs on multiplayer horror, Overdrive boss fights, and zero-allocation Unity C#.</span>
+          </div>
+          <span class="kinetic-row-meta">7 Articles</span>
+          <span class="kinetic-pill">Read</span>
+        </a>
+
+        <a href="mailto:aliyousaaf121@gmail.com?subject=Project%20Inquiry" class="kinetic-row">
+          <div class="kinetic-row-main">
+            <span class="kinetic-row-title">Direct Project Inquiry</span>
+            <span class="kinetic-row-sub">aliyousaaf121@gmail.com — always open to interesting games, tools, and collaborations.</span>
+          </div>
+          <span class="kinetic-row-meta">Lahore · Remote</span>
+          <span class="kinetic-pill">Hello</span>
+        </a>
+      </div>
+
+      <div class="collab-cta-bar reveal">
+        <a href="mailto:aliyousaaf121@gmail.com?subject=Project%20Inquiry" class="btn btn-primary btn-lg">Email Me Directly</a>
+        <a href="projects.html" class="btn btn-outline btn-lg">Browse All Projects</a>
+      </div>
+    </div>
+  </section>
 
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a href="index.html" class="brand"><span class="brand-mark">D</span><span>Dukeelabs</span></a>
-        <p>Indie game developer &amp; software engineer.</p>
-      </div>
-      <div class="social-links">
-        <a href="https://monsterduke.itch.io" aria-label="itch.io" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 7l2-4h14l2 4"/><path d="M9 12a2 2 0 0 1-4 0M19 12a2 2 0 0 1-4 0M14 12a2 2 0 0 1-4 0"/></svg>
-        </a>
-        <a href="https://github.com/Ali-Yousaf" aria-label="GitHub" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-        </a>
-        <a href="https://www.youtube.com/channel/UC7KITlQNDJzdMbTiUMZ_K3A" aria-label="YouTube" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/dukelabs1" aria-label="Instagram" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-        </a>
-        <a href="https://x.com/MonsterDuke121" aria-label="Twitter" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 5h2l-6.5 7.5L20 19h-4.7l-3.7-4.8L7.3 19H5l6.9-7.9L4 5h4.8l3.3 4.4L18 5Z"/></svg>
-        </a>
-        <a href="https://fiverr.com/ali_yousaf121" aria-label="Fiverr" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21V9a3 3 0 0 1 3-3h3M6 9h6M9 12h9"/></svg>
+<!-- ============ 6. SLANTED EDITORIAL FOOTER ============ -->
+<div class="site-footer-wrap site-footer-wrap--brand" data-header-polarity="light-ink">
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="footer-brand-lockup" aria-label="Dukeelabs">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span class="brand-text">
+            <span class="brand-name">Dukeelabs</span>
+            <span class="brand-sub">Indie Game Studio · Lahore</span>
+          </span>
         </a>
       </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Games</h4>
+          <div class="footer-links">
+            <a href="https://monsterduke.itch.io/overdrive" target="_blank" rel="noopener">Overdrive</a>
+            <a href="https://monsterduke.itch.io/gravity-falls" target="_blank" rel="noopener">Gravity Falls</a>
+            <a href="https://monsterduke.itch.io/blade-in-the-storm" target="_blank" rel="noopener">Blade in the Storm</a>
+            <a href="https://monsterduke.itch.io/dungeon-crawler" target="_blank" rel="noopener">Dungeon Crawler</a>
+            <a href="https://monsterduke.itch.io/better-flappy-bird" target="_blank" rel="noopener">Better Flappy Bird</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <div class="footer-links">
+            <a href="projects.html">All Projects</a>
+            <a href="game-jams.html">Game Jams</a>
+            <a href="journal.html">Dev Journal</a>
+            <a href="project-detail.html">3D Pipeline Case Study</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-links">
+            <a href="mailto:aliyousaaf121@gmail.com">aliyousaaf121@gmail.com</a>
+            <a href="https://fiverr.com/ali_yousaf121" target="_blank" rel="noopener">Hire on Fiverr</a>
+          </div>
+          <p class="footer-note">Lahore, Pakistan · Available worldwide</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Follow</h4>
+          <div class="social-circles">
+            <a href="https://monsterduke.itch.io" aria-label="itch.io" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 7l2-4h14l2 4"/><path d="M9 12a2 2 0 0 1-4 0M19 12a2 2 0 0 1-4 0M14 12a2 2 0 0 1-4 0"/></svg>
+            </a>
+            <a href="https://github.com/Ali-Yousaf" aria-label="GitHub" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            </a>
+            <a href="https://www.youtube.com/channel/UC7KITlQNDJzdMbTiUMZ_K3A" aria-label="YouTube" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/dukelabs1" aria-label="Instagram" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            </a>
+            <a href="https://x.com/MonsterDuke121" aria-label="X / Twitter" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 5h2l-6.5 7.5L20 19h-4.7l-3.7-4.8L7.3 19H5l6.9-7.9L4 5h4.8l3.3 4.4L18 5Z"/></svg>
+            </a>
+            <a href="https://fiverr.com/ali_yousaf121" aria-label="Fiverr" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21V9a3 3 0 0 1 3-3h3M6 9h6M9 12h9"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; <span data-year>2026</span> Dukeelabs · Crafted for games &amp; code</span>
+        <div class="footer-tiles" aria-hidden="true">
+          <span class="footer-tile">D</span>
+          <span class="footer-tile">U</span>
+          <span class="footer-tile">K</span>
+          <span class="footer-tile">E</span>
+        </div>
+      </div>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; <span data-year>2026</span> Dukeelabs. Built with love for games and code</span>
-    </div>
-  </div>
-</footer>
+  </footer>
+</div>
 
 <script src="js/navigation.js"></script>
-<script src="js/darkmode.js"></script>
+<script src="js/arcade.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

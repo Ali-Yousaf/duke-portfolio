@@ -63,7 +63,7 @@
       displayDate: 'Jan 1, 2026',
       author: 'Duke',
       featured: false,
-      coverImage: null,
+      coverImage: 'assets/icons/dungeoncrawler.png',
       tags: ['Devlog', 'Unity', 'Dungeon Crawler'],
       devlogs: [
         {
@@ -187,7 +187,7 @@
     displayDate: 'Aug 5, 2026',
     author: 'Duke',
     featured: true,
-    coverImage: null,
+    coverImage: 'assets/devlog-cover-imgs/co-op horror game.png',
     tags: ['Devlog', 'Unity', 'Co-op Horror', 'Netcode'],
     devlogs: [
           {
@@ -299,7 +299,7 @@
       displayDate: 'Jul 23, 2026',
       author: 'Duke',
       featured: false,
-      coverImage: null,
+      coverImage: 'assets/icons/betterflappybird.png',
       tags: ['Devlog', 'Unity', 'Mobile', '2D', 'Better Flappy Bird'],
     devlogs: [
     {
@@ -423,7 +423,7 @@
   displayDate: 'Apr 27, 2026',
   author: 'Duke',
   featured: true,
-  coverImage: null,
+  coverImage: 'assets/icons/overdrive.png',
   tags: ['Devlog', 'Unity', 'Game Jam', 'Survival Shooter'],
   devlogs: [
     {

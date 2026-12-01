@@ -1,23 +1,36 @@
 /* ==========================================================================
-   main.js — Dukeelabs Portfolio
-   Scroll reveal, hero entrance animations, animated number counters,
-   card 3D micro-tilt, magnetic buttons, project modal, journal search,
-   and 3D renders gallery + lightbox inspector.
+   main.js — Dukeelabs Core Interactions
+   Scroll reveal, odometer scoreboard counters, full-bleed color-shifting
+   Featured Games Showcase, project details modal, journal search, footer year.
    ========================================================================== */
 
 (function () {
   const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
-  /* ---------- Scroll reveal ---------- */
+  /* ---------- Fast, Never-Blank Scroll Reveal ---------- */
   function initReveal() {
-    const items = document.querySelectorAll('.reveal');
+    const items = Array.from(document.querySelectorAll('.reveal'));
     if (!items.length) return;
 
     if (!('IntersectionObserver' in window) || isReducedMotion) {
       items.forEach((el) => el.classList.add('is-visible'));
       return;
     }
+
+    // Mark everything currently within or above the viewport immediately visible
+    function revealInView() {
+      const cutoff = window.innerHeight + 140;
+      items.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < cutoff) {
+          el.classList.add('is-visible');
+        }
+      });
+    }
+
+    revealInView();
+    document.documentElement.classList.add('js-reveal');
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -28,143 +41,235 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0, rootMargin: '120px 0px 140px 0px' }
     );
 
-    items.forEach((el) => observer.observe(el));
-  }
-
-  /* ---------- Hero entrance staggered animation ---------- */
-  function initHeroAnimations() {
-    const heroElements = document.querySelectorAll('.hero-stagger');
-    if (!heroElements.length) return;
-
-    if (isReducedMotion) {
-      heroElements.forEach((el) => el.classList.add('is-revealed'));
-      return;
-    }
-
-    // Stagger in sequentially
-    heroElements.forEach((el, i) => {
-      setTimeout(() => {
-        el.classList.add('is-revealed');
-      }, 60 + i * 90);
+    items.forEach((el) => {
+      if (!el.classList.contains('is-visible')) observer.observe(el);
     });
+
+    window.addEventListener('scroll', revealInView, { passive: true });
   }
 
-  /* ---------- Animated Number Counters ---------- */
-  function initCounterAnimations() {
-    const counters = document.querySelectorAll('.hero-meta-item .num, .stat-cell .num');
+  /* ---------- Scoreboard Odometer Counters ---------- */
+  function initCounters() {
+    const counters = document.querySelectorAll('[data-count]');
     if (!counters.length) return;
 
-    function animateValue(el, start, end, suffix, duration) {
+    function animateCounter(el) {
+      const raw = el.getAttribute('data-count') || el.textContent.trim();
+      const match = raw.match(/^(\d+)(.*)$/);
+      if (!match) return;
+
+      const target = parseInt(match[1], 10);
+      const suffix = match[2];
+      const padLen = match[1].length > 1 && match[1].startsWith('0') ? match[1].length : 0;
+
       if (isReducedMotion) {
-        el.textContent = end + suffix;
+        el.textContent = raw;
         return;
       }
-      let startTimestamp = null;
-      const step = (timestamp) => {
-        if (!startTimestamp) startTimestamp = timestamp;
-        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-        const current = Math.floor(progress * (end - start)) + start;
-        el.textContent = current + suffix;
-        if (progress < 1) {
-          window.requestAnimationFrame(step);
-        } else {
-          el.textContent = end + suffix;
-        }
-      };
-      window.requestAnimationFrame(step);
+
+      const duration = 680;
+      const startVal = Math.max(1, Math.floor(target * 0.25));
+      const start = performance.now();
+      function step(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = Math.round(startVal + (target - startVal) * eased);
+        const numStr = padLen ? String(val).padStart(padLen, '0') : String(val);
+        el.textContent = numStr + suffix;
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = raw;
+      }
+      requestAnimationFrame(step);
     }
 
     if (!('IntersectionObserver' in window)) {
+      counters.forEach(animateCounter);
       return;
     }
 
-    const counterObserver = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const el = entry.target;
-            const originalText = el.textContent.trim();
-            const match = originalText.match(/^(\d+)(.*)$/);
-            if (match) {
-              const targetNumber = parseInt(match[1], 10);
-              const suffix = match[2];
-              animateValue(el, 0, targetNumber, suffix, 1100);
-            }
-            counterObserver.unobserve(el);
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.25 }
     );
-
-    counters.forEach((c) => counterObserver.observe(c));
+    counters.forEach((el) => observer.observe(el));
   }
 
-  /* ---------- Interactive Card 3D Tilt & Light Sweep ---------- */
-  function initCardTiltAndSweep() {
-    if (isTouchDevice || isReducedMotion) return;
+  /* ---------- Featured Games Full-Bleed Showcase ---------- */
+  function initShowcase() {
+    const section = document.getElementById('games');
+    if (!section) return;
 
-    const cards = document.querySelectorAll('.card, .jam-card, .article-card, .render-card, .skill-category');
-    cards.forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+    const SHOWCASE_GAMES = [
+      {
+        id: 'overdrive',
+        title: 'Overdrive',
+        tagline: 'One circle. Endless waves. Zero room to blink.',
+        desc: 'A high-tempo minimalist survival arena built for the Minimalist Game Jam — pairing ultra-clean geometric readability with tight dash movement, weapon upgrades, and escalating boss fights.',
+        badge: '5-DAY JAM',
+        meta: 'UNITY · C# · SOLO · SURVIVAL ARCADE',
+        bg: '#2447E5',
+        polarity: 'light-ink',
+        icon: 'assets/icons/overdrive.png',
+        image: 'assets/icons/overdrive.png',
+        frameLabel: 'UNITY 2D // MINIMALIST GAME JAM',
+        playUrl: 'https://monsterduke.itch.io/overdrive',
+        githubUrl: 'https://github.com/Ali-Yousaf/minimalist-game-jam'
+      },
+      {
+        id: 'gravity-falls',
+        title: 'Gravity Falls',
+        tagline: 'Flip the room, keep your momentum.',
+        desc: 'A crisp 2D gravity-manipulation puzzle game where rotating the world is your only tool. Guide a small cube past spikes, buttons, and tight corridors with snappy resets.',
+        badge: '3-DAY JAM',
+        meta: 'UNITY · C# · SOLO · 2D PUZZLE',
+        bg: '#5B2BE0',
+        polarity: 'light-ink',
+        icon: 'assets/icons/gravityfalls.png',
+        image: 'assets/icons/gravityfalls.png',
+        frameLabel: 'DIDZIS GAME JAM #1 // PUZZLE',
+        playUrl: 'https://monsterduke.itch.io/gravity-falls',
+        githubUrl: 'https://github.com/Ali-Yousaf/didzis-game-jam-1'
+      },
+      {
+        id: 'blade',
+        title: 'Blade in the Storm',
+        tagline: 'Master the chaos before it swallows you.',
+        desc: 'A twilight samurai melee survival game built for Chill Jam #14, featuring randomized control twists, unpredictable spawns, campfire healing, and high-pressure improvisation.',
+        badge: '14-DAY JAM',
+        meta: 'UNITY · C# · ACTION ROGUELITE',
+        bg: '#9E1E3B',
+        polarity: 'light-ink',
+        icon: 'assets/icons/bladeinthestorm.png',
+        image: 'assets/icons/bladeinthestorm.png',
+        frameLabel: 'CHILL JAM #14 // ACTION',
+        playUrl: 'https://monsterduke.itch.io/blade-in-the-storm',
+        githubUrl: 'https://github.com/Ali-Yousaf/chill-jam-14'
+      },
+      {
+        id: 'dungeon-crawler',
+        title: 'Dungeon Crawler',
+        tagline: 'Explore deeper, fight smarter, earn every upgrade.',
+        desc: 'An action-driven top-down dungeon adventure built with Unity Tilemaps, 8-directional combat, interactable traps, enemy AI patrols, and layered player progression.',
+        badge: 'PLAYABLE',
+        meta: 'UNITY · C# · TOP-DOWN RPG',
+        bg: '#E5A519',
+        polarity: 'dark-ink',
+        icon: 'assets/icons/dungeoncrawler.png',
+        image: 'assets/icons/dungeoncrawler.png',
+        frameLabel: 'UNITY TILEMAPS // TOP-DOWN RPG',
+        playUrl: 'https://monsterduke.itch.io/dungeon-crawler',
+        githubUrl: 'https://github.com/Ali-Yousaf/dungeon-crawler'
+      },
+      {
+        id: 'singularity',
+        title: 'Singularity',
+        tagline: 'Physics puzzles on the edge of an event horizon.',
+        desc: 'An ambitious sci-fi puzzle platformer created in 48 hours for SOFTEC Game Jam 2026 — featuring custom Blender hard-surface assets, atmospheric lighting, and gravity-bending mechanics.',
+        badge: '48-HR JAM',
+        meta: 'UNITY · BLENDER · TEAM OF 3 · SCI-FI',
+        bg: '#1D1438',
+        polarity: 'light-ink',
+        icon: 'assets/singularity.png',
+        image: 'assets/singularity.png',
+        frameLabel: 'SOFTEC GAME JAM 2026 // 3D & PHYSICS',
+        playUrl: 'projects.html',
+        githubUrl: 'game-jams.html'
+      }
+    ];
 
-        // Set CSS variables for radial light sweep
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
+    const stage = section.querySelector('.showcase-stage');
+    const iconEl = document.getElementById('showcase-icon');
+    const titleEl = document.getElementById('showcase-title');
+    const taglineEl = document.getElementById('showcase-tagline');
+    const descEl = document.getElementById('showcase-desc');
+    const badgeEl = document.getElementById('showcase-badge');
+    const metaEl = document.getElementById('showcase-meta');
+    const imgEl = document.getElementById('showcase-img');
+    const frameLabelEl = document.getElementById('showcase-frame-label');
+    const playEl = document.getElementById('showcase-play');
+    const githubEl = document.getElementById('showcase-github');
+    const counterEl = document.getElementById('showcase-counter');
+    const dockButtons = section.querySelectorAll('[data-showcase-idx]');
 
-        // Subtle 3D perspective tilt
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -3.5;
-        const rotateY = ((x - centerX) / centerX) * 3.5;
+    let activeIdx = 0;
 
-        card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-5px)`;
-      });
+    function renderGame(idx, animate) {
+      const game = SHOWCASE_GAMES[idx];
+      if (!game) return;
+      activeIdx = idx;
 
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
+      const apply = () => {
+        section.style.setProperty('--showcase-bg', game.bg);
+        section.setAttribute('data-polarity', game.polarity);
+        section.setAttribute('data-header-polarity', game.polarity);
+        section.setAttribute('data-header-bg', game.bg + 'EB');
+
+        if (iconEl) { iconEl.src = game.icon; iconEl.alt = `${game.title} icon`; }
+        if (titleEl) titleEl.textContent = game.title;
+        if (taglineEl) taglineEl.textContent = game.tagline;
+        if (descEl) descEl.textContent = game.desc;
+        if (badgeEl) badgeEl.textContent = game.badge;
+        if (metaEl) metaEl.textContent = game.meta;
+        if (imgEl) { imgEl.src = game.image; imgEl.alt = `${game.title} artwork`; }
+        if (frameLabelEl) frameLabelEl.textContent = game.frameLabel;
+        if (counterEl) counterEl.textContent = `0${idx + 1} / 0${SHOWCASE_GAMES.length}`;
+
+        if (playEl) {
+          playEl.href = game.playUrl;
+          const isExternal = game.playUrl.startsWith('http');
+          playEl.target = isExternal ? '_blank' : '';
+          playEl.rel = isExternal ? 'noopener' : '';
+          playEl.querySelector('span').textContent = isExternal ? 'Play on itch.io' : 'See Details';
+        }
+        if (githubEl) {
+          githubEl.href = game.githubUrl;
+          const isExternal = game.githubUrl.startsWith('http');
+          githubEl.target = isExternal ? '_blank' : '';
+          githubEl.rel = isExternal ? 'noopener' : '';
+          githubEl.querySelector('span').textContent = isExternal ? 'GitHub Repo' : 'Jam Story';
+          githubEl.className = game.polarity === 'dark-ink' ? 'btn btn-outline' : 'btn btn-outline-light';
+        }
+
+        dockButtons.forEach((btn, i) => {
+          btn.classList.toggle('is-active', i === idx);
+          btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+        });
+
+        window.dispatchEvent(new CustomEvent('showcase:polarity'));
+      };
+
+      if (animate && stage && !isReducedMotion) {
+        stage.classList.add('is-switching');
+        setTimeout(() => {
+          apply();
+          stage.classList.remove('is-switching');
+        }, 170);
+      } else {
+        apply();
+      }
+    }
+
+    dockButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-showcase-idx'), 10);
+        if (!isNaN(idx) && idx !== activeIdx) renderGame(idx, true);
       });
     });
+
+    renderGame(0, false);
   }
 
-  /* ---------- Magnetic Button Micro-Interaction ---------- */
-  function initMagneticButtons() {
-    if (isTouchDevice || isReducedMotion) return;
-
-    const buttons = document.querySelectorAll('.btn-primary, .btn-lg');
-    buttons.forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
-      });
-
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
-    });
-  }
-
-  /* ---------- Telemetry Coordinates Tracker (Hero HUD) ---------- */
-  function initTelemetryCoords() {
-    const coordsDisplay = document.querySelector('[data-telemetry-coords]');
-    if (!coordsDisplay || isTouchDevice) return;
-
-    window.addEventListener('mousemove', (e) => {
-      const normX = ((e.clientX / window.innerWidth) * 200 - 100).toFixed(1);
-      const normY = (((window.innerHeight - e.clientY) / window.innerHeight) * 200 - 100).toFixed(1);
-      coordsDisplay.textContent = `[X: ${normX} Y: ${normY}]`;
-    });
-  }
-
-  /* ---------- Project detail modal ---------- */
+  /* ---------- Project Details Modal (Projects Page) ---------- */
   function initModal() {
     const overlay = document.querySelector('.modal-overlay');
     if (!overlay) return;
@@ -172,12 +277,41 @@
     const modalBody = overlay.querySelector('.modal-body');
     const closeBtn = overlay.querySelector('.modal-close');
     const openers = document.querySelectorAll('[data-modal-open]');
+    let lastFocus = null;
 
     function openModal(trigger) {
-      const template = document.getElementById(trigger.getAttribute('data-modal-open'));
+      lastFocus = trigger;
+      const tplId = trigger.getAttribute('data-modal-open');
+      const template = document.getElementById(tplId);
+      const sourceCard = trigger.closest('.card');
+
       if (template && modalBody) {
         modalBody.innerHTML = template.innerHTML;
+
+        // If template lacks a real image, borrow the source card's real thumbnail!
+        const cardImg = sourceCard && sourceCard.querySelector('.thumb img');
+        const modalThumb = modalBody.querySelector('.thumb');
+        if (cardImg && modalThumb && !modalThumb.querySelector('img')) {
+          modalThumb.innerHTML = `<img src="${cardImg.getAttribute('src')}" alt="${cardImg.getAttribute('alt') || ''}">`;
+        }
+
+        // Append source card's Play/GitHub/Download links into the modal
+        if (sourceCard) {
+          const links = Array.from(sourceCard.querySelectorAll('.card-actions a[href]'))
+            .filter((a) => a.getAttribute('href') !== '#' && a.getAttribute('aria-disabled') !== 'true');
+          if (links.length) {
+            const bar = document.createElement('div');
+            bar.className = 'modal-actions';
+            links.forEach((a) => {
+              const clone = a.cloneNode(true);
+              clone.classList.remove('btn-sm');
+              bar.appendChild(clone);
+            });
+            modalBody.appendChild(bar);
+          }
+        }
       }
+
       overlay.classList.add('is-open');
       overlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -188,6 +322,7 @@
       overlay.classList.remove('is-open');
       overlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
     }
 
     openers.forEach((btn) => {
@@ -206,7 +341,7 @@
     });
   }
 
-  /* ---------- Journal search + category filter ---------- */
+  /* ---------- Journal Search & Category Filter ---------- */
   function initJournalSearch() {
     const input = document.querySelector('.search-field input');
     const cards = document.querySelectorAll('[data-article]');
@@ -242,269 +377,32 @@
     });
   }
 
-  /* ---------- 3D Models & Art Showcase Gallery + Lightbox ---------- */
-  function initRendersGallery() {
-    const galleryGrid = document.getElementById('renders-grid');
-    if (!galleryGrid || !window.RendersStore) return;
-
-    const renders = window.RendersStore.getAll();
-    let currentCategory = 'all';
-    let activeIndex = 0;
-    let currentRenderList = renders;
-
-    function renderCards(list) {
-      currentRenderList = list;
-      galleryGrid.innerHTML = list
-        .map((render, i) => {
-          return `
-          <article class="render-card hud-corner-box reveal" data-render-id="${render.id}" data-aspect="${render.aspect}" data-index="${i}">
-            <div class="render-thumb-wrap">
-              <img src="${render.image}" alt="${render.title}" loading="lazy">
-              <span class="render-badge">${render.category}</span>
-              <span class="render-spec-pill">${render.specs}</span>
-              <div class="render-overlay-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                <span>Inspect Asset</span>
-              </div>
-            </div>
-            <div class="render-card-body">
-              <h3>${render.title}</h3>
-              <p>${render.description}</p>
-              <div class="render-tools">
-                ${(render.tools || []).map((t) => `<span class="tag tag-accent">${t}</span>`).join('')}
-              </div>
-            </div>
-          </article>
-        `;
-        })
-        .join('');
-
-      // Wire up click to inspect
-      galleryGrid.querySelectorAll('.render-card').forEach((cardEl) => {
-        cardEl.addEventListener('click', () => {
-          const index = parseInt(cardEl.getAttribute('data-index'), 10);
-          openLightbox(index);
-        });
-      });
-
-      // Trigger scroll reveal on newly inserted items
-      initReveal();
-      initCardTiltAndSweep();
-    }
-
-    renderCards(renders);
-
-    // Filter tags for 3D gallery
-    const filterButtons = document.querySelectorAll('[data-render-filter]');
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        currentCategory = btn.getAttribute('data-render-filter');
-        const filtered = window.RendersStore.getByCategory(currentCategory);
-        renderCards(filtered);
-      });
-    });
-
-    /* Lightbox Modal Elements */
-    let lightbox = document.querySelector('.lightbox-overlay');
-    if (!lightbox) {
-      lightbox = document.createElement('div');
-      lightbox.className = 'lightbox-overlay';
-      lightbox.innerHTML = `
-        <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="3D Asset Inspector">
-          <div class="lightbox-header">
-            <div class="lightbox-title-wrap">
-              <span class="lightbox-counter">[01 / 08]</span>
-              <h3 id="lightbox-title">Asset Title</h3>
-            </div>
-            <button class="lightbox-close" aria-label="Close Inspector">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-          </div>
-          <div class="lightbox-stage">
-            <button class="lightbox-nav-btn prev" aria-label="Previous image">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <img id="lightbox-img" src="" alt="">
-            <button class="lightbox-nav-btn next" aria-label="Next image">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-          <div class="lightbox-footer">
-            <div class="lightbox-specs">
-              <span id="lightbox-category" class="tag tag-accent">3D Model</span>
-              <span id="lightbox-specs">Polycount: 14k tris</span>
-              <span id="lightbox-tools">Blender · PBR</span>
-            </div>
-            <p id="lightbox-desc" style="color:var(--text-muted); font-size:0.88rem; margin:0;"></p>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(lightbox);
-    }
-
-    const lbImg = lightbox.querySelector('#lightbox-img');
-    const lbTitle = lightbox.querySelector('#lightbox-title');
-    const lbCounter = lightbox.querySelector('.lightbox-counter');
-    const lbCategory = lightbox.querySelector('#lightbox-category');
-    const lbSpecs = lightbox.querySelector('#lightbox-specs');
-    const lbTools = lightbox.querySelector('#lightbox-tools');
-    const lbDesc = lightbox.querySelector('#lightbox-desc');
-    const closeBtn = lightbox.querySelector('.lightbox-close');
-    const prevBtn = lightbox.querySelector('.lightbox-nav-btn.prev');
-    const nextBtn = lightbox.querySelector('.lightbox-nav-btn.next');
-
-    function updateLightboxContent(index) {
-      activeIndex = index;
-      const item = currentRenderList[activeIndex];
-      if (!item) return;
-
-      lbImg.src = item.image;
-      lbImg.alt = item.title;
-      lbTitle.textContent = item.title;
-      lbCounter.textContent = `[${String(activeIndex + 1).padStart(2, '0')} / ${String(currentRenderList.length).padStart(2, '0')}]`;
-      lbCategory.textContent = item.category;
-      lbSpecs.textContent = item.specs || (item.polycount ? `Polycount: ${item.polycount}` : '');
-      lbTools.textContent = (item.tools || []).join(' · ');
-      lbDesc.textContent = item.description || '';
-    }
-
-    function openLightbox(index) {
-      updateLightboxContent(index);
-      lightbox.classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-      closeBtn && closeBtn.focus();
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove('is-open');
-      document.body.style.overflow = '';
-    }
-
-    function prevLightbox() {
-      const nextIndex = (activeIndex - 1 + currentRenderList.length) % currentRenderList.length;
-      updateLightboxContent(nextIndex);
-    }
-
-    function nextLightbox() {
-      const nextIndex = (activeIndex + 1) % currentRenderList.length;
-      updateLightboxContent(nextIndex);
-    }
-
-    closeBtn && closeBtn.addEventListener('click', closeLightbox);
-    prevBtn && prevBtn.addEventListener('click', prevLightbox);
-    nextBtn && nextBtn.addEventListener('click', nextLightbox);
-
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('is-open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') prevLightbox();
-      if (e.key === 'ArrowRight') nextLightbox();
-    });
-  }
-
-  /* ---------- Footer year ---------- */
-  function initFooterYear() {
+  /* ---------- Footer Year & Subtle Tile Pop ---------- */
+  function initFooter() {
     document.querySelectorAll('[data-year]').forEach((el) => {
       el.textContent = new Date().getFullYear();
     });
-  }
 
-  /* ---------- Refined, non-intrusive custom cursor ---------- */
-  function initCursor() {
-    if (isTouchDevice) return;
-
-    let dot = document.querySelector('.cursor-dot');
-    let ring = document.querySelector('.cursor-ring');
-
-    if (!dot) {
-      dot = document.createElement('div');
-      dot.className = 'cursor-dot';
-      document.body.appendChild(dot);
-    }
-    if (!ring) {
-      ring = document.createElement('div');
-      ring.className = 'cursor-ring';
-      document.body.appendChild(ring);
-    }
-
-    let mouseX = -100;
-    let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (!document.body.classList.contains('has-custom-cursor')) {
-        document.body.classList.add('has-custom-cursor');
-        ringX = mouseX;
-        ringY = mouseY;
-      }
-      dot.style.left = `${mouseX}px`;
-      dot.style.top = `${mouseY}px`;
-    });
-
-    document.addEventListener('mouseleave', () => {
-      document.body.classList.remove('has-custom-cursor');
-    });
-
-    document.addEventListener('mouseover', (e) => {
-      const target = e.target instanceof Element ? e.target : null;
-      const interactive = target && target.closest('a, button, input, textarea, select, .card, .jam-card, .article-card, .render-card, .filter-chip, .tag');
-      document.body.classList.toggle('is-hovering', Boolean(interactive));
-    });
-
-    document.addEventListener('mouseout', (e) => {
-      const related = e.relatedTarget instanceof Element ? e.relatedTarget : null;
-      if (!related || !document.body.contains(related)) {
-        document.body.classList.remove('is-hovering');
-      }
-    });
-
-    document.addEventListener('mousedown', () => document.body.classList.add('is-clicking'));
-    document.addEventListener('mouseup', () => document.body.classList.remove('is-clicking'));
-
-    function animate() {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      ring.style.left = `${ringX}px`;
-      ring.style.top = `${ringY}px`;
-      requestAnimationFrame(animate);
-    }
-
-    animate();
-  }
-
-  /* ---------- Background Parallax ---------- */
-  function initBackgroundParallax() {
-    if (isTouchDevice || isReducedMotion) return;
-    const root = document.documentElement;
-    window.addEventListener('mousemove', (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 2;
-      const y = (e.clientY / window.innerHeight - 0.5) * 2;
-      root.style.setProperty('--bg-shift-x', `${x * 3}px`);
-      root.style.setProperty('--bg-shift-y', `${y * 3}px`);
+    document.querySelectorAll('.footer-tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        tile.animate(
+          [
+            { transform: 'translateY(0) scale(1)' },
+            { transform: 'translateY(-14px) scale(1.16) rotate(8deg)' },
+            { transform: 'translateY(0) scale(1)' }
+          ],
+          { duration: 360, easing: 'cubic-bezier(0.3, 1.55, 0.5, 1)' }
+        );
+      });
     });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     initReveal();
-    initHeroAnimations();
-    initCounterAnimations();
-    initCardTiltAndSweep();
-    initMagneticButtons();
-    initTelemetryCoords();
+    initCounters();
+    initShowcase();
     initModal();
     initJournalSearch();
-    initRendersGallery();
-    initFooterYear();
-    initCursor();
-    initBackgroundParallax();
+    initFooter();
   });
 })();
