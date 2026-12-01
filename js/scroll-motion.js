@@ -33,6 +33,8 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const pageBg = document.getElementById('page-bg');
+    const siteHeader = document.querySelector('.site-header');
+    const isHomePage = document.body.classList.contains('is-home');
     const progressBar = document.getElementById('scroll-progress');
     const bgSections = Array.from(document.querySelectorAll('[data-bg]'));
 
@@ -159,14 +161,20 @@
         progressBar.style.transform = `scaleX(${clamp(scrollY / maxScroll, 0, 1)})`;
       }
 
-      // 2. Smooth RGB Full-Viewport Page Backdrop
+      // 2. Smooth RGB Full-Viewport Page Backdrop (and seamless home header tint)
       if (pageBg && bgSections.length) {
         const target = computeTargetRgb();
         const lerpSpeed = isReducedMotion ? 1 : 0.14;
         curRgb[0] += (target[0] - curRgb[0]) * lerpSpeed;
         curRgb[1] += (target[1] - curRgb[1]) * lerpSpeed;
         curRgb[2] += (target[2] - curRgb[2]) * lerpSpeed;
-        pageBg.style.backgroundColor = `rgb(${Math.round(curRgb[0])}, ${Math.round(curRgb[1])}, ${Math.round(curRgb[2])})`;
+        const r = Math.round(curRgb[0]);
+        const g = Math.round(curRgb[1]);
+        const b = Math.round(curRgb[2]);
+        pageBg.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+        if (isHomePage && siteHeader) {
+          siteHeader.style.setProperty('--header-bg', `rgba(${r}, ${g}, ${b}, 0.9)`);
+        }
       }
 
       if (isReducedMotion) return;

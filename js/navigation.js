@@ -72,7 +72,9 @@
         if (matched) {
           const polarity = matched.getAttribute('data-header-polarity') || 'dark-ink';
           header.setAttribute('data-polarity', polarity);
-          header.style.setProperty('--header-bg', defaultBgFor(matched, polarity));
+          if (!document.body.classList.contains('is-home')) {
+            header.style.setProperty('--header-bg', defaultBgFor(matched, polarity));
+          }
         }
       }
 
