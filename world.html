@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>3D Playable World — Dukeelabs</title>
+  <meta name="description" content="Drive around Dukeelabs' 3D interactive studio lot and play Duke's Unity & HTML5 indie games directly in your browser.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="3D Playable World — Dukeelabs">
+  <meta property="og:description" content="Steer the Dukeelabs rover around a 3D studio lot and launch 7 playable Unity/HTML5 games right in your browser.">
+  <meta property="og:url" content="https://dukeelabs.com/world.html">
+  <meta property="og:image" content="https://dukeelabs.com/assets/icons/overdrive.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="canonical" href="https://dukeelabs.com/world.html">
+
+  <!-- Studio Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,700..900&family=Caveat:wght@700&family=Figtree:wght@400;500;600;700;800&family=Martian+Mono:wdth,wght@75..112.5,500..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/world.css">
+</head>
+<body>
+
+  <!-- Full-Viewport Three.js World Canvas -->
+  <canvas id="world-canvas" aria-label="Drivable 3D Dukeelabs portfolio world"></canvas>
+
+  <!-- First-Visit Guidance Pill -->
+  <div class="welcome-pill" id="welcome-pill" role="status">
+    <span>Use <strong>WASD / Arrows</strong> to drive · Park on any glowing pad &amp; press <strong>E</strong> to play</span>
+    <button type="button" class="welcome-close" id="welcome-close" aria-label="Dismiss hint">✕</button>
+  </div>
+
+  <!-- Studio HUD Overlay -->
+  <div class="world-hud">
+
+    <!-- Top Row -->
+    <div class="hud-top">
+      <div class="hud-brand-cluster hud-interactive">
+        <a href="index.html" class="hud-brand-pill" aria-label="Back to Dukeelabs Classic Portfolio">
+          <span class="hud-brand-mark" aria-hidden="true">D</span>
+          <span class="brand-label-desktop">Dukeelabs</span>
+          <span class="hud-tag">3D LOT</span>
+        </a>
+        <a href="index.html" class="hud-btn" title="Switch to the standard scrolling portfolio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          <span>Classic</span>
+        </a>
+      </div>
+
+      <div class="hud-top-actions hud-interactive">
+        <div class="teleport-wrap">
+          <button type="button" class="hud-btn hud-btn--gold" id="teleport-toggle" aria-expanded="false" aria-controls="teleport-panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span>Jump to Game (7)</span>
+          </button>
+          <div class="teleport-panel" id="teleport-panel" role="menu">
+            <div class="teleport-header">
+              <span>Fast-Travel to Booth</span>
+              <span>Click to park</span>
+            </div>
+            <div id="teleport-list"></div>
+          </div>
+        </div>
+
+        <button type="button" class="hud-btn" id="cam-toggle-btn" title="Toggle camera angle (C)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span id="cam-toggle-label" class="btn-label-desktop">Chase Cam</span>
+        </button>
+
+        <button type="button" class="hud-btn" id="reset-car-btn" title="Reset rover & props (R)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="btn-label-desktop">Reset</span>
+        </button>
+
+        <button type="button" class="hud-btn" id="mute-btn" aria-pressed="false" title="Toggle subtle synthesized sound effects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span class="mute-label btn-label-desktop">SFX On</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Row -->
+    <div class="hud-bottom">
+      <!-- Desktop Controls Legend -->
+      <div class="controls-card hud-interactive" aria-label="Driving controls">
+        <div class="controls-row">
+          <span class="ctrl-pair"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>Drive</span></span>
+          <span class="ctrl-pair"><span class="keycap">Shift</span><span>Boost</span></span>
+          <span class="ctrl-pair"><span class="keycap">Space</span><span>Drift</span></span>
+        </div>
+        <div class="controls-row">
+          <span class="ctrl-pair"><span class="keycap">E</span><span>Play</span></span>
+          <span class="ctrl-pair"><span class="keycap">H</span><span>Horn</span></span>
+          <span class="ctrl-pair"><span class="keycap">C</span><span>Cam</span></span>
+          <span class="ctrl-pair"><span class="keycap">R</span><span>Reset</span></span>
+        </div>
+        <span class="controls-note">Smash crates · Hit ramps · Click minimap dots to teleport</span>
+      </div>
+
+      <!-- Interactive Live 2D Minimap -->
+      <div class="minimap-card hud-interactive">
+        <div class="minimap-head">
+          <span><span class="minimap-title-desktop">Studio </span>Map</span>
+          <span class="minimap-speed" id="speed-readout">00 KM/H</span>
+        </div>
+        <canvas id="world-minimap" width="148" height="148" title="Click any booth dot on the map to fast-travel there"></canvas>
+        <span class="minimap-hint">Click any dot to teleport</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Mobile / Touch Virtual Controls -->
+  <div class="touch-controls" aria-label="Touch driving controls">
+    <div class="touch-pad">
+      <button type="button" class="touch-btn" data-touch-key="left" aria-label="Steer Left">◀</button>
+      <button type="button" class="touch-btn" data-touch-key="right" aria-label="Steer Right">▶</button>
+    </div>
+    <div class="touch-pad">
+      <button type="button" class="touch-btn" data-touch-key="down" aria-label="Brake or Reverse">▼</button>
+      <button type="button" class="touch-btn touch-btn--gas" data-touch-key="up" aria-label="Drive Forward">▲</button>
+    </div>
+  </div>
+
+  <!-- Contextual Drive-Up Booth Parking Prompt -->
+  <aside class="booth-prompt" id="booth-prompt" aria-live="polite">
+    <img class="booth-prompt-thumb" id="prompt-thumb" src="assets/icons/gravityfalls.png" alt="">
+    <div class="booth-prompt-body">
+      <span class="booth-prompt-badge" id="prompt-badge">Playable · 2D Puzzle</span>
+      <h2 class="booth-prompt-title" id="prompt-title">Gravity Falls</h2>
+      <p class="booth-prompt-desc" id="prompt-desc">Rotate gravity to guide a lone cube through spikes, switches, and stars.</p>
+    </div>
+    <div class="booth-prompt-cta">
+      <button type="button" class="hud-btn hud-btn--gold" id="prompt-play-btn">
+        <span class="prompt-keycap">E</span>
+        <span id="prompt-play-label">Play in Window</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Smaller Drive-Up Playable Game Window Overlay -->
+  <div class="game-window-backdrop" id="game-window-backdrop" aria-hidden="true">
+    <div class="game-window" role="dialog" aria-modal="true" aria-labelledby="gw-title">
+      <div class="game-window-bar">
+        <div class="gw-title-group">
+          <span class="gw-accent-dot" id="gw-dot" aria-hidden="true"></span>
+          <h2 class="gw-title" id="gw-title">Game Title</h2>
+          <span class="gw-badge" id="gw-badge">Playable</span>
+        </div>
+
+        <div class="gw-actions">
+          <button type="button" class="gw-btn" id="gw-fullscreen-btn" title="Expand game window to fullscreen">
+            Fullscreen ⛶
+          </button>
+          <a class="gw-btn" id="gw-itch-link" href="https://monsterduke.itch.io" target="_blank" rel="noopener">
+            itch.io ↗
+          </a>
+          <a class="gw-btn" id="gw-github-link" href="https://github.com/Ali-Yousaf" target="_blank" rel="noopener">
+            GitHub ↗
+          </a>
+          <button type="button" class="gw-btn gw-btn--back" id="gw-back-btn">
+            ← Back to World
+          </button>
+        </div>
+      </div>
+
+      <div class="game-window-stage" id="gw-stage"></div>
+
+      <div class="game-window-foot">
+        <span id="gw-hint">Click inside the game to focus controls</span>
+        <span class="gw-foot-status" id="gw-status">3D World Paused · Live itch.io HTML5 Build</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WebGL Fallback (for environments without GPU/WebGL) -->
+  <section class="webgl-fallback" id="webgl-fallback" aria-label="Browser games fallback launcher">
+    <h1 style="font-family:var(--f-display); text-transform:uppercase; font-size:clamp(1.6rem,4vw,2.6rem); margin:0;">Dukeelabs Arcade Launcher</h1>
+    <p style="max-width:520px; margin:0; color:var(--ink-muted);">WebGL wasn’t available in this browser, so here are all 7 browser-playable games ready to launch right in a window — or jump back to the classic portfolio.</p>
+    <div class="fallback-grid" id="fallback-grid"></div>
+    <a href="index.html" class="hud-btn hud-btn--gold">← Open Classic Portfolio</a>
+  </section>
+
+  <script type="module" src="js/world-engine.js"></script>
+</body>
+</html>
