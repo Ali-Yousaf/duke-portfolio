@@ -480,53 +480,89 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   letter-spacing: 0.02em;
 }
 
-/* Speedometer + Minimap */
-.minimap-card {
+/* Compact Speed & Playground Score Pill */
+.dash-pill {
   background: rgba(22, 17, 31, 0.94);
   border: 2.5px solid var(--ink);
-  border-radius: 16px;
+  border-radius: 15px;
   box-shadow: 5px 5px 0 rgba(22, 17, 31, 0.45);
-  padding: 9px;
+  padding: 9px 14px;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 12px;
   color: var(--cream);
 }
 
-.minimap-head {
+.dash-stat {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-family: var(--f-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: rgba(255, 244, 228, 0.76);
-  padding: 0 2px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
   white-space: nowrap;
 }
 
-.minimap-speed {
-  color: var(--gold);
-  font-weight: 700;
-}
-
-#world-minimap {
-  width: 148px;
-  height: 148px;
-  border-radius: 10px;
-  background: #21192E;
-  border: 1.5px solid rgba(255, 244, 228, 0.16);
-  cursor: pointer;
-  display: block;
-}
-
-.minimap-hint {
+.dash-label {
   font-family: var(--f-mono);
-  font-size: 0.58rem;
-  color: rgba(255, 244, 228, 0.58);
-  text-align: center;
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 244, 228, 0.62);
+}
+
+.dash-val {
+  font-family: var(--f-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.1;
+}
+
+.dash-val--gold {
+  color: var(--gold);
+}
+
+.dash-val--speed.is-turbo {
+  color: var(--mint);
+}
+
+.dash-sep {
+  width: 1.5px;
+  height: 24px;
+  background: rgba(255, 244, 228, 0.16);
+}
+
+/* Stunt & Activity Toast */
+.trick-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translate(-50%, -14px) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 22;
+  background: var(--gold);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  padding: 7px 18px;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: 0.96rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--ink);
+  white-space: nowrap;
+  transition: opacity 180ms var(--ease-out), transform 240ms var(--ease-spring);
+}
+
+.trick-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.trick-toast.is-celebrate {
+  background: var(--brand);
+  color: var(--cream);
 }
 
 /* ---------- Mobile Touch Controls ---------- */
@@ -1025,30 +1061,32 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     display: none;
   }
 
-  .minimap-card {
+  .dash-pill {
     position: fixed;
-    top: 62px;
+    top: 58px;
     right: 12px;
-    padding: 6px;
-    border-radius: 13px;
+    padding: 6px 10px;
+    gap: 8px;
+    border-radius: 11px;
+    box-shadow: 3px 3px 0 rgba(22, 17, 31, 0.4);
   }
 
-  .minimap-head {
-    font-size: 0.54rem;
-    gap: 6px;
+  .dash-label {
+    font-size: 0.48rem;
   }
 
-  .minimap-title-desktop {
-    display: none;
+  .dash-val {
+    font-size: 0.7rem;
   }
 
-  #world-minimap {
-    width: 96px;
-    height: 96px;
+  .dash-sep {
+    height: 18px;
   }
 
-  .minimap-hint {
-    display: none;
+  .trick-toast {
+    top: 106px;
+    font-size: 0.8rem;
+    padding: 6px 14px;
   }
 
   .booth-prompt {

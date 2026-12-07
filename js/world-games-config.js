@@ -1,14 +1,63 @@
 /* ==========================================================================
-   Dukeelabs 3D World — Booth & Game Registry
-   All 7 verified browser-playable itch.io HTML5 embeds + desktop & studio booths.
+   Dukeelabs 3D World — Expanded Studio Lot & Interactive Toys Registry
+   Bigger 72-unit studio playground with 9 booths, turbo strips, stunt ramps,
+   aerial rings, soccer pitch, 10-pin bowling, smashable block pyramids & stars.
    ========================================================================== */
 
 export const WORLD_CONFIG = {
-  lotRadius: 48,
-  spawn: { x: 0, z: 13, yaw: 0 }, // yaw=0 faces -Z (North, straight toward flagship arcade row)
+  lotRadius: 72,
+  groundSize: 220,
+  spawn: { x: 0, z: 22, yaw: 0 }, // Faces -Z (North straight down Grand Ave)
+
+  // Launch ramps (slope rises from local +Z entry to local -Z high lip)
   ramps: [
-    { x: -10.5, z: 6.5, yaw: 0.25, width: 4.2, length: 6.2, height: 1.15, color: 0xF25C24 },
-    { x: 10.5, z: 6.5, yaw: -0.25, width: 4.2, length: 6.2, height: 1.15, color: 0xFFCA28 }
+    // Two plaza stunt ramps flanking the central medallion
+    { x: -14.5, z: 4.5, yaw: 0.16, width: 4.6, length: 6.8, height: 1.4, color: 0xF25C24, hasRing: true },
+    { x: 14.5, z: 4.5, yaw: -0.16, width: 4.6, length: 6.8, height: 1.4, color: 0xFFCA28, hasRing: true },
+    // Mega north-west & north-east jumps cleanly seated in the inner meadows
+    { x: -21, z: -13.5, yaw: -0.58, width: 5.0, length: 7.6, height: 1.65, color: 0x2447E5, hasRing: true },
+    { x: 21, z: -13.5, yaw: 0.58, width: 5.0, length: 7.6, height: 1.65, color: 0x5B2BE0, hasRing: true }
+  ],
+
+  // Glowing speed-boost pads embedded in the boulevard
+  boostPads: [
+    { x: 0, z: -15, yaw: 0, width: 4.4, length: 6.0 },
+    { x: 0, z: 33, yaw: Math.PI, width: 4.4, length: 6.0 },
+    { x: -33, z: 12, yaw: 0.25, width: 4.2, length: 5.6 },
+    { x: 33, z: 12, yaw: -0.25, width: 4.2, length: 5.6 }
+  ],
+
+  // Mini Rocket-League inspired soccer pitch (SE Inner Meadow, clear of roads & ramps)
+  soccer: {
+    ballSpawn: { x: 15.6, z: 15.8 },
+    goal: { x: 20.8, z: 19.2, yaw: -Math.PI * 0.68, width: 6.2, depth: 2.6, height: 3.3 }
+  },
+
+  // 10-Pin Studio Bowling Alley (SW Inner Meadow)
+  bowling: {
+    originX: -19.5,
+    originZ: 16.5,
+    yaw: 0.35
+  },
+
+  // 16 collectible spinning studio stars scattered across roads, jumps & corners
+  stars: [
+    [0, 1.2, 6],
+    [0, 1.2, -23],
+    [-15.6, 3.1, -2.5],   // Inside West plaza jump ring!
+    [15.6, 3.1, -2.5],    // Inside East plaza jump ring!
+    [-16.9, 3.4, -19.7],  // Inside NW mega jump ring!
+    [16.9, 3.4, -19.7],   // Inside NE mega jump ring!
+    [-33, 1.2, -12],
+    [33, 1.2, -12],
+    [-35, 1.2, 12],
+    [35, 1.2, 12],
+    [-25, 1.2, 34],
+    [25, 1.2, 34],
+    [0, 1.2, 41],
+    [-15, 1.2, -39],
+    [15, 1.2, -39],
+    [0, 1.2, -49]
   ]
 };
 
@@ -24,8 +73,8 @@ export const WORLD_BOOTHS = [
     accentHex: 0x2447E5,
     topper: 'cube',
     x: 0,
-    z: -24,
-    rotY: 0, // Faces +Z (South toward spawn)
+    z: -41,
+    rotY: 0,
     cover: 'assets/icons/gravityfalls.png',
     embedUrl: 'https://itch.io/embed-upload/18609576?color=16111f',
     aspect: '980 / 620',
@@ -45,9 +94,9 @@ export const WORLD_BOOTHS = [
     accent: '#F25C24',
     accentHex: 0xF25C24,
     topper: 'ring',
-    x: -19,
-    z: -15,
-    rotY: 0.48,
+    x: -31,
+    z: -29,
+    rotY: 0.58,
     cover: 'assets/icons/overdrive.png',
     embedUrl: 'https://itch.io/embed-upload/16678939?color=16111f',
     aspect: '980 / 620',
@@ -67,9 +116,9 @@ export const WORLD_BOOTHS = [
     accent: '#A61E3B',
     accentHex: 0xA61E3B,
     topper: 'blades',
-    x: 19,
-    z: -15,
-    rotY: -0.48,
+    x: 31,
+    z: -29,
+    rotY: -0.58,
     cover: 'assets/icons/bladeinthestorm.png',
     embedUrl: 'https://itch.io/embed-upload/16539981?color=16111f',
     aspect: '980 / 620',
@@ -89,8 +138,8 @@ export const WORLD_BOOTHS = [
     accent: '#5B2BE0',
     accentHex: 0x5B2BE0,
     topper: 'gem',
-    x: 29,
-    z: 3,
+    x: 46,
+    z: -1,
     rotY: -Math.PI / 2,
     cover: 'assets/icons/dungeoncrawler.png',
     embedUrl: 'https://itch.io/embed-upload/16100849?color=16111f',
@@ -111,8 +160,8 @@ export const WORLD_BOOTHS = [
     accent: '#187846',
     accentHex: 0x187846,
     topper: 'wings',
-    x: 24,
-    z: 22,
+    x: 38,
+    z: 30,
     rotY: -Math.PI * 0.72,
     cover: 'assets/icons/betterflappybird.png',
     embedUrl: 'https://itch.io/embed-upload/16510411?color=16111f',
@@ -133,8 +182,8 @@ export const WORLD_BOOTHS = [
     accent: '#E5A519',
     accentHex: 0xE5A519,
     topper: 'twinboxes',
-    x: -29,
-    z: 3,
+    x: -46,
+    z: -1,
     rotY: Math.PI / 2,
     cover: 'assets/icons/boxcollider2d.png',
     embedUrl: 'https://itch.io/embed-upload/15683452?color=16111f',
@@ -155,8 +204,8 @@ export const WORLD_BOOTHS = [
     accent: '#F25C24',
     accentHex: 0xF25C24,
     topper: 'die',
-    x: -24,
-    z: 22,
+    x: -38,
+    z: 30,
     rotY: Math.PI * 0.72,
     cover: 'assets/icons/sucessprobability0.png',
     embedUrl: 'https://itch.io/embed-upload/18308229?color=16111f',
@@ -178,8 +227,8 @@ export const WORLD_BOOTHS = [
     accent: '#2447E5',
     accentHex: 0x2447E5,
     topper: 'grid',
-    x: 11,
-    z: 31,
+    x: 18,
+    z: 45,
     rotY: Math.PI,
     cover: 'assets/icons/tictactoe.png',
     itchWidgetUrl: 'https://itch.io/embed/4201020?border_width=0&bg_color=16111f&fg_color=fff4e4&link_color=ffca28&border_color=221b30',
@@ -200,8 +249,8 @@ export const WORLD_BOOTHS = [
     accent: '#FFCA28',
     accentHex: 0xFFCA28,
     topper: 'star',
-    x: -11,
-    z: 31,
+    x: -18,
+    z: 45,
     rotY: Math.PI,
     cover: 'assets/singularity.png',
     itchUrl: 'https://monsterduke.itch.io',

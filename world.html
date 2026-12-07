@@ -29,9 +29,12 @@
   <!-- Full-Viewport Three.js World Canvas -->
   <canvas id="world-canvas" aria-label="Drivable 3D Dukeelabs portfolio world"></canvas>
 
+  <!-- Stunt / Activity Pop-up Toast -->
+  <div class="trick-toast" id="trick-toast" aria-live="polite"></div>
+
   <!-- First-Visit Guidance Pill -->
   <div class="welcome-pill" id="welcome-pill" role="status">
-    <span>Use <strong>WASD / Arrows</strong> to drive · Park on any glowing pad &amp; press <strong>E</strong> to play</span>
+    <span><strong>WASD / Arrows</strong> to drive · Hit ramps, kick the ball, collect stars · Park &amp; press <strong>E</strong> to play</span>
     <button type="button" class="welcome-close" id="welcome-close" aria-label="Dismiss hint">✕</button>
   </div>
 
@@ -99,17 +102,25 @@
           <span class="ctrl-pair"><span class="keycap">C</span><span>Cam</span></span>
           <span class="ctrl-pair"><span class="keycap">R</span><span>Reset</span></span>
         </div>
-        <span class="controls-note">Smash crates · Hit ramps · Click minimap dots to teleport</span>
+        <span class="controls-note">Hit ramps · Score soccer goals · Bowl strikes · Grab 16 stars</span>
       </div>
 
-      <!-- Interactive Live 2D Minimap -->
-      <div class="minimap-card hud-interactive">
-        <div class="minimap-head">
-          <span><span class="minimap-title-desktop">Studio </span>Map</span>
-          <span class="minimap-speed" id="speed-readout">00 KM/H</span>
+      <!-- Compact Speed & Playground Score Pill (No Minimap) -->
+      <div class="dash-pill hud-interactive" aria-label="Rover speedometer and playground score">
+        <div class="dash-stat">
+          <span class="dash-label">Speed</span>
+          <span class="dash-val dash-val--speed" id="speed-readout">00 KM/H</span>
         </div>
-        <canvas id="world-minimap" width="148" height="148" title="Click any booth dot on the map to fast-travel there"></canvas>
-        <span class="minimap-hint">Click any dot to teleport</span>
+        <span class="dash-sep" aria-hidden="true"></span>
+        <div class="dash-stat">
+          <span class="dash-label">Stars</span>
+          <span class="dash-val dash-val--gold" id="stars-readout">★ 0/16</span>
+        </div>
+        <span class="dash-sep" aria-hidden="true"></span>
+        <div class="dash-stat">
+          <span class="dash-label">Fun Pts</span>
+          <span class="dash-val" id="score-readout">0</span>
+        </div>
       </div>
     </div>
 
