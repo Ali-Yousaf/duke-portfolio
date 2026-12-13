@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Studio — Dukeelabs Dev Journal</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,700..900&family=Figtree:wght@400;500;600;700;800&family=Martian+Mono:wdth,wght@75..112.5,500..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- ============ HARDENED LOGIN GATE ============ -->
+  <section class="auth-gate" id="auth-gate" aria-label="Admin authentication">
+    <div class="auth-card">
+      <div class="auth-card-head">
+        <div class="auth-brand">
+          <span class="auth-brand-mark" aria-hidden="true">D</span>
+          <div>
+            <h1>Devlog Studio</h1>
+            <p>Dukeelabs · Secure Admin</p>
+          </div>
+        </div>
+        <span class="auth-lock-badge" id="auth-lock-badge">LOCKED</span>
+      </div>
+
+      <div class="auth-card-body">
+        <div class="auth-mode-tabs" role="tablist" aria-label="Sign-in method">
+          <button type="button" class="auth-mode-tab is-active" id="tab-mode-password" role="tab" aria-selected="true" data-auth-tab="password">
+            Server Password
+          </button>
+          <button type="button" class="auth-mode-tab" id="tab-mode-github" role="tab" aria-selected="false" data-auth-tab="github">
+            GitHub Token
+          </button>
+        </div>
+
+        <div class="auth-status-box" id="auth-server-notice">
+          Checking server authentication status…
+        </div>
+
+        <div class="auth-status-box auth-status-box--error" id="auth-error-box" hidden role="alert"></div>
+
+        <!-- Mode A: Server-Side Password + HttpOnly Signed Cookie -->
+        <form class="auth-form" id="form-password-login" autocomplete="off">
+          <div class="adm-field">
+            <label for="input-admin-password">Admin Password</label>
+            <input type="password" class="adm-input" id="input-admin-password" name="password" placeholder="Enter your studio admin password" required autocomplete="current-password">
+          </div>
+          <p class="adm-hint">
+            Verified server-side with constant-time <code>scrypt</code> + <code>HttpOnly; SameSite=Strict</code> HMAC session cookie.
+          </p>
+          <button type="submit" class="adm-btn adm-btn--gold" id="btn-login-password">
+            Sign In to Studio
+          </button>
+        </form>
+
+        <!-- Mode B: Direct GitHub Fine-Grained PAT (Zero-Env Instant Setup) -->
+        <form class="auth-form" id="form-github-login" autocomplete="off" hidden>
+          <div class="adm-field">
+            <label for="input-github-token">GitHub Fine-Grained Personal Access Token</label>
+            <input type="password" class="adm-input" id="input-github-token" name="token" placeholder="github_pat_..." required autocomplete="off" spellcheck="false">
+          </div>
+          <p class="adm-hint">
+            Verified directly against GitHub API: must belong to repo owner <strong>Ali-Yousaf</strong> with push access to <code>duke-portfolio</code>. Held in memory/session only and wiped on sign-out or tab close.
+          </p>
+          <button type="submit" class="adm-btn adm-btn--gold" id="btn-login-github">
+            Verify Token &amp; Enter Studio
+          </button>
+        </form>
+
+        <div class="auth-foot">
+          <a href="journal.html">← Back to Dev Journal</a>
+          <a href="index.html">Portfolio Home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAIN ADMIN STUDIO WORKSPACE ============ -->
+  <div class="studio-app" id="studio-app" hidden>
+
+    <header class="studio-topbar">
+      <div class="topbar-left">
+        <a href="index.html" class="topbar-brand" title="Back to Dukeelabs">
+          <span class="topbar-mark" aria-hidden="true">D</span>
+          <span>Devlog Studio</span>
+        </a>
+        <span class="topbar-pill topbar-pill--secure" id="auth-mode-badge">VERIFIED</span>
+        <span class="topbar-pill topbar-pill--dirty" id="dirty-badge" hidden>UNSAVED CHANGES</span>
+      </div>
+
+      <div class="topbar-right">
+        <a href="journal.html" target="_blank" rel="noopener" class="topbar-link">View Journal ↗</a>
+        <button type="button" class="adm-btn adm-btn--sm" id="btn-reload-remote" title="Fetch latest data from GitHub">
+          Sync Remote
+        </button>
+        <button type="button" class="adm-btn adm-btn--gold adm-btn--sm" id="btn-publish">
+          Publish Live
+        </button>
+        <button type="button" class="adm-btn adm-btn--sm" id="btn-logout">
+          Sign Out
+        </button>
+      </div>
+    </header>
+
+    <div class="studio-layout">
+      <!-- Left Studio Sidebar -->
+      <aside class="studio-sidebar" aria-label="Studio navigation">
+        <div>
+          <p class="sidebar-section-title">Workspace</p>
+          <nav class="sidebar-nav">
+            <button type="button" class="sidebar-tab is-active" data-nav-view="articles">
+              <span class="sidebar-tab-left">All Devlogs</span>
+              <span class="sidebar-count" id="nav-count-articles">0</span>
+            </button>
+            <button type="button" class="sidebar-tab" data-nav-view="editor">
+              <span class="sidebar-tab-left">Devlog Composer</span>
+              <span class="sidebar-count" id="nav-count-devlogs">0</span>
+            </button>
+            <button type="button" class="sidebar-tab" data-nav-view="categories">
+              <span class="sidebar-tab-left">Categories</span>
+              <span class="sidebar-count" id="nav-count-categories">0</span>
+            </button>
+            <button type="button" class="sidebar-tab" data-nav-view="security">
+              <span class="sidebar-tab-left">Security &amp; Backup</span>
+              <span class="sidebar-count">OK</span>
+            </button>
+          </nav>
+        </div>
+
+        <div>
+          <p class="sidebar-section-title">Quick Create</p>
+          <div class="sidebar-quick-actions">
+            <button type="button" class="adm-btn adm-btn--brand adm-btn--sm" id="btn-quick-new-article">
+              + New Devlog Series
+            </button>
+            <button type="button" class="adm-btn adm-btn--sm" id="btn-quick-new-category">
+              + New Category
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-meta-card">
+          <strong>GitHub Live Target</strong>
+          <span id="sidebar-repo-label">Ali-Yousaf/duke-portfolio</span>
+          <span id="sidebar-sync-label">Ready to publish to main</span>
+        </div>
+      </aside>
+
+      <!-- Main Studio Stage -->
+      <main class="studio-main">
+
+        <!-- VIEW 1: ALL ARTICLES & QUICK CATEGORIZATION -->
+        <section id="view-articles" data-studio-view="articles">
+          <div class="view-header">
+            <div>
+              <span class="view-eyebrow">Content Overview</span>
+              <h2 class="view-title">Devlogs &amp; Series</h2>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="adm-btn adm-btn--gold" id="btn-new-article">
+                + New Series / Article
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-grid" aria-label="Dev Journal statistics">
+            <div class="stat-tile stat-tile--brand">
+              <span class="stat-num" id="stat-articles">0</span>
+              <span class="stat-label">Article Series</span>
+            </div>
+            <div class="stat-tile stat-tile--gold">
+              <span class="stat-num" id="stat-devlogs">0</span>
+              <span class="stat-label">Devlog Entries</span>
+            </div>
+            <div class="stat-tile stat-tile--ink">
+              <span class="stat-num" id="stat-categories">0</span>
+              <span class="stat-label">Categories</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-num" id="stat-featured">1</span>
+              <span class="stat-label">Featured Pick</span>
+            </div>
+          </div>
+
+          <div class="filter-toolbar">
+            <div class="chip-row" id="admin-cat-filter-chips" role="group" aria-label="Filter by category"></div>
+            <div style="min-width:230px; flex:0 1 300px;">
+              <input type="search" class="adm-input" id="admin-article-search" placeholder="Search series, devlogs, or tags…" aria-label="Search articles">
+            </div>
+          </div>
+
+          <div class="article-list" id="admin-article-list"></div>
+        </section>
+
+        <!-- VIEW 2: DEVLOG COMPOSER & SERIES EDITOR -->
+        <section id="view-editor" data-studio-view="editor" hidden>
+          <div class="view-header">
+            <div>
+              <span class="view-eyebrow" id="editor-eyebrow">Series &amp; Entry Editor</span>
+              <h2 class="view-title" id="editor-heading">Edit Devlog Series</h2>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="adm-btn adm-btn--sm" id="btn-back-to-articles">← All Devlogs</button>
+              <button type="button" class="adm-btn adm-btn--danger adm-btn--sm" id="btn-delete-article">Delete Series</button>
+            </div>
+          </div>
+
+          <!-- Series Metadata Card -->
+          <div class="adm-card">
+            <h3 class="adm-card-title">
+              <span>Series Details &amp; Category</span>
+              <label style="display:inline-flex; align-items:center; gap:7px; font-family:var(--f-mono); font-size:0.72rem; cursor:pointer;">
+                <input type="checkbox" id="ed-featured">
+                <span>Featured Hero Slot</span>
+              </label>
+            </h3>
+
+            <div class="editor-grid">
+              <div class="adm-field">
+                <label for="ed-title">Series / Article Title</label>
+                <input type="text" class="adm-input" id="ed-title" placeholder="e.g. Co-op Horror Game — Devlogs">
+              </div>
+
+              <div class="adm-field">
+                <label for="ed-slug">URL Slug (article.html?slug=…)</label>
+                <input type="text" class="adm-input" id="ed-slug" placeholder="co-op-horror-game">
+              </div>
+
+              <div class="adm-field">
+                <label for="ed-category">Category</label>
+                <select class="adm-select" id="ed-category"></select>
+              </div>
+
+              <div class="adm-field">
+                <label for="ed-date">Last Updated Date (YYYY-MM-DD)</label>
+                <input type="date" class="adm-input" id="ed-date">
+              </div>
+
+              <div class="adm-field editor-span-2">
+                <label for="ed-excerpt">Short Summary / Excerpt</label>
+                <textarea class="adm-textarea" id="ed-excerpt" rows="2" placeholder="One or two punchy sentences shown on the Dev Journal card…"></textarea>
+              </div>
+
+              <div class="adm-field">
+                <label for="ed-cover-select">Cover Image (Pick Existing, Paste Path, or Upload)</label>
+                <div class="cover-picker-row">
+                  <img class="cover-thumb-preview" id="ed-cover-preview" src="assets/icons/overdrive.png" alt="Cover preview" hidden>
+                  <select class="adm-select" id="ed-cover-select" style="flex:1; min-width:160px;"></select>
+                  <label class="adm-btn adm-btn--sm" for="ed-cover-upload">Upload Image</label>
+                  <input type="file" id="ed-cover-upload" accept="image/png,image/jpeg,image/webp" hidden>
+                </div>
+                <input type="text" class="adm-input" id="ed-cover-custom" placeholder="Leave blank for dynamic studio poster cover, or paste assets/...">
+              </div>
+
+              <div class="adm-field">
+                <label for="ed-tag-input">Tags (Press Enter or Comma to Add)</label>
+                <div class="tag-chips-wrap" id="ed-tags-wrap">
+                  <input type="text" class="tag-inline-input" id="ed-tag-input" placeholder="Unity, Netcode, Shaders…">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Devlog Entries Composer Card -->
+          <div class="adm-card">
+            <h3 class="adm-card-title">
+              <span>Devlog Entries (<span id="ed-devlog-count">0</span>)</span>
+              <button type="button" class="adm-btn adm-btn--gold adm-btn--sm" id="btn-add-devlog">
+                + Add New Devlog Entry
+              </button>
+            </h3>
+
+            <div class="devlog-tabs-bar" id="ed-devlog-tabs" role="tablist"></div>
+
+            <div id="ed-devlog-empty" class="auth-status-box" hidden>
+              No devlog entries in this series yet. Click <strong>+ Add New Devlog Entry</strong> above to start writing!
+            </div>
+
+            <div id="ed-devlog-form">
+              <div class="editor-grid" style="margin-bottom:14px;">
+                <div class="adm-field editor-span-2">
+                  <label for="dl-title">Devlog Entry Title</label>
+                  <input type="text" class="adm-input" id="dl-title" placeholder="Devlog #7: Added procedural cave lighting">
+                </div>
+
+                <div class="adm-field">
+                  <label for="dl-date">Entry Date (YYYY-MM-DD)</label>
+                  <input type="date" class="adm-input" id="dl-date">
+                </div>
+
+                <div class="adm-field">
+                  <label for="dl-readtime">Read Time (Auto-calculated or Custom)</label>
+                  <div style="display:flex; gap:8px;">
+                    <input type="text" class="adm-input" id="dl-readtime" placeholder="3 min read">
+                    <button type="button" class="adm-btn adm-btn--danger adm-btn--sm" id="btn-delete-devlog" title="Delete this devlog entry">Delete Entry</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Formatting Toolbar + Split Live Preview -->
+              <div class="composer-toolbar" id="composer-toolbar" aria-label="Formatting tools">
+                <button type="button" class="tool-btn" data-fmt="h3">H3 Heading</button>
+                <button type="button" class="tool-btn" data-fmt="p">Paragraph</button>
+                <button type="button" class="tool-btn" data-fmt="bold">Bold</button>
+                <button type="button" class="tool-btn" data-fmt="ul">Bullet List</button>
+                <button type="button" class="tool-btn" data-fmt="code">Inline Code</button>
+                <button type="button" class="tool-btn" data-fmt="pre">Code Block</button>
+                <button type="button" class="tool-btn" data-fmt="quote">Quote</button>
+                <button type="button" class="tool-btn" data-fmt="link">Link</button>
+                <button type="button" class="tool-btn tool-btn--template" data-fmt="template">★ Insert Devlog Template</button>
+              </div>
+
+              <div class="composer-split">
+                <textarea class="adm-textarea adm-textarea--code" id="dl-html" placeholder="Write clean HTML or click 'Insert Devlog Template' above…"></textarea>
+                <div class="composer-preview">
+                  <div class="composer-preview-label">Live Sanitized Reader Preview</div>
+                  <div class="composer-preview-body" id="dl-preview"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: CATEGORY MANAGER -->
+        <section id="view-categories" data-studio-view="categories" hidden>
+          <div class="view-header">
+            <div>
+              <span class="view-eyebrow">Taxonomy &amp; Filter Chips</span>
+              <h2 class="view-title">Categories Manager</h2>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="adm-btn adm-btn--gold" id="btn-reset-cat-form">
+                + New Category
+              </button>
+            </div>
+          </div>
+
+          <div class="cat-layout">
+            <div class="adm-card">
+              <h3 class="adm-card-title">Active Journal Categories</h3>
+              <p class="adm-hint" style="margin-bottom:14px;">
+                Reorder categories to change the exact filter-chip order on <code>journal.html</code>. Deleting a category safely reassigns its articles to another category.
+              </p>
+              <div class="cat-list" id="cat-manager-list"></div>
+            </div>
+
+            <div class="adm-card">
+              <h3 class="adm-card-title" id="cat-form-heading">Create Category</h3>
+              <form id="cat-editor-form" style="display:flex; flex-direction:column; gap:13px;">
+                <input type="hidden" id="cat-edit-original-id">
+
+                <div class="adm-field">
+                  <label for="cat-label">Category Label (Filter Chip Name)</label>
+                  <input type="text" class="adm-input" id="cat-label" placeholder="e.g. Game Audio" required>
+                </div>
+
+                <div class="adm-field">
+                  <label for="cat-id">Category ID (URL-safe slug)</label>
+                  <input type="text" class="adm-input" id="cat-id" placeholder="e.g. game-audio" required>
+                </div>
+
+                <div class="adm-field">
+                  <label for="cat-singular">Card Tag Label (Singular)</label>
+                  <input type="text" class="adm-input" id="cat-singular" placeholder="e.g. Audio Note">
+                </div>
+
+                <div class="adm-field">
+                  <label for="cat-kicker">Poster Cover Kicker</label>
+                  <input type="text" class="adm-input" id="cat-kicker" placeholder="e.g. AUDIO // SFX &amp; FMOD">
+                </div>
+
+                <div class="adm-field">
+                  <label>Studio Accent Color</label>
+                  <div class="swatch-picker" id="cat-swatch-picker"></div>
+                  <input type="text" class="adm-input" id="cat-accent" value="#2447E5" style="margin-top:6px; font-family:var(--f-mono); font-size:0.8rem;">
+                </div>
+
+                <div class="adm-field">
+                  <label for="cat-desc">Short Description</label>
+                  <textarea class="adm-textarea" id="cat-desc" rows="2" placeholder="What belongs in this category?"></textarea>
+                </div>
+
+                <div>
+                  <p class="sidebar-section-title" style="margin-left:0;">Live Poster Plate Preview</p>
+                  <div class="cat-preview-plate" id="cat-preview-plate" style="background:#2447E5; color:#FFF4E4;">
+                    <span id="cat-preview-kicker" style="font-family:var(--f-mono); font-size:0.62rem; font-weight:700; letter-spacing:0.08em; opacity:0.85;">CATEGORY // NOTES</span>
+                    <strong id="cat-preview-title" style="font-family:var(--f-display); font-size:1.35rem; text-transform:uppercase; line-height:0.95;">Sample Devlog</strong>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="submit" class="adm-btn adm-btn--gold" id="btn-save-category">Save Category</button>
+                  <button type="button" class="adm-btn" id="btn-cancel-cat-edit" hidden>Cancel Edit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: SECURITY, VERCEL ENV SETUP & JSON BACKUP -->
+        <section id="view-security" data-studio-view="security" hidden>
+          <div class="view-header">
+            <div>
+              <span class="view-eyebrow">Hardening &amp; Portability</span>
+              <h2 class="view-title">Security &amp; Backup</h2>
+            </div>
+          </div>
+
+          <div class="sec-grid">
+            <div class="adm-card">
+              <h3 class="adm-card-title">Active Security Protections</h3>
+              <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:8px; font-size:0.86rem;">
+                <li><strong>No hardcoded credentials:</strong> Zero passwords or tokens exist in client JS or Git history.</li>
+                <li><strong>Strict CSP &amp; Anti-Clickjacking:</strong> <code>script-src 'self'</code>, <code>X-Frame-Options: DENY</code>, <code>noindex, nofollow</code>.</li>
+                <li><strong>Constant-Time Auth &amp; HttpOnly Cookies:</strong> <code>scrypt</code> + <code>timingSafeEqual</code> and HMAC-SHA256 <code>SameSite=Strict</code> session cookies on Vercel.</li>
+                <li><strong>CSRF &amp; XSS Defense:</strong> Same-origin + custom header verification plus server &amp; client allowlist HTML sanitization.</li>
+                <li><strong>Optimistic SHA Locking:</strong> Prevents accidental overwrites when committing to <code>data/journal-data.json</code>.</li>
+              </ul>
+            </div>
+
+            <div class="adm-card">
+              <h3 class="adm-card-title">Enable 1-Password Server Login (Optional)</h3>
+              <p class="adm-hint">
+                Run this locally once to generate a salted <code>scrypt</code> password hash and session key, then paste the 3 values into <strong>Vercel → Project Settings → Environment Variables</strong> (as Secrets):
+              </p>
+              <pre class="sec-code">npm run hash-password</pre>
+              <pre class="sec-code">ADMIN_PASSWORD_HASH=scrypt$...
+ADMIN_SESSION_SECRET=&lt;64-char random hex&gt;
+GITHUB_TOKEN=&lt;fine-grained repo PAT&gt;</pre>
+              <p class="adm-hint">
+                Once set and redeployed, you can sign in with just your password — your GitHub token never leaves Vercel's server!
+              </p>
+            </div>
+
+            <div class="adm-card">
+              <h3 class="adm-card-title">Commit Message &amp; Publishing</h3>
+              <div class="adm-field">
+                <label for="sec-commit-msg">Custom Next Git Commit Message (Optional)</label>
+                <input type="text" class="adm-input" id="sec-commit-msg" placeholder="devlog: add new entry via Admin Studio">
+              </div>
+              <p class="adm-hint" style="margin-top:8px;">
+                Every publish commits <code>data/journal-data.json</code> to <code>main</code>, auto-redeploys Vercel, and keeps your GitHub contribution graph green.
+              </p>
+            </div>
+
+            <div class="adm-card">
+              <h3 class="adm-card-title">Export / Import JSON Backup</h3>
+              <p class="adm-hint" style="margin-bottom:12px;">
+                Download a complete snapshot of your categories &amp; devlogs anytime, or restore from a previous backup JSON file.
+              </p>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="adm-btn adm-btn--ink adm-btn--sm" id="btn-export-json">Download journal-data.json</button>
+                <label class="adm-btn adm-btn--sm" for="input-import-json">Import Backup JSON</label>
+                <input type="file" id="input-import-json" accept="application/json" hidden>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="adm-toast" id="adm-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/articles-data.js"></script>
+  <script src="js/admin-auth.js"></script>
+  <script src="js/admin-categories.js"></script>
+  <script src="js/admin-editor.js"></script>
+  <script src="js/admin-app.js"></script>
+</body>
+</html>
