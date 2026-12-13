@@ -309,10 +309,58 @@
     resetForm();
   }
 
+  function buildCategoryOptionsHtml(selectedId) {
+    if (!ctx) return '';
+    return (ctx.getData().categories || []).map(function (c) {
+      var sel = c.id === selectedId ? ' selected' : '';
+      return '<option value="' + escapeHtml(c.id) + '"' + sel + '>' + escapeHtml(c.label) + '</option>';
+    }).join('');
+  }
+
+  function renderFilterChips(containerEl, activeCategoryId) {
+    if (!containerEl || !ctx) return;
+    var data = ctx.getData();
+    var cats = data.categories || [];
+    var articles = data.articles || [];
+
+    var html =
+      '<button type="button" class="adm-chip' + (activeCategoryId === 'all' ? ' is-active' : '') + '" data-filter-cat="all">' +
+      'All (' + articles.length + ')</button>';
+
+    cats.forEach(function (c) {
+      var count = articles.filter(function (a) { return a.category === c.id; }).length;
+      html +=
+        '<button type="button" class="adm-chip' + (activeCategoryId === c.id ? ' is-active' : '') + '" data-filter-cat="' + escapeHtml(c.id) + '">' +
+        '<span class="cat-dot" style="background:' + escapeHtml(c.accent || '#2447E5') + ';"></span>' +
+        escapeHtml(c.label) + ' (' + count + ')' +
+        '</button>';
+    });
+
+    containerEl.innerHTML = html;
+  }
+
+  function reassignArticleCategory(slug, newCategoryId) {
+    if (!ctx) return false;
+    var data = ctx.getData();
+    var art = (data.articles || []).find(function (a) { return a.slug === slug; });
+    var cat = (data.categories || []).find(function (c) { return c.id === newCategoryId; });
+    if (!art || !cat) return false;
+
+    art.category = cat.id;
+    art.categoryLabel = cat.singularLabel || cat.label;
+    ctx.markDirty();
+    renderCategoryList();
+    ctx.notify('Moved "' + art.title + '" to ' + cat.label + '.');
+    return true;
+  }
+
   window.AdminCategories = {
     init: init,
     render: renderCategoryList,
     resetForm: resetForm,
-    slugify: slugify
+    slugify: slugify,
+    buildCategoryOptionsHtml: buildCategoryOptionsHtml,
+    renderFilterChips: renderFilterChips,
+    reassignArticleCategory: reassignArticleCategory
   };
 })();
