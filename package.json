@@ -1,0 +1,14 @@
+{
+  "name": "dukeelabs-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "node tools/dev-server.mjs",
+    "hash-password": "node tools/hash-password.mjs",
+    "test:security": "node tools/test-admin-security.mjs"
+  }
+}
