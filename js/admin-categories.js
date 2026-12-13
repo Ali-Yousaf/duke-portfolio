@@ -140,7 +140,7 @@
         '      <span>#' + escapeHtml(cat.id) + ' · ' + escapeHtml(cat.kicker || '') + '</span>' +
         '    </div>' +
         '  </div>' +
-        '  <div style="display:flex; gap:5px; flex-wrap:wrap;">' +
+        '  <div class="cat-item-actions">' +
         '    <button type="button" class="adm-btn adm-btn--sm" data-cat-act="up" data-idx="' + idx + '"' + (idx === 0 ? ' disabled' : '') + ' title="Move up">↑</button>' +
         '    <button type="button" class="adm-btn adm-btn--sm" data-cat-act="down" data-idx="' + idx + '"' + (idx === cats.length - 1 ? ' disabled' : '') + ' title="Move down">↓</button>' +
         '    <button type="button" class="adm-btn adm-btn--sm" data-cat-act="edit" data-id="' + escapeHtml(cat.id) + '">Edit</button>' +

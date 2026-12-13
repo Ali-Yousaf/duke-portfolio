@@ -305,12 +305,10 @@
     if (!ta) return;
 
     if (type === 'template') {
-      if (ta.value.trim() && !window.confirm('Append the structured devlog template below your current draft?')) {
-        return;
-      }
       ta.value = ta.value.trim() ? ta.value.trim() + '\n\n' + DEVLOG_TEMPLATE : DEVLOG_TEMPLATE;
       ta.dispatchEvent(new Event('input'));
       ta.focus();
+      ctx && ctx.notify('Inserted structured devlog template.');
       return;
     }
 
