@@ -1,16 +1,14 @@
 /* ==========================================================================
-   article.js
-   Renders a single Article Page from the ARTICLES registry in
-   articles-data.js, based on the ?slug= query param. Runs immediately
-   (script tag sits after #article-root in the DOM) so content exists
-   before main.js wires up scroll-reveal on DOMContentLoaded.
+   article.js — Dynamic Article & Devlog Reader
+   Renders a single Article Page from window.ArticleStore based on ?slug=,
+   automatically updating once live JSON / API hydration resolves.
    ========================================================================== */
 (function () {
   var store = window.ArticleStore;
   if (!store) return;
 
   function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, function (s) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function (s) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
     });
   }
@@ -30,22 +28,32 @@
     var el = document.getElementById('article-cover');
     if (!el) return;
     if (article.coverImage) {
-      el.innerHTML = '<div class="thumb"><img src="' + escapeHtml(article.coverImage) + '" alt="" loading="lazy"></div>';
+      el.innerHTML = '<div class="thumb"><img src="' + escapeHtml(article.coverImage) + '" alt="' + escapeHtml(article.title) + '" loading="lazy"></div>';
     } else if (window.ArticleThumbnails && window.ArticleThumbnails.getCategoryThumbnail) {
       el.innerHTML = window.ArticleThumbnails.getCategoryThumbnail(article);
     } else {
+      var cat = store.getCategoryById ? store.getCategoryById(article.category) : null;
+      var accent = (cat && cat.accent) || '#2447E5';
+      var kicker = (cat && cat.kicker) || (String(article.categoryLabel || 'DEVLOG').toUpperCase() + ' // NOTES');
+      var shortTitle = String(article.title || 'Dev Journal').replace(/\s*[—–-]\s*Devlogs?$/i, '');
       el.innerHTML =
-        '<div class="thumb"><div class="thumb-placeholder">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 10v4M6 12h4M15 11h.01M17.5 13h.01"/></svg>' +
-        '<span>' + escapeHtml(article.categoryLabel) + '</span></div></div>';
+        '<div class="thumb">' +
+        '<div class="poster-cover" style="background:' + escapeHtml(accent) + '; color:#FFF4E4;">' +
+        '  <span class="poster-cover-kicker">' + escapeHtml(kicker) + '</span>' +
+        '  <div class="poster-cover-title">' + escapeHtml(shortTitle) + '</div>' +
+        '  <span class="poster-cover-shape" aria-hidden="true"></span>' +
+        '</div></div>';
     }
   }
 
   function renderHeader(article) {
     document.getElementById('doc-title').textContent = article.title + ' — Dukeelabs';
-    document.getElementById('meta-description').setAttribute('content', article.excerpt);
-    document.getElementById('meta-og-title').setAttribute('content', article.title);
-    document.getElementById('meta-og-description').setAttribute('content', article.excerpt);
+    var descEl = document.getElementById('meta-description');
+    var ogTitle = document.getElementById('meta-og-title');
+    var ogDesc = document.getElementById('meta-og-description');
+    if (descEl) descEl.setAttribute('content', article.excerpt || '');
+    if (ogTitle) ogTitle.setAttribute('content', article.title || '');
+    if (ogDesc) ogDesc.setAttribute('content', article.excerpt || '');
 
     document.getElementById('breadcrumb-category').textContent = article.categoryLabel;
     document.getElementById('article-eyebrow').textContent = article.categoryLabel;
@@ -62,13 +70,14 @@
 
   function renderTags(article) {
     var el = document.getElementById('article-tags');
+    if (!el) return;
     var tags = article.tags && article.tags.length ? article.tags : [article.categoryLabel];
     el.innerHTML = tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('');
   }
 
   function devlogBlockSkeleton(devlog, index) {
     return (
-      '<section class="devlog-entry reveal" id="' + escapeHtml(devlog.id) + '">' +
+      '<section class="devlog-entry reveal is-visible" id="' + escapeHtml(devlog.id) + '">' +
       '<div class="devlog-entry-head">' +
       '<span class="devlog-badge">#' + (index + 1) + '</span>' +
       '<h3>' + escapeHtml(devlog.title) + '</h3>' +
@@ -113,14 +122,15 @@
     return;
   }
 
-  var article = store.getBySlug(slug);
-  if (!article) {
-    renderNotFound();
-    return;
-  }
-
-  renderHeader(article);
-  renderCover(article);
-  renderDevlogs(article);
-  renderTags(article);
+  store.onReady(function () {
+    var article = store.getBySlug(slug);
+    if (!article) {
+      renderNotFound();
+      return;
+    }
+    renderHeader(article);
+    renderCover(article);
+    renderDevlogs(article);
+    renderTags(article);
+  });
 })();
