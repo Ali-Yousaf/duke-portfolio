@@ -344,6 +344,7 @@
 
   /* ---------- Journal Search & Category Filter ---------- */
   function initJournalSearch() {
+    if (window.__JOURNAL_MANAGED__) return;
     const input = document.querySelector('.search-field input');
     const cards = document.querySelectorAll('[data-article]');
     const emptyState = document.querySelector('.journal-empty');
