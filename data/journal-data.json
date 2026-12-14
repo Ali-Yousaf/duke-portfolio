@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:14:21.247Z",
+  "updatedAt": "2026-12-14T01:16:20.536Z",
   "categories": [
     {
       "id": "devlog",
@@ -134,6 +134,99 @@
           "displayDate": "December 14, 2026",
           "readTime": "2 min read",
           "html": "<h3>What I worked on</h3><p>Not every prototype explodes into 50 scripts overnight — some start as clean URP seeds waiting for their full jam sprint. Documenting two freshly initialized repos in my Unity lab: <em>Something Scary</em> (August 9) and <em>JFTP Game Jam</em> (December 14).</p><h3>What changed</h3><ul><li>Initialized <strong>something-scary</strong> on August 9, 2026 as a clean URP horror playground right alongside my summer multiplayer horror experiments.</li><li>Checked in <strong>JFTP-Game-Jam</strong> on December 14, 2026 with a fresh URP Unity setup ready for rapid prototyping.</li><li>Standardized clean project templates, gitignore hygiene, and Unity URP settings so jam hour #1 goes straight into gameplay instead of fighting package imports.</li></ul><h3>Problems I hit</h3><p>Forgetting Unity's Library/Temp gitignore rules on a fresh repo can accidentally commit gigabytes of cache — verifying clean initial check-ins up front keeps every jam repo lean.</p><h3>What I learned</h3><p>Keeping a sketchbook of experiments — from 47-script Mini Jam ships like Box Collider 2D down to 1-commit seeds — captures the honest messy creative energy of indie dev.</p><h3>Next devlog</h3><p>Play Box Collider 2D inside the 3D World, and stay tuned as JFTP Game Jam grows!</p>"
+        }
+      ]
+    },
+    {
+      "slug": "delivery-chaos",
+      "title": "Delivery Chaos — Devlogs",
+      "excerpt": "Building a cartoon 3D 1–4 player co-op delivery driving game in Unity 6000.6 + URP — custom toon shaders, Blender asset pipelines, fragile glass delivery physics, 5 modes, AI drivers, garage shop, and Dev Mode.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-12-13",
+      "displayDate": "Dec 13, 2026",
+      "author": "Duke",
+      "featured": true,
+      "coverImage": null,
+      "tags": [
+        "Devlog",
+        "Unity 6",
+        "3D Driving",
+        "Co-op",
+        "Toon Shaders"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: First Driving Prototype — Car Controller & Pickup/Drop Loop",
+          "date": "2026-03-13",
+          "displayDate": "March 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Started <em>Delivery Chaos</em> back on March 13 with the core arcade fantasy: drifting a delivery truck through city corners, pulling up to a loading zone, grabbing a parcel, and flooring it to the drop-off before time or fragile cargo breaks.</p><h3>What changed</h3><ul><li>Created the initial Unity 3D project and built the first drivable arcade car controller.</li><li>Implemented the core pickup-and-drop delivery interaction loop so packages transfer cleanly between zones and the vehicle.</li><li>Validated basic keyboard driving feel (accelerate, steer, brake, handbrake) in a greybox test street.</li></ul><h3>Problems I hit</h3><p>Early wheel physics felt either overly twitchy on turns or sluggish to recover from slides, proving right away that arcade delivery handling needs custom drift damping rather than raw realism.</p><h3>What I learned</h3><p>Proving the drive-pickup-deliver loop on Day 1 gives you a crystal-clear target when scaling up into full cities, modes, and multiplayer later.</p><h3>Next devlog</h3><p>Upgrade the project to Unity 6000.6.0f1, clear out legacy template scenes, and lay down a production folder architecture.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Upgrading to Unity 6000.6.0f1 & Clean Production Architecture",
+          "date": "2026-12-13",
+          "displayDate": "December 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Returned to <em>Delivery Chaos</em> in December for a massive full-game production push — upgrading the engine cleanly from Unity 6000.2.8f1 to <strong>Unity 6000.6.0f1</strong>, pruning old sample assets, and structuring everything under <code>Assets/_Project</code>.</p><h3>What changed</h3><ul><li>Upgraded the Unity Editor, URP settings, and render pipeline configuration cleanly on branch <code>feature/unity-upgrade</code> and merged it into main.</li><li>Removed legacy sample scenes, starter recovery templates, and unused third-party prototype assets.</li><li>Organized runtime systems cleanly across <code>App.cs</code>, <code>GameManager.cs</code>, <code>GameFlow.cs</code>, <code>GameCatalog.cs</code>, <code>PlayerControls.cs</code>, and <code>ProjectPaths.cs</code>.</li></ul><h3>Problems I hit</h3><p>Stripping old template files required updating build scene indices and material pipeline defaults so zero missing-script warnings survived the Unity 6 upgrade.</p><h3>What I learned</h3><p>Cleaning out prototype clutter before building real content pays off massively — every new system now has one obvious home under <code>Assets/_Project</code>.</p><h3>Next devlog</h3><p>Build custom stylized toon shaders and a repeatable Blender Python pipeline for the city, trucks, and props.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Custom Toon Shaders & Procedural Blender Asset Pipeline",
+          "date": "2026-12-13",
+          "displayDate": "December 13, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Locked in <em>Delivery Chaos</em>'s unmistakable Saturday-morning cartoon aesthetic by authoring a full suite of custom URP HLSL toon shaders alongside automated Blender Python generators for city blocks, vehicles, and props.</p><h3>What changed</h3><ul><li>Authored custom URP shaders and shared includes: <code>Toon.shader</code>, <code>ToonOutline.shader</code>, <code>ToonWater.shader</code>, <code>GradientSky.shader</code>, <code>MarkerGlow.shader</code>, <code>ToonCore.hlsl</code>, and <code>ToonPasses.hlsl</code>.</li><li>Built repeatable Blender Python generators (<code>build.py</code>, <code>dc_common.py</code>, <code>dc_city.py</code>, <code>dc_vehicle.py</code>, <code>dc_props.py</code>, <code>dc_items.py</code>, <code>dc_maps.py</code>, <code>dc_menu.py</code>, <code>dc_custom.py</code>) to export crisp cartoon meshes on demand.</li><li>Wrote <code>ToonModelPostprocessor.cs</code> in Unity Editor so imported meshes automatically hook into our toon materials without manual re-assignment.</li></ul><h3>Problems I hit</h3><p>Getting crisp inverted-hull toon outlines without floating gaps on sharp low-poly truck corners required tuning normal smoothing and outline scaling cleanly in <code>ToonOutline.shader</code>.</p><h3>What I learned</h3><p>Pairing Python Blender generators with a Unity <code>AssetPostprocessor</code> lets a tiny team iterate on an entire 3D cartoon art style like code.</p><h3>Next devlog</h3><p>Build truck physics, fragile Glass delivery rules, damage scoring, and automated Play Mode tests.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Truck Physics, Fragile Glass Delivery Rules & Play Mode Tests",
+          "date": "2026-12-13",
+          "displayDate": "December 13, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Turned simple parcel hauling into hilarious high-stakes driving by building a rule-based delivery system — starting with fragile Glass packages that crack if you slam curbs, drift recklessly, or take too long.</p><h3>What changed</h3><ul><li>Built the modular delivery core across <code>DeliveryManager.cs</code>, <code>DeliveryJob.cs</code>, <code>DeliveryPoint.cs</code>, <code>PickupPoint.cs</code>, <code>Package.cs</code>, <code>PackageCarrier.cs</code>, <code>PackageCondition.cs</code>, <code>PackageVisual.cs</code>, and <code>DeliveryScoring.cs</code>.</li><li>Implemented pluggable cargo rules using <code>PackageRule.cs</code>: crash shocks in <code>ImpactDamageRule.cs</code>, rough steering/braking in <code>HandlingDamageRule.cs</code>, and countdown decay in <code>SpoilRule.cs</code>.</li><li>Connected world triggers through <code>IInteractable.cs</code> and <code>InteractionSystem.cs</code> (stop in the yellow ring, press E, deliver to the green ring) and backed the loop with Unity Play Mode tests.</li></ul><h3>Problems I hit</h3><p>Raw collision impulse spikes on mild sidewalk bumps initially shattered glass cargo instantaneously — introducing impact thresholds and grace cooldowns in <code>ImpactDamageRule.cs</code> made driving intense yet fair.</p><h3>What I learned</h3><p>Composing cargo behavior from small <code>PackageRule</code> classes makes inventing future wacky package types (volatile, frozen, fragile) completely modular.</p><h3>Next devlog</h3><p>Construct the playable City scene, automated scene/prefab builders, and clean delivery HUD.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Playable City Builder, Prefab Factories & Delivery HUD",
+          "date": "2026-12-13",
+          "displayDate": "December 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Assembled the full playable <code>City.unity</code> arena using programmatic Unity Editor factories and wrapped the driving loop in a sharp, readable HUD tracking active jobs, cargo integrity, and driving records.</p><h3>What changed</h3><ul><li>Built deterministic Editor assembly pipelines: <code>CityBuilder.cs</code>, <code>PrefabFactory.cs</code>, <code>ArtFactory.cs</code>, <code>ContentFactory.cs</code>, <code>GameBuilder.cs</code>, and <code>HudFactory.cs</code>.</li><li>Wired live gameplay telemetry across <code>HudController.cs</code>, <code>JobPanelUI.cs</code>, <code>ConditionUI.cs</code>, <code>MatchHud.cs</code>, <code>MatchResults.cs</code>, and <code>DrivingRecord.cs</code>.</li><li>Merged <code>feature/playable-prototype</code> cleanly into main with full tuning data and a documented README.</li></ul><h3>Problems I hit</h3><p>Keeping city road intersections, delivery rings, and camera sightlines aligned across frequent layout rebuilds was painful manually — moving assembly into <code>CityBuilder.cs</code> made full city rebuilds one reproducible click.</p><h3>What I learned</h3><p>Code-driven Unity scene and prefab factories eliminate brittle manual Inspector wiring and make collaboration and testing vastly faster.</p><h3>Next devlog</h3><p>Layer in cozy CC0 music, dynamic engine/tyre/crash audio, and a live 3D main menu diorama.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Cozy CC0 Audio, Dynamic Engine Sound & 3D Main Menu",
+          "date": "2026-12-13",
+          "displayDate": "December 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Merged the <code>feature/audio-menu-ui</code> milestone — bringing the game to life with recorded CC0 engine, tire squeal, brake, and crash audio, persistent volume sliders, and an interactive 3D main menu starring your truck.</p><h3>What changed</h3><ul><li>Processed and normalized recorded engine, brake, tire, and crash audio assets with <code>prepare_audio.py</code> and fallback procedural hooks in <code>AudioSynth.cs</code>.</li><li>Built <code>MusicPlayer.cs</code> and persistent volume preferences in <code>AudioPrefs.cs</code> accessible from both Settings and Pause menus.</li><li>Constructed the live 3D menu scene via <code>MenuBuilder.cs</code>, <code>MainMenu.cs</code>, <code>MenuCamera.cs</code>, <code>MenuTruck.cs</code>, <code>MenuTitle.cs</code>, <code>RoundaboutCar.cs</code>, <code>Balloon.cs</code>, and <code>ButtonFx.cs</code>.</li></ul><h3>Problems I hit</h3><p>Hard-looping engine clips at changing RPM initially produced audible pitch clicks; smoothing pitch and volume curves against truck speed/throttle gave the engine a cozy cartoon purr.</p><h3>What I learned</h3><p>Dropping the player straight into a lively 3D city roundabout with floating balloons and an idling truck immediately communicates tone before they even click Play.</p><h3>Next devlog</h3><p>Build 4-player co-op rooms, synchronized driving, drop-in reconnection, and an Autopilot test bot.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: 4-Player Co-op Rooms, Synced Driving & Drop-In Reconnect",
+          "date": "2026-12-13",
+          "displayDate": "December 13, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Expanded <em>Delivery Chaos</em> from solo driving into 1-to-4 player co-op — complete with room codes, Ready lobbies, synchronized truck driving, graceful seat reconnection after a dropped connection, and an Autopilot bot for multi-instance testing.</p><h3>What changed</h3><ul><li>Implemented multiplayer session orchestration across <code>MultiplayerManager.cs</code>, <code>LobbyManager.cs</code>, <code>NetMatch.cs</code>, <code>NetPlayer.cs</code>, <code>PlayerSession.cs</code>, and <code>MatchSettings.cs</code>.</li><li>Added room-code creation, LAN join flow, Ready checks, and internet Unity Relay hooks inside <code>CoopPage.cs</code> and <code>LobbyPage.cs</code>.</li><li>Built automatic seat reconnection when a client drops mid-match, plus <code>Autopilot.cs</code> so multiple local builds can drive and test co-op synchronization simultaneously without four pairs of hands.</li></ul><h3>Problems I hit</h3><p>Testing 4-player co-op solo meant manually tabbing between four Unity windows — writing <code>Autopilot.cs</code> let extra test clients drive routes autonomously while I tested mid-match disconnects and reconnects!</p><h3>What I learned</h3><p>Reconnecting a dropped friend straight back into their exact truck seat and score turns frustrating LAN hiccups into non-events.</p><h3>Next devlog</h3><p>Build out the full mode roster: Time Rush, Delivery Race with smart braking AI drivers, and Package Panic chaos events.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Game Modes, Corner-Braking AI Drivers & Package Panic Chaos",
+          "date": "2026-12-13",
+          "displayDate": "December 13, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Built out the wild variety that earns the word <em>Chaos</em> in the title: Time Rush combos, Mario-Kart-style Delivery Races with pickups and corner-braking computer drivers, and Package Panic with bizarre environmental twists.</p><h3>What changed</h3><ul><li>Unified mode lifecycle under <code>GameMode.cs</code>, <code>GameModeManager.cs</code>, <code>GameModeDefinition.cs</code>, <code>MatchState.cs</code>, and <code>DispatchDesk.cs</code>.</li><li>Implemented <code>TimeRushMode.cs</code> (combo-multiplied delivery sprints) and <code>PanicMode.cs</code> + <code>ChaosWeather.cs</code> (3 lives plus ice roads, moon gravity, and backwards steering!).</li><li>Built <code>RaceMode.cs</code>, <code>RaceTrack.cs</code>, <code>TrackBuilder.cs</code>, <code>RaceGate.cs</code>, <code>RaceItemBox.cs</code>, <code>RaceFlight.cs</code>, <code>BoostPad.cs</code>, and <code>Shockwave.cs</code> supporting turbo, shield, oil, mega horn, spring, and flying parcel pickups.</li><li>Upgraded <code>AiDriver.cs</code> so computer racers properly anticipate turns and brake before tight corners instead of plowing into walls.</li></ul><h3>Problems I hit</h3><p>Computer drivers originally ran full throttle into 90-degree city intersections and piled up on curbs — adding look-ahead turn curvature checks inside <code>AiDriver.cs</code> made races genuinely competitive.</p><h3>What I learned</h3><p>A clean <code>GameMode</code> abstraction lets the exact same truck physics and city geometry power relaxed free-roam, intense races, and hilarious moon-gravity panic rounds.</p><h3>Next devlog</h3><p>Add Level Mode with two new maps, Garage/Shop progression, and an in-game Developer Mode.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Level Mode Maps, Garage Shop & Developer Mode",
+          "date": "2026-12-13",
+          "displayDate": "December 13, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Capped the December milestone by building a structured 3-star Level Mode across two brand-new maps, a full currency/upgrade/cosmetics Garage & Shop loop, and a tabbed Developer Panel that never steals gameplay clicks.</p><h3>What changed</h3><ul><li>Created 3-star campaign progression across <code>LevelManager.cs</code>, <code>LevelFactory.cs</code>, <code>LevelMaps.cs</code>, <code>LevelDefinition.cs</code>, <code>MapDefinition.cs</code>, <code>MapInfo.cs</code>, and <code>LevelsPage.cs</code> (with two new maps and three playable levels added to Build Settings).</li><li>Built persistent economy and truck upgrades using <code>Wallet.cs</code>, <code>CurrencyManager.cs</code>, <code>SaveManager.cs</code>, <code>ProgressionManager.cs</code>, <code>ShopManager.cs</code>, <code>Loadout.cs</code>, <code>VehicleUpgradeManager.cs</code>, <code>VehicleCustomizationManager.cs</code>, and <code>GaragePage.cs</code>.</li><li>Built a modular tabbed Developer Mode (<code>DevPanel.cs</code>, <code>DevPanel.Debug.cs</code>, <code>DevPanel.Economy.cs</code>, <code>DevPanel.Gameplay.cs</code>, <code>DevPanel.Multiplayer.cs</code>, <code>DevPanel.Vehicle.cs</code>) and isolated pointer events so clicking dev controls never fires world/menu actions behind it.</li><li>Merged the complete co-op, modes, levels, shop, and dev-mode branch into main with automated progress tests.</li></ul><h3>Problems I hit</h3><p>Mouse clicks on the floating <code>DevPanel</code> initially leaked through to menu cards and vehicle look controls behind the overlay; explicitly capturing pointer focus on the dev panel fixed testing ergonomics completely.</p><h3>What I learned</h3><p>Investing in a first-class <code>DevPanel</code> (instant cash, mode switches, vehicle tuning, multiplayer triggers) multiplies testing speed across a 120+ script Unity project.</p><h3>Next devlog</h3><p>Next up on the roadmap: testing internet Relay co-op sessions live and expanding the Level Mode map roster!</p>"
         }
       ]
     },
