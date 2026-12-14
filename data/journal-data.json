@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T17:27:18.698Z",
+  "updatedAt": "2026-12-14T01:09:44.990Z",
   "categories": [
     {
       "id": "devlog",
@@ -76,7 +76,7 @@
     {
       "slug": "Pakistan Game Jam",
       "title": "Pakistan Game Jam — Devlogs",
-      "excerpt": "Building a desktop game where you play as a Dinosaur having a 9-5 job.",
+      "excerpt": "48-hour Unity jam sprint (19 commits & 2 merged PRs) building a quirky simulated desktop OS where you play as a Dinosaur grinding through a chaotic 9-to-5 office job.",
       "category": "devlog",
       "categoryLabel": "Devlog",
       "date": "2026-08-11",
@@ -88,16 +88,81 @@
         "Unity",
         "DOTween",
         "UI",
-        "Game Jam"
+        "Game Jam",
+        "OS Sim"
       ],
       "devlogs": [
         {
           "id": "devlog-1",
-          "title": "Devlog #1: Built the Desktop System",
+          "title": "Devlog #1: Jam Kickoff & Dinosaur 9-to-5 Desktop Layout",
+          "date": "2026-08-10",
+          "displayDate": "August 10, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off Pakistan Game Jam on August 10 with a comedy concept: you are a Dinosaur working a soul-crushing 9-to-5 desk job, and the entire game takes place inside your office computer's desktop OS.</p><h3>What changed</h3><ul><li>Initialized the jam repository and set up the base Unity UI Canvas hierarchy for a retro-modern desktop monitor.</li><li>Blocked out the core screen zones: wallpaper workspace, clickable desktop app icons, window bounds, and bottom taskbar strip.</li><li>Established pixel-clean canvas scaling so office apps stay crisp at 16:9.</li></ul><h3>Problems I hit</h3><p>Simulating a real OS inside Unity UI means every click competes with raycast targets — getting canvas layers sorted right at the start saved huge headaches.</p><h3>What I learned</h3><p>Locking the entire jam scope inside one strong framing device (a computer desktop) lets you spend 100% of your time on funny, tactile interactions instead of bloated 3D worlds.</p><h3>Next devlog</h3><p>Make apps data-driven with a reusable <code>AppData.cs</code> descriptor.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Designing AppData.cs for Reusable Windows",
+          "date": "2026-08-10",
+          "displayDate": "August 10, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Rather than hardcoding every office application separately, I created a ScriptableObject/data structure in <code>AppData.cs</code> paired with a reusable <code>AppWindow.cs</code> controller so any new app can be dropped onto the desktop in seconds.</p><h3>What changed</h3><ul><li>Created <code>AppData.cs</code> to define each app's ID, title, icon, prefab reference, and default window dimensions.</li><li>Built the core window shell in <code>AppWindow.cs</code> supporting title-bar dragging, close buttons, minimize, and maximize/restore controls.</li><li>Added randomized spawn offsets so opening multiple office apps cascades them like a real desktop instead of stacking identically.</li></ul><h3>Problems I hit</h3><p>Dragging windows smoothly under Canvas Scaler required converting pointer deltas cleanly by canvas scale factor so the window never drifted away from the cursor.</p><h3>What I learned</h3><p>Data-driven UI architecture pays off even inside a 48-hour jam — every new app window inherits drag, focus, and minimize behavior for free.</p><h3>Next devlog</h3><p>Build <code>DesktopManager.cs</code> to orchestrate open apps, z-ordering, and DOTween animations.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Building DesktopManager & Window Focus Stacking",
+          "date": "2026-08-10",
+          "displayDate": "August 10, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Built <code>DesktopManager.cs</code> as the central window manager of the dinosaur's OS, handling app launching, single-instance focus switching, z-index sibling ordering, and juicy DOTween animations.</p><h3>What changed</h3><ul><li>Implemented <code>DesktopManager.cs</code> to spawn apps from <code>AppData.cs</code>, track running instances, and bring clicked windows to the front via sibling hierarchy order.</li><li>Wired up DOTween scale/fade animations when opening, minimizing, and closing windows so the desktop feels snappy and alive.</li><li>Connected desktop icons and taskbar buttons so clicking an already-open app focuses or restores it instead of spawning duplicates.</li><li>Fixed initial coupling bugs between the app window handler and <code>DesktopManager.cs</code>.</li></ul><h3>Problems I hit</h3><p>Clicking inside a child scroll view or button of a background window didn't originally raise the parent window to the front until I intercepted pointer-down events at the window root.</p><h3>What I learned</h3><p>Real desktop feel lives in tiny focus details — clicking anywhere inside a window should pop it cleanly above everything else.</p><h3>Next devlog</h3><p>Squash window resize, maximize, and restore layout bugs.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Fixing Window Resize, Minimize & Restore Edge Cases",
+          "date": "2026-08-10",
+          "displayDate": "August 10, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Ran a focused bug-fix pass on <code>AppWindow.cs</code> after testing aggressive window spamming — minimizing maximized windows, restoring, and resizing across screen edges.</p><h3>What changed</h3><ul><li>Saved pre-maximize position and <code>RectTransform</code> size properly so clicking Restore always snaps back to the exact previous frame.</li><li>Fixed resize clamping so windows cannot collapse to zero width or get dragged permanently behind the taskbar.</li><li>Cleaned up DOTween tween kills on rapid toggle clicks so open/minimize animations never fight each other.</li></ul><h3>Problems I hit</h3><p>Minimizing a maximized window and then restoring it from the taskbar briefly restored its shrunk scale instead of its maximized bounds.</p><h3>What I learned</h3><p>Explicitly calling <code>DOKill()</code> before starting a new window state tween prevents half-finished animations from corrupting layout sizes.</p><h3>Next devlog</h3><p>Add an in-game taskbar clock and date system to drive workday deadlines.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Taskbar Clock, In-Game Date & Workday Pacing",
+          "date": "2026-08-10",
+          "displayDate": "August 10, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up Day 1 of the jam by building the taskbar's live clock and calendar widget in <code>TaskBarClock.cs</code> — giving the dinosaur's 9-to-5 shift an unmistakable ticking deadline right in the bottom-right corner.</p><h3>What changed</h3><ul><li>Implemented <code>TaskBarClock.cs</code> displaying formatted in-game hours, minutes, and date on the desktop taskbar.</li><li>Structured simulated time progression so the workday pace can be tuned independently of real-world seconds.</li><li>Styled the taskbar tray layout to anchor cleanly alongside active window tabs.</li></ul><h3>Problems I hit</h3><p>Updating text strings every single frame is wasteful even in a small jam game; gating formatting updates to when the displayed minute actually changes kept it clean and GC-free.</p><h3>What I learned</h3><p>A visible clock in the corner creates immediate comedic urgency — watching 4:55 PM tick closer while unread emails pile up sells the whole 9-to-5 premise.</p><h3>Next devlog</h3><p>Clean up remaining desktop bugs, merge the Application Handler branch (PR #1), and wire up DinoMail.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Merging Application Handler (PR #1) & DinoMail App",
           "date": "2026-08-11",
           "displayDate": "August 11, 2026",
           "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Today I focused on building the computer desktop that will serve as the main interface for my dinosaur-themed 9-to-5 game.</p><p>I added the taskbar, app icons, reusable app windows, and a system for opening and closing applications. Windows can also be minimized, maximized, restored, and brought to the front.</p><h3>Small details</h3><p>I added DOTween animations for opening and minimizing windows, randomized their spawn positions, and created a taskbar system that lets the player switch between open apps.</p><p>I also added an in-game clock displaying both the time and date, which will later drive the workday and task deadlines.</p><h3>Next</h3><p>Next I will start building the individual office applications and connect them to a central task system.</p>"
+          "html": "<h3>What I worked on</h3><p>Started Day 2 (August 11) by squashing small desktop UI issues, merging the <code>application-handler</code> feature branch via PR #1, and building our first bespoke office application: <code>DinoMailWindow.cs</code>.</p><h3>What changed</h3><ul><li>Fixed lingering focus and button-state glitches across the desktop shell (\"fixed smol issues\").</li><li>Merged <strong>PR #1 (Application Handler)</strong> cleanly into main so the OS foundation was locked and stable.</li><li>Created <code>DinoMailWindow.cs</code> extending <code>AppWindow.cs</code> to serve as the dinosaur's work email inbox where boss requests and office chaos roll in.</li></ul><h3>Problems I hit</h3><p>Inheriting custom app behaviors from <code>AppWindow.cs</code> required carefully separating base window lifecycle hooks from app-specific content initialization.</p><h3>What I learned</h3><p>Using clean feature branches even during a 48-hour jam kept the OS windowing core completely safe while I pivoted into gameplay tasks.</p><h3>Next devlog</h3><p>Start the <code>task-handler</code> branch and build a central <code>TaskManager.cs</code> for spawning office tasks.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Building TaskManager, TaskData & Dynamic Task Spawning",
+          "date": "2026-08-11",
+          "displayDate": "August 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>With the desktop OS merged, I opened the <code>task-handler</code> branch to build the actual game loop: generating incoming office assignments, tracking their runtime progress, and linking them to the right apps.</p><h3>What changed</h3><ul><li>Created <code>TaskData.cs</code> to author reusable task templates (title, target app, description, duration/deadline).</li><li>Built <code>RuntimeTask.cs</code> to represent live active task instances with completion and failure states.</li><li>Implemented <code>TaskManager.cs</code> to instantiate tasks dynamically and broadcast task lifecycle updates to the desktop UI.</li></ul><h3>Problems I hit</h3><p>Separating immutable task templates (<code>TaskData.cs</code>) from live mutable progress (<code>RuntimeTask.cs</code>) took a quick refactor after early test runs mutated shared asset fields directly.</p><h3>What I learned</h3><p>Never store live gameplay timers on a ScriptableObject template — spawning lightweight <code>RuntimeTask</code> instances keeps repeated tasks clean and bug-free.</p><h3>Next devlog</h3><p>Add an OS-style notification toast panel and sync taskbar indicators with live tasks.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Notification Panel, Taskbar Sync & Bug Hunt",
+          "date": "2026-08-11",
+          "displayDate": "August 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Added the signature stress-inducer of every corporate 9-to-5: pop-up desktop notifications! Built <code>NotificationPanel.cs</code> and spent a focused stretch syncing taskbar buttons, notifications, and <code>TaskManager.cs</code> state.</p><h3>What changed</h3><ul><li>Implemented <code>NotificationPanel.cs</code> to slide in alerts whenever new office tasks or DinoMail messages arrive.</li><li>Fixed taskbar button alignment and active-window highlight syncing when apps open or close from notifications.</li><li>Ran multiple bug-fix passes on <code>TaskManager.cs</code> and <code>NotificationPanel.cs</code> so dismissing or completing tasks clears pending alerts reliably.</li></ul><h3>Problems I hit</h3><p>Firing multiple tasks in rapid succession caused notification popups to stack on top of each other and broke vertical layout rebuilds until I forced clean queue/layout updates.</p><h3>What I learned</h3><p>In an OS simulator, notifications are the game's enemy telegraphing — if alerts overlap or fail to clear, the player loses trust in the interface immediately.</p><h3>Next devlog</h3><p>Add an in-scene debug tester, merge PR #3 (Task Handler), and wrap up the jam build.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Scene Tester Tool, Merging Task Handler (PR #3) & Jam Wrap",
+          "date": "2026-08-11",
+          "displayDate": "August 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Closed out the Pakistan Game Jam sprint by building a lightweight scene test harness, merging the <code>task-handler</code> branch in PR #3, and completing final cleanup across the OS and task loops.</p><h3>What changed</h3><ul><li>Added <code>Tester.cs</code> with quick debug triggers so I could fire tasks, notifications, and window launches on demand without waiting for real-time timers.</li><li>Merged <strong>PR #3 (Task Handler)</strong> cleanly into main, uniting the desktop window manager with dynamic tasks and notifications.</li><li>Performed final sanity checks and polish commits across all 10 scripts to leave the jam build clean and playable.</li></ul><h3>Problems I hit</h3><p>Testing deadline timing manually during the final hour of a jam wastes precious minutes — adding <code>Tester.cs</code> immediately cut iteration loops from minutes down to seconds.</p><h3>What I learned</h3><p>Even on a tight 48-hour jam clock, small engineering habits — data-driven <code>AppData</code>/<code>TaskData</code>, PR branches, and a dedicated <code>Tester.cs</code> — let you move way faster at the finish line.</p><h3>Next devlog</h3><p>Jam sprint complete! Every window, notification, and dinosaur 9-to-5 task system is up and running.</p>"
         }
       ]
     },
@@ -192,11 +257,11 @@
     {
       "slug": "better-flappy-bird",
       "title": "Better Flappy Bird — Devlogs",
-      "excerpt": "Developing a modern take on Flappy Bird in Unity with progression, power-ups, upgrades, monetization, and polished gameplay.",
+      "excerpt": "Developing a modern mobile take on Flappy Bird in Unity across 33 commits — modular powerups, magnet & coin upgrades, info panels, Unity Ads monetization, moving pipes, and a day-night cycle.",
       "category": "devlog",
       "categoryLabel": "Devlog",
-      "date": "2026-07-23",
-      "displayDate": "Jul 23, 2026",
+      "date": "2026-07-22",
+      "displayDate": "Jul 22, 2026",
       "author": "Duke",
       "featured": false,
       "coverImage": "assets/icons/betterflappybird.png",
@@ -205,63 +270,87 @@
         "Unity",
         "Mobile",
         "2D",
-        "Better Flappy Bird"
+        "Monetization"
       ],
       "devlogs": [
         {
           "id": "devlog-1",
-          "title": "Devlog #1: Building the Core Gameplay",
-          "date": "2026-01-22",
-          "displayDate": "January 22, 2026",
-          "readTime": "4 min read",
-          "html": "<h3>What I worked on</h3><p>The project officially began today. I focused on recreating the core mechanics of Flappy Bird while laying a clean foundation for future improvements. By the end of the session, the base gameplay loop was fully functional and playable.</p><h3>What changed</h3><ul><li>Created the initial Unity project.</li><li>Implemented bird movement and flap mechanics.</li><li>Added obstacle spawning and scoring.</li><li>Completed the first playable version of the game.</li></ul><h3>Problems I hit</h3><p>Finding the right balance between gravity and flap force took several iterations before the controls felt responsive.</p><h3>What I learned</h3><p>Getting the gameplay feel right early makes every future feature much easier to test and balance.</p><h3>Next devlog</h3><p>Add collectible coins, power-ups, and improve the overall progression system.</p>"
+          "title": "Devlog #1: Building the Core Flapping & Pipe Loop",
+          "date": "2026-01-23",
+          "displayDate": "January 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off the project on January 22 and shipped a clean playable core by January 23. My goal was to recreate the razor-sharp arcade feel of Flappy Bird while structuring the C# codebase cleanly enough to support buffs, upgrades, and mobile monetization later.</p><h3>What changed</h3><ul><li>Set up the Unity 2D project and core loop in <code>GameManager.cs</code>.</li><li>Implemented responsive flap physics, collision handling, and score triggers across <code>Player.cs</code>, <code>PlayerDie.cs</code>, and <code>PlayerScore.cs</code>.</li><li>Built obstacle spawning and scrolling logic in <code>Pipe.cs</code>, <code>PipeSpawner.cs</code>, and <code>MoveObjects.cs</code>.</li><li>Completed the base playable build within 24 hours.</li></ul><h3>Problems I hit</h3><p>Dialing in gravity scale versus flap impulse took several test builds before taps felt crisp instead of floaty or punishing.</p><h3>What I learned</h3><p>Locking in core movement feel on day one gives you an honest baseline for balancing every powerup and pipe variation you add afterward.</p><h3>Next devlog</h3><p>Build a modular powerup framework to break up the classic endless rhythm.</p>"
         },
         {
           "id": "devlog-2",
-          "title": "Devlog #2: Coins, Power-ups and Upgrades",
-          "date": "2026-01-30",
-          "displayDate": "January 30, 2026",
-          "readTime": "5 min read",
-          "html": "<h3>What I worked on</h3><p>With the gameplay complete, I started expanding the game by introducing progression mechanics. Coins can now be collected during gameplay and spent on permanent upgrades. I also added the first power-ups to make each run more dynamic.</p><h3>What changed</h3><ul><li>Added collectible coins.</li><li>Implemented PlayerPrefs saving.</li><li>Created upgrade and upgrade panel UI.</li><li>Added multiple power-ups including the magnet upgrade.</li><li>Improved object spawning and polished gameplay.</li></ul><h3>Problems I hit</h3><p>Keeping upgrades persistent while ensuring values updated correctly between runs required reorganizing how player data was saved.</p><h3>What I learned</h3><p>Separating permanent upgrades from temporary power-ups creates a much cleaner and scalable progression system.</p><h3>Next devlog</h3><p>Improve the interface and give players more feedback through menus and information panels.</p>"
+          "title": "Devlog #2: Modular Powerup System & Buff Architecture",
+          "date": "2026-01-26",
+          "displayDate": "January 26, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Between January 25 and 26 I upgraded the Unity editor version and architected an extensible buff system so every pickup shares a clean lifecycle without cluttering <code>Player.cs</code>.</p><h3>What changed</h3><ul><li>Created the base <code>PowerupEffect.cs</code> abstraction alongside <code>PowerupManager.cs</code>, <code>PowerupSpawner.cs</code>, and <code>PowerupPickup.cs</code>.</li><li>Implemented distinct gameplay modifiers: <code>InvincibilityBuff.cs</code>, <code>ShrinkBuff.cs</code>, <code>TimeSlowBuff.cs</code>, and <code>ScoreMultiplierBuff.cs</code>.</li><li>Added active timer feedback in <code>PowerUpUI.cs</code> so players can see when a buff is about to expire.</li></ul><h3>Problems I hit</h3><p>Stacking two buffs back-to-back (like Time Slow plus Shrink) initially caused one buff's teardown to reset shared player parameters prematurely.</p><h3>What I learned</h3><p>Giving each buff its own encapsulated apply/revert contract in <code>PowerupEffect.cs</code> makes adding new powerups trivial and prevents state leaks.</p><h3>Next devlog</h3><p>Introduce collectible coins, persistent saving, and a permanent upgrade shop.</p>"
         },
         {
           "id": "devlog-3",
-          "title": "Devlog #3: UI Improvements and Game Polish",
-          "date": "2026-05-01",
-          "displayDate": "May 1, 2026",
-          "readTime": "5 min read",
-          "html": "<h3>What I worked on</h3><p>After the core gameplay and progression systems were in place, I shifted my attention to improving the overall player experience. I designed a dedicated information panel, refined the upgrade interface, added sound effects, fixed numerous UI issues, and performed several visual polish passes to make the game feel much more complete.</p><h3>What changed</h3><ul><li>Created an information panel.</li><li>Improved the upgrade interface.</li><li>Added sound effects.</li><li>Fixed multiple UI and layout issues.</li><li>Improved fonts and overall visual consistency.</li><li>Performed a complete gameplay polish pass.</li></ul><h3>Problems I hit</h3><p>Keeping every menu visually consistent across different screen sizes required several iterations. Small layout issues also became more noticeable as additional UI panels were introduced.</p><h3>What I learned</h3><p>Presentation is just as important as gameplay. Small improvements to the interface, audio, and overall polish significantly improve how professional the final game feels.</p><h3>Next devlog</h3><p>Integrate advertisements to support monetization while keeping the player experience seamless.</p>"
+          "title": "Devlog #3: Collectible Coins, PlayerPrefs & Upgrade Panel",
+          "date": "2026-01-30",
+          "displayDate": "January 30, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Across January 28–30 I added the meta-progression loop: spawning collectible coins between pipe gaps, persisting totals via <code>PlayerPrefsManager.cs</code>, and building the Upgrade Panel UI so runs feed into long-term power.</p><h3>What changed</h3><ul><li>Implemented coin pickups and spawning via <code>CoinPickup.cs</code>, <code>CoinManager.cs</code>, <code>CoinSpawner.cs</code>, and <code>CoinUI.cs</code>.</li><li>Centralized persistent stats, coin balances, and upgrade levels inside <code>PlayerPrefsManager.cs</code>.</li><li>Built the shop interface with <code>UpgradeManager.cs</code>, <code>UpgradeUIElement.cs</code>, and <code>ShowTotalCoin.cs</code>.</li><li>Polished spawner spacing so coins never overlap unfairly with pipe colliders.</li></ul><h3>Problems I hit</h3><p>Coin and powerup spawners occasionally spawned items on the exact same vertical lane as a pipe wall until I synchronized spawn bounds with gap centers.</p><h3>What I learned</h3><p>Separating permanent meta-upgrades from temporary run buffs creates a clean progression hook that keeps players coming back after a crash.</p><h3>Next devlog</h3><p>Track down singleton lifecycle bugs across scene reloads and add the Magnet buff.</p>"
         },
         {
           "id": "devlog-4",
-          "title": "Devlog #5: Advertisement Integration",
-          "date": "2026-05-02",
-          "displayDate": "May 2, 2026",
-          "readTime": "5 min read",
-          "html": "<h3>What I worked on</h3><p>Today I implemented the monetization systems for the game. Players can now watch rewarded advertisements for bonus rewards while banner advertisements were integrated into the menus. Multiple fixes were made to ensure advertisements behaved correctly across different scenarios.</p><h3>What changed</h3><ul><li>Implemented Ads Manager.</li><li>Added rewarded advertisements.</li><li>Added double coin rewarded ads.</li><li>Integrated banner advertisements into menus.</li><li>Fixed multiple advertisement related issues.</li></ul><h3>Problems I hit</h3><p>Ensuring rewards were only granted after successfully completing an advertisement required careful event handling.</p><h3>What I learned</h3><p>Separating advertisement logic into a dedicated manager makes future monetization features much easier to maintain.</p><h3>Next devlog</h3><p>Finalize the remaining gameplay improvements and prepare the project for release.</p>"
+          "title": "Devlog #4: Fixing Singleton Instances & Magnet Powerup",
+          "date": "2026-02-15",
+          "displayDate": "February 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Spent February 1 and February 15 hunting down singleton instance bugs across scene transitions, hooking every upgrade tier directly into gameplay values, and implementing the fan-favorite Magnet powerup.</p><h3>What changed</h3><ul><li>Fixed duplicate/null singleton reference bugs across <code>GameManager.cs</code>, <code>UpgradeManager.cs</code>, and <code>PowerupManager.cs</code> when returning to the main menu.</li><li>Connected purchased upgrade tiers directly into active buff durations and bonuses.</li><li>Added <code>MagnetBuff.cs</code> to pull nearby coins toward the bird, scaling its duration and pull radius with player upgrades.</li><li>Started drafting the layout for an in-game Info Panel explaining every powerup and pipe mechanic.</li></ul><h3>Problems I hit</h3><p>Returning from gameplay to the main menu left stale static references pointing to destroyed scene objects, breaking upgrade purchases on the second run.</p><h3>What I learned</h3><p>Auditing singleton teardown on scene unload early prevents ghost bugs that otherwise masquerade as broken UI buttons.</p><h3>Next devlog</h3><p>Finish the Info Panel, wire up full audio, and run a first polish pass.</p>"
         },
         {
           "id": "devlog-5",
-          "title": "Devlog #6: Final Gameplay Polish",
-          "date": "2026-07-08",
-          "displayDate": "July 8, 2026",
+          "title": "Devlog #5: Info Panel, Game Audio & First Polish Pass",
+          "date": "2026-02-17",
+          "displayDate": "February 17, 2026",
           "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>The focus shifted entirely toward polishing the game. I fixed remaining spawning issues, balanced gameplay, removed minor bugs, and performed several final optimization passes before release.</p><h3>What changed</h3><ul><li>Fixed spawner issues.</li><li>Improved gameplay balancing.</li><li>Performed optimization and bug fixes.</li><li>Completed the final polish pass.</li></ul><h3>Problems I hit</h3><p>Many bugs only appeared after long play sessions, making them difficult to consistently reproduce.</p><h3>What I learned</h3><p>Final polishing often takes longer than implementing the original gameplay features, but greatly improves player experience.</p><h3>Next devlog</h3><p>Add one final feature before considering the project complete.</p>"
+          "html": "<h3>What I worked on</h3><p>Completed the interactive Info Panel on February 16 and layered in sound effects, menu music, and subtle UI motion on February 17 so the game felt cohesive from title screen to game over.</p><h3>What changed</h3><ul><li>Finished <code>InfoPanelManager.cs</code> so players can inspect what every powerup and upgrade does without guessing.</li><li>Added dedicated audio controllers in <code>GameAudio.cs</code> and <code>MainMenuAudio.cs</code> for flaps, pickups, button clicks, and crashes.</li><li>Added playful micro-animations with <code>UIButtonAnimator.cs</code>, <code>IconFlap.cs</code>, and <code>PickupItemAnim.cs</code>.</li></ul><h3>Problems I hit</h3><p>Rapidly tapping upgrade tabs triggered overlapping hover/click audio and stacked button scale tweens until I clamped animation resets inside <code>UIButtonAnimator.cs</code>.</p><h3>What I learned</h3><p>A crisp info panel and responsive UI audio immediately make a small arcade game feel like an intentional mobile product rather than a prototype.</p><h3>Next devlog</h3><p>Clean up responsive UI layouts, fix fonts across aspect ratios, and tighten visual polish.</p>"
         },
         {
           "id": "devlog-6",
-          "title": "Devlog #7: Day & Night Cycle",
-          "date": "2026-07-23",
-          "displayDate": "July 23, 2026",
+          "title": "Devlog #6: UI Overhaul, Font Fixes & Mobile Polish",
+          "date": "2026-05-01",
+          "displayDate": "May 1, 2026",
           "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>As a final update, I implemented a dynamic day and night cycle to make each play session feel more alive. The changing environment gives the game additional visual variety without affecting the core gameplay.</p><h3>What changed</h3><ul><li>Implemented a complete day and night cycle.</li><li>Improved environmental visuals.</li><li>Performed final testing and cleanup.</li></ul><h3>Problems I hit</h3><p>Balancing the lighting so gameplay remained readable during nighttime required several adjustments.</p><h3>What I learned</h3><p>Even simple environmental effects can significantly improve the overall presentation and replayability of an otherwise straightforward game.</p><h3>Next devlog</h3><p>The project is feature complete. Future updates, if any, will focus on new content and additional quality-of-life improvements.</p>"
+          "html": "<h3>What I worked on</h3><p>Returned to the project in April and May to resolve mobile screen-ratio layout issues, replace inconsistent font assets, and polish transitions and parallax depth.</p><h3>What changed</h3><ul><li>Refactored HUD anchors and panel scaling inside <code>UIManager.cs</code> and <code>MainMenuManager.cs</code> across tall and standard mobile aspect ratios.</li><li>Standardized fonts and contrast across score counters, upgrade cards, and game-over prompts.</li><li>Smoothed scene transitions using <code>ScreenFade.cs</code> and tuned background scroll layers in <code>Parallax.cs</code>.</li></ul><h3>Problems I hit</h3><p>As more panels (Upgrades, Info, Pause, Game Over) accumulated, small anchor inconsistencies became glaring on ultra-tall phone resolutions.</p><h3>What I learned</h3><p>Testing on extreme aspect ratios early saves a ton of tedious anchor rework once every menu screen is populated.</p><h3>Next devlog</h3><p>Integrate Unity Ads — rewarded revives, double-coin payouts, interstitials, and menu banners.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Unity Ads, Rewarded Double Coins & Revival",
+          "date": "2026-05-02",
+          "displayDate": "May 2, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Dedicated May 2 to a complete, non-intrusive mobile monetization suite built around Unity Ads — letting players opt into rewarded ads for a run revival or 2x post-run coins while keeping menu banners unobtrusive.</p><h3>What changed</h3><ul><li>Implemented SDK initialization and ad lifecycle hooks in <code>AdsInitializer.cs</code>, <code>Banner.cs</code>, <code>Interstitial.cs</code>, and <code>RewardedAds.cs</code>.</li><li>Built the post-run 2x payout button in <code>DoubleCoinButton.cs</code> and wired rewarded revival into <code>RevivalSequence.cs</code>.</li><li>Fixed rewarded-ad completion callbacks so bonuses only fire after a verified full view.</li><li>Restricted banner placement strictly to menu screens so active gameplay stays distraction-free.</li></ul><h3>Problems I hit</h3><p>Early callback wiring allowed the double-coin button to remain clickable twice or grant coins if an ad failed to load; gating button interactability on ad readiness resolved it.</p><h3>What I learned</h3><p>Keeping monetization isolated behind dedicated scripts (<code>AdsInitializer.cs</code>, <code>RewardedAds.cs</code>) prevents ad SDK quirks from leaking into gameplay managers.</p><h3>Next devlog</h3><p>Fix late-run spawner edge cases, tune moving pipes, and lock in final release balance.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Spawner Fixes, Moving Pipes & Final Balance",
+          "date": "2026-07-08",
+          "displayDate": "July 8, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Across July 5–8 I ran extended playtest sessions to track down rare spawner bugs, fine-tune moving obstacle pacing, and push through the \"finalization ;-;\" polish milestone.</p><h3>What changed</h3><ul><li>Fixed spawn-timing drift in <code>PipeSpawner.cs</code> that occasionally created tight gaps during long runs or after a revival.</li><li>Balanced vertical travel speeds and visual readability in <code>MovingPipe.cs</code> and <code>PipeVisual.cs</code>.</li><li>Cleaned up object pooling/destruction lifecycles and minor audio timing bugs uncovered during endurance testing.</li></ul><h3>Problems I hit</h3><p>Several spawner edge cases only surfaced after passing 40+ pipes or reviving mid-wave, making reproduction slow until I simulated high-score states directly.</p><h3>What I learned</h3><p>Final balancing almost always takes more patience than building the initial mechanic, but fixing rare late-run glitches is what separates a jam build from a reliable release.</p><h3>Next devlog</h3><p>Add one last visual treat: a smooth dynamic Day & Night cycle.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Dynamic Day & Night Cycle",
+          "date": "2026-07-22",
+          "displayDate": "July 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>For the final feature commit on July 22, I implemented a dynamic Day & Night background transition so extended arcade runs feel visually alive as your score climbs.</p><h3>What changed</h3><ul><li>Built smooth sky, lighting, and backdrop blending inside <code>BackgroundTransition.cs</code>.</li><li>Coordinated environmental layers with <code>Parallax.cs</code> so dusk, night, and dawn phases cycle seamlessly without hitching frame times.</li><li>Adjusted foreground pipe and coin contrast so pickups stay unmistakably readable even during the darkest night phase.</li></ul><h3>Problems I hit</h3><p>First pass nighttime palettes made dark pipe edges blend into the sky; nudging silhouette brightness and coin glow restored instant visual clarity.</p><h3>What I learned</h3><p>Visual progression tied to survival time rewards skilled players with a sense of journey — even in a single-button endless flyer.</p><h3>Next devlog</h3><p>Project feature-complete! Play Better Flappy Bird in the 3D World or on itch.io.</p>"
         }
       ]
     },
     {
       "slug": "minimalist-game-jam",
-      "title": "Minimalist Game Jam — Devlogs",
-      "excerpt": "Building a top-down survival shooter for a game jam in Unity — enemy variety, boss fights, powerup unlocks, and a maze finale.",
+      "title": "Minimalist Game Jam (Overdrive) — Devlogs",
+      "excerpt": "Building Overdrive, a top-down minimalist survival shooter in Unity — 87 commits spanning enemy variety, shields, explosive bullets, tank bosses, unlock sequences, and a dark URP maze finale.",
       "category": "devlog",
       "categoryLabel": "Devlog",
       "date": "2026-04-27",
@@ -273,115 +362,182 @@
         "Devlog",
         "Unity",
         "Game Jam",
-        "Survival Shooter"
+        "Survival Shooter",
+        "URP"
       ],
       "devlogs": [
         {
           "id": "devlog-1",
-          "title": "Devlog #1: Core Shooting Loop and Enemy Variety",
+          "title": "Devlog #1: Core Shooting Loop, Enemy Variety & Early Juice",
           "date": "2026-02-28",
           "displayDate": "February 28, 2026",
-          "readTime": "2 min read",
-          "html": "<h3>What I worked on</h3><p>Kicked off the jam project with the core gameplay loop — shooting and enemies to shoot at. Got the base movement and shooting working first, then layered enemy variety on top.</p><h3>What changed</h3><ul><li>Set up the initial project and shooting mechanic.</li><li>Added multiple enemy types with distinct behavior.</li><li>Added upgrade milestones tied to progression.</li><li>Added sound effects and particle effects for feedback.</li><li>Added an enemy spawner and did an early polish pass.</li></ul><h3>Problems I hit</h3><p>Getting the spawner to scale enemy variety without overwhelming the player early on took some tuning.</p><h3>What I learned</h3><p>Adding audio and particles early, even placeholder ones, makes it much easier to judge if a mechanic actually feels good.</p><h3>Next devlog</h3><p>Add UI, scoring, and push toward a shippable first build.</p>"
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off the Minimalist Game Jam prototype on February 26 and spent the first 48 hours nailing the core top-down survival shooter loop. Once <code>PlayerController.cs</code> movement and firing felt snappy, I layered in multiple enemy behaviours, upgrade milestones, and immediate combat feedback.</p><h3>What changed</h3><ul><li>Initialized the Unity project with core movement and directional shooting in <code>PlayerController.cs</code> and <code>Laser.cs</code>.</li><li>Built distinct enemy archetypes using <code>EnemyFollow.cs</code>, <code>ZigZagFollow.cs</code>, <code>EnemyHealth.cs</code>, and <code>EnemyKnockback.cs</code>.</li><li>Wired up progression milestones in <code>UpgradeManager.cs</code> alongside wave pacing in <code>Spawner.cs</code>.</li><li>Added early game feel hooks — sound effects via <code>AudioManager.cs</code>, screen shake in <code>CameraShake.cs</code>, impact freeze in <code>HitPause.cs</code>, and particles.</li></ul><h3>Problems I hit</h3><p>Getting <code>Spawner.cs</code> to ramp enemy variety without burying the player in zig-zag flankers during the opening 30 seconds took several tuning passes.</p><h3>What I learned</h3><p>Dropping in audio, particles, and hit-pause early — even with minimalist shapes — makes it dramatically easier to tell whether shooting actually feels good.</p><h3>Next devlog</h3><p>Wrap the arena loop with stats, highscores, a pause menu, a screen-clearing rocket, and push the first shipped build.</p>"
         },
         {
           "id": "devlog-2",
-          "title": "Devlog #2: Stats, Scoring, and First Ship",
+          "title": "Devlog #2: Stats, Kill Counters, Screen-Clear Rocket & First Ship",
           "date": "2026-03-03",
           "displayDate": "March 3, 2026",
-          "readTime": "2 min read",
-          "html": "<h3>What I worked on</h3><p>Focused on wrapping the core loop into an actual playable build — stats, a pause menu, scoring, and a satisfying &quot;clear the screen&quot; moment.</p><h3>What changed</h3><ul><li>Added a stats display and pause menu.</li><li>Added a highscore and per-enemy-type kill counter.</li><li>Added a rocket ability that kills all enemies on screen.</li><li>Ran several polish passes and fixed a small upgrade manager bug.</li><li>Shipped the first playable version.</li></ul><h3>Problems I hit</h3><p>The upgrade manager had an edge case that only showed up after multiple upgrade milestones stacked — took a couple passes to track down.</p><h3>What I learned</h3><p>&quot;Final polish&quot; is never actually final — better to timebox it and ship than keep chasing small tweaks.</p><h3>Next devlog</h3><p>Start layering in powerups, beginning with a player shield.</p>"
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Turned the playable arena into a complete first release across March 1–3. Added a pause menu, persistent stats and per-enemy kill counters, a panic-button rocket that wipes the screen, and several back-to-back polish passes (\"final polish i swear\").</p><h3>What changed</h3><ul><li>Implemented <code>StatsUI.cs</code>, <code>ScoreUI.cs</code>, <code>ScoreManager.cs</code>, and <code>PauseMenuHandler.cs</code> with persistent saving in <code>PlayerPrefsManager.cs</code>.</li><li>Added highscore tracking and per-enemy kill counts in <code>KillCouter.cs</code>.</li><li>Built the screen-clearing rocket ability in <code>PlayerRocket.cs</code> and <code>Rocket.cs</code>.</li><li>Shipped the first public jam build on March 2, then patched a milestone edge case in <code>UpgradeManager.cs</code> on March 3.</li></ul><h3>Problems I hit</h3><p><code>UpgradeManager.cs</code> had a subtle bug when multiple upgrade milestones triggered back-to-back in the same wave, leaving one stat multiplier unapplied until the next threshold.</p><h3>What I learned</h3><p>\"Final polish\" is never actually final — timeboxing a shippable build gets real player feedback way faster than endlessly tweaking menu margins.</p><h3>Next devlog</h3><p>Start post-jam content expansions, beginning with a defensive shield powerup.</p>"
         },
         {
           "id": "devlog-3",
-          "title": "Devlog #3: Player Shield Powerup",
+          "title": "Devlog #3: Player Shield Powerup & Damage Pipeline",
           "date": "2026-03-23",
           "displayDate": "March 23, 2026",
-          "readTime": "1 min read",
-          "html": "<h3>What I worked on</h3><p>Added the first defensive powerup — a player shield — and got it fully hooked into the existing damage pipeline.</p><h3>What changed</h3><ul><li>Added a player shield powerup.</li><li>Fixed shield activation and damage-absorption logic.</li><li>Hooked the shield into the player&apos;s existing health and damage flow.</li></ul><h3>Problems I hit</h3><p>The shield initially absorbed damage in the wrong order relative to other damage modifiers, which needed a logic fix.</p><h3>What I learned</h3><p>Defensive powerups need to plug into a single, well-defined damage pipeline — bolting them on separately causes ordering bugs.</p><h3>Next devlog</h3><p>Introduce a new enemy type with area-of-effect explosions.</p>"
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Came back to expand Overdrive beyond the jam build, starting with a defensive player shield powerup hooked cleanly into the player's damage and UI systems.</p><h3>What changed</h3><ul><li>Created <code>Shield.cs</code> to manage active shield absorption, recharge timing, and visual feedback.</li><li>Added radial progress feedback using <code>CircularFill.cs</code> so the player can read remaining shield duration mid-combat.</li><li>Fixed shield activation edge cases and routed incoming enemy hits through <code>PlayerHealth.cs</code> so shield mitigation resolves before HP loss.</li></ul><h3>Problems I hit</h3><p>Initially the shield checked collisions separately from <code>PlayerHealth.cs</code>, causing simultaneous contact damage and knockback to slip through on the same frame.</p><h3>What I learned</h3><p>Defensive mechanics belong inside a single authoritative damage pipeline — bolting them on as parallel collision listeners always invites ordering bugs.</p><h3>Next devlog</h3><p>Build a high-pressure bomber enemy and pair it with explosive player bullets.</p>"
         },
         {
           "id": "devlog-4",
-          "title": "Devlog #4: Bomber Enemy and Explosive Bullets",
+          "title": "Devlog #4: Bomber Enemy & Explosive Bullets",
           "date": "2026-03-26",
           "displayDate": "March 26, 2026",
-          "readTime": "2 min read",
-          "html": "<h3>What I worked on</h3><p>Built a new bomber enemy type along with an explosive bullet variant, both centered around area damage and proximity-based tension.</p><h3>What changed</h3><ul><li>Added the bomber enemy with movement and explosion logic.</li><li>Added proximity ticking so the bomber telegraphs its explosion.</li><li>Built explosive bullets end-to-end: canvas feedback, core logic, and directional explosion effects.</li><li>Fixed a bug in the bomber&apos;s behavior and cleaned up audio issues.</li></ul><h3>Problems I hit</h3><p>Getting the bomber&apos;s proximity ticking to feel threatening without being unfair required several iterations on timing.</p><h3>What I learned</h3><p>Telegraphing enemy attacks (audio and visual ticking) matters as much as the mechanic itself — players need to see danger coming.</p><h3>Next devlog</h3><p>Add a dash ability and start work on a proper boss encounter.</p>"
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Spent March 25–26 adding two area-of-effect mechanics that raise the arena's intensity: a proximity-ticking Bomber enemy and an Explosive Bullet upgrade for the player.</p><h3>What changed</h3><ul><li>Built the Bomber archetype with <code>BomberFollow.cs</code> and <code>BomberExplode.cs</code>, adding proximity ticking that accelerates as it nears detonation.</li><li>Implemented explosive player rounds end-to-end across <code>ExplosiveBullet.cs</code>, <code>ExplosiveBulletObject.cs</code>, and expanding blast waves in <code>ProgressiveExplosion.cs</code>.</li><li>Added directional explosion visuals, fixed a bomber state reset bug, and cleaned up overlapping blast SFX in <code>AudioManager.cs</code>.</li></ul><h3>Problems I hit</h3><p>Balancing the bomber's proximity fuse took multiple tries — too short felt unfair when kiting crowds, while too long let players ignore bombers completely.</p><h3>What I learned</h3><p>Clear telegraphing through rising audio ticks and expanding visual cues matters just as much as the explosion radius itself.</p><h3>Next devlog</h3><p>Give the player a dash ability for evasion and start building the first true boss encounter: the Tank.</p>"
         },
         {
           "id": "devlog-5",
-          "title": "Devlog #5: Dash Movement and Tank Boss",
+          "title": "Devlog #5: Dash Movement & Tank Boss Foundation",
           "date": "2026-03-28",
           "displayDate": "March 28, 2026",
-          "readTime": "2 min read",
-          "html": "<h3>What I worked on</h3><p>Added a dash movement option for the player and introduced the first boss encounter — a tank enemy with its own health system and spawner.</p><h3>What changed</h3><ul><li>Added dash movement for more mobility options.</li><li>Added the tank boss and a dedicated spawner for it.</li><li>Built a tank health bar and wired up tank health tracking.</li><li>Fixed tank movement and enemy spawning issues.</li></ul><h3>Problems I hit</h3><p>Tank movement initially fought with the spawner&apos;s placement logic, causing it to occasionally spawn stuck against level geometry.</p><h3>What I learned</h3><p>Boss enemies benefit from their own dedicated spawner and health system rather than reusing the generic enemy pipeline — it is worth the extra setup.</p><h3>Next devlog</h3><p>Finish the tank boss and add unlockable powerups.</p>"
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>With bombers forcing tighter positioning, I added a burst dash to <code>PlayerController.cs</code> and laid the foundation for the game's first boss fight — a heavily armored Tank with dedicated spawning and its own health bar.</p><h3>What changed</h3><ul><li>Added dash movement and cooldown handling in <code>PlayerController.cs</code> for snappy dodging through bullet and bomber crowds.</li><li>Created the Tank boss scripts: <code>TankMovement.cs</code>, <code>TankHealth.cs</code>, and <code>TankHealthBar.cs</code>.</li><li>Added a dedicated tank spawner and boss encounter coordination via <code>BossFightManager.cs</code>.</li><li>Resolved tank pathing stalls and edge-of-arena spawn collisions on March 28–29.</li></ul><h3>Problems I hit</h3><p>The tank initially reused the generic enemy spawner placement logic, which caused its larger collider to occasionally wedge against arena bounds.</p><h3>What I learned</h3><p>Bosses deserve their own spawner, health UI, and arena-clearance rules rather than stretching the regular mob spawner past what it was built for.</p><h3>Next devlog</h3><p>Give the tank a rocket attack, scale encounter difficulty dynamically, and start building unlockable powerups.</p>"
         },
         {
           "id": "devlog-6",
-          "title": "Devlog #6: Tank Boss Complete and Unlockable Powerups",
+          "title": "Devlog #6: Tank Rockets, Difficulty Scaling & Unlockable Powerups",
           "date": "2026-04-01",
           "displayDate": "April 1, 2026",
-          "readTime": "2 min read",
-          "html": "<h3>What I worked on</h3><p>Closed out the tank boss with a rocket attack and a difficulty manager, then shifted focus to a progression system built around unlockable powerups.</p><h3>What changed</h3><ul><li>Added a tank rocket attack.</li><li>Built a difficulty manager to scale challenge over time.</li><li>Added a testing script and fixed audio issues.</li><li>Marked the tank boss as complete.</li><li>Added unlockable powerups and fixed the unlocking logic.</li></ul><h3>Problems I hit</h3><p>The unlocking logic had a state bug where powerups could unlock out of order under certain conditions.</p><h3>What I learned</h3><p>Writing a small testing script early made it much faster to verify boss attack patterns without playtesting the whole loop each time.</p><h3>Next devlog</h3><p>Build a proper entry scene and sequence for the unlock system.</p>"
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Finished the Tank boss's combat kit between March 30 and April 1 by adding a heavy rocket attack, a dedicated boss difficulty manager, and an in-editor testing helper — then pivoted into unlockable powerup progression.</p><h3>What changed</h3><ul><li>Implemented the tank's projectile barrage in <code>TankRocket.cs</code> and layered boss-specific audio cues.</li><li>Built <code>BossDifficultyManager.cs</code> to scale boss speed, health, and aggression across repeated encounters.</li><li>Wrote <code>TankTesterScript.cs</code> so I could trigger boss phases on demand without grinding through early waves.</li><li>Marked the tank boss complete on March 31, then added unlockable powerups and fixed unlock state persistence on April 1.</li></ul><h3>Problems I hit</h3><p>Unlock conditions initially relied on loose flags, letting powerups unlock out of sequence if the player died mid-boss fight.</p><h3>What I learned</h3><p>Spending ten minutes on a debug spawner like <code>TankTesterScript.cs</code> easily saves hours of manual playtesting when tuning boss attacks.</p><h3>Next devlog</h3><p>Build a cinematic tank entry scene and turn powerup unlocks into a proper choreographed sequence.</p>"
         },
         {
           "id": "devlog-7",
-          "title": "Devlog #7: Tank Entry Scene and Unlock Sequence",
+          "title": "Devlog #7: Tank Entry Scene & Powerup Unlock Sequence",
           "date": "2026-04-12",
           "displayDate": "April 12, 2026",
-          "readTime": "2 min read",
-          "html": "<h3>What I worked on</h3><p>Built a dedicated entry scene for the tank encounter and got the full powerup unlock sequence working end-to-end.</p><h3>What changed</h3><ul><li>Added a tank entry scene and fixed issues within it.</li><li>Fixed tank movement carried over from the boss work.</li><li>Implemented the unlocking sequence for powerups.</li><li>Fixed unlocking logic bugs and got the full sequence working reliably.</li></ul><h3>Problems I hit</h3><p>The unlock sequence needed several passes before state transitions (locked to unlocking to unlocked) were consistent across replays.</p><h3>What I learned</h3><p>Sequenced UI and gameplay moments like unlocks are much more reliable as an explicit state machine than as a chain of flags.</p><h3>Next devlog</h3><p>Polish the unlock sequence and build out the maze section.</p>"
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Dedicated April 11–12 to presentation and progression feel: created a dramatic entry scene for the Tank boss and rebuilt the powerup unlocking flow into a step-by-step sequence.</p><h3>What changed</h3><ul><li>Added the tank intro presentation with letterboxing/camera staging via <code>MovieScreens.cs</code> and fixed transition hiccups.</li><li>Tracked down lingering steering glitches in <code>TankMovement.cs</code> during boss intro handoff.</li><li>Implemented <code>RewardUnlockSequence.cs</code> to animate locked, unlocking, and unlocked powerup states cleanly.</li><li>Fixed repeat-run unlock logic bugs until the full sequence executed reliably end-to-end.</li></ul><h3>Problems I hit</h3><p>Handoff between the entry cutscene and active boss AI briefly left the tank frozen or firing before player control returned.</p><h3>What I learned</h3><p>Sequenced gameplay moments like boss intros and reward reveals work far better as explicit state steps than chains of overlapping booleans.</p><h3>Next devlog</h3><p>Polish the unlock sequence, introduce a new boss, and prototype an atmospheric dark maze section.</p>"
         },
         {
           "id": "devlog-8",
-          "title": "Devlog #8: Maze Section, Dialogue, and Reward Unlocking",
+          "title": "Devlog #8: Unlock Polish, New Boss & Darkness Maze Prototype",
+          "date": "2026-04-19",
+          "displayDate": "April 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>After polishing <code>RewardUnlockSequence.cs</code> on April 14 and adding a new boss encounter on April 18, I shifted gears on April 19 to build a stark change of pace: a dark maze stage powered by URP 2D lighting.</p><h3>What changed</h3><ul><li>Polished timing, audio, and transitions in <code>RewardUnlockSequence.cs</code>.</li><li>Introduced the second boss encounter and tuned its combat pacing.</li><li>Built the initial pre-maze flow in <code>MazeManager.cs</code> with global URP darkness lighting variables and visual styling alongside <code>GradientBackgroundShader.shader</code> and <code>GridEffects.cs</code>.</li><li>Hooked up contextual maze music switching in <code>AudioManager.cs</code> so the soundtrack drops into tension the moment the lights go out.</li></ul><h3>Problems I hit</h3><p>Toggling global URP lighting intensity between the bright arcade arena and the pitch-black maze initially bled into menu transitions.</p><h3>What I learned</h3><p>Storing global lighting state in a dedicated URP variable managed by <code>MazeManager.cs</code> keeps atmospheric shifts reversible and bug-free.</p><h3>Next devlog</h3><p>Build out the full Tilemap maze layout and refine player visibility lighting.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Maze Tilemap & Switching Point Light to Spot Light",
+          "date": "2026-04-20",
+          "displayDate": "April 20, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Replaced the prototype walls with a proper Unity Tilemap maze on April 20 and reworked the player's lighting cone to turn navigation into an actual survival-horror moment inside a minimalist shooter.</p><h3>What changed</h3><ul><li>Built the full maze geometry on a Unity Tilemap with clean wall colliders and corridor sightlines.</li><li>Switched the player's maze light source from an omnidirectional 2D Point Light to a directional Spot Light that follows aim direction.</li><li>Polished maze entry transitions through <code>LevelLoader.cs</code> and patched corridor collision snags on April 22.</li></ul><h3>Problems I hit</h3><p>With a Point Light, players could see around corners too easily and the maze felt flat; switching to a Spot Light immediately created real blind spots, though it exposed small alignment issues in narrow turns.</p><h3>What I learned</h3><p>In top-down dark environments, directional sightlines do half the level design work for you — forcing the player to sweep their flashlight creates tension without adding a single extra enemy.</p><h3>Next devlog</h3><p>Add throwable flares, a dialogue manager for narrative beats, and proper maze exit/ending triggers.</p>"
+        },
+        {
+          "id": "devlog-10",
+          "title": "Devlog #10: Flares, Dialogue Manager & Maze Finale Triggers",
           "date": "2026-04-27",
           "displayDate": "April 27, 2026",
           "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Polished the unlock sequence and then built out an entirely new maze section — including lighting, dialogue, and a reward-unlocking flow to cap it off.</p><h3>What changed</h3><ul><li>Polished the powerup unlock sequence.</li><li>Added the maze using a tile map, with darkness and a global URP lighting variable for atmosphere.</li><li>Switched maze lighting from a point light to a spot light and fixed camera size issues.</li><li>Added flares, music, and a dialogue manager for the maze section.</li><li>Added a new boss and fixed minor maze issues.</li><li>Got reward unlocking fully working, then fixed the maze manager and added entry, exit, and ending triggers.</li></ul><h3>Problems I hit</h3><p>The maze manager had a bug where the ending trigger could fire before the reward-unlocking sequence had finished, so I had to add an explicit check to gate it.</p><h3>What I learned</h3><p>Atmosphere-heavy sections like a dark maze need lighting decisions (point vs spot, global URP settings) made early — retrofitting them after gameplay is built is much more disruptive.</p><h3>Next devlog</h3><p>Final testing pass and wrap-up before submission.</p>"
+          "html": "<h3>What I worked on</h3><p>Wrapped up the maze chapter across April 25–27 by giving players light-management tools, narrative dialogue, camera framing fixes, and clean entry/exit finale triggers.</p><h3>What changed</h3><ul><li>Implemented throwable illumination flares in <code>MazeFlare.cs</code> and fixed orthographic camera size mismatches inside the maze.</li><li>Built and refined <code>DialougeManager.cs</code> to pace narrative prompts during the maze sequence.</li><li>Finished bug fixes in <code>RewardUnlockSequence.cs</code> and updated test helpers so reward unlocks fired cleanly every run.</li><li>Fixed state handling in <code>MazeManager.cs</code> and wired up the finale via <code>MazeExitTrigger.cs</code>.</li></ul><h3>Problems I hit</h3><p><code>MazeExitTrigger.cs</code> could originally trigger the ending sequence before <code>RewardUnlockSequence.cs</code> finished playing, cutting off the final unlock banner.</p><h3>What I learned</h3><p>Gating exit triggers behind explicit completion states keeps multi-part finales rock solid — and after 87 commits, Overdrive grew from a tiny jam shooter into a full arc of arenas, bosses, and a lit maze finale.</p><h3>Next devlog</h3><p>Series complete! Play Overdrive directly in the 3D World or on itch.io.</p>"
         }
       ]
     },
     {
       "slug": "dungeon-crawler",
       "title": "Dungeon Crawler — Devlogs",
-      "excerpt": "Building a top-down dungeon crawler in Unity: movement, tilemaps, and enemy AI, one session at a time.",
+      "excerpt": "Building a top-down 2D dungeon crawler in Unity across 62 C# scripts — 8-directional combat, tilemap transitions, shields, fireballs, modular traps, multi-tier chests, quests, and a princess rescue finale.",
       "category": "devlog",
       "categoryLabel": "Devlog",
-      "date": "2026-01-14",
-      "displayDate": "Jan 1, 2026",
+      "date": "2026-04-10",
+      "displayDate": "Apr 10, 2026",
       "author": "Duke",
       "featured": false,
       "coverImage": "assets/icons/dungeoncrawler.png",
       "tags": [
         "Devlog",
         "Unity",
-        "Dungeon Crawler"
+        "Dungeon Crawler",
+        "2D RPG",
+        "Tilemap"
       ],
       "devlogs": [
         {
           "id": "devlog-1",
-          "title": "Devlog #1: Building the Player Foundation",
-          "date": "2026-01-14",
-          "displayDate": "Jan 1, 2026",
-          "readTime": "4 min read",
-          "html": "<h3>What I worked on</h3><p>Today was all about creating the core player systems. I implemented eight-directional movement and animations, making the character feel responsive from every angle. I also created the first version of the player status system, including a health bar and a menu controller to manage the in-game UI.</p><h3>What changed</h3><ul><li>Implemented 8-directional player movement.</li><li>Added animations for all movement directions.</li><li>Created a player health system with a health bar.</li><li>Added a basic menu controller for the UI.</li></ul><h3>Problems I hit</h3><p>Synchronizing movement with directional animations required some tweaking to ensure the correct animation always played without noticeable delays.</p><h3>What I learned</h3><p>Building the player controller first provides a solid foundation for every other gameplay system that comes later.</p><h3>Next devlog</h3><p>Begin building the world using Unity Tilemaps and start creating the first playable dungeon.</p>"
+          "title": "Devlog #1: Building the 8-Directional Player & UI Foundation",
+          "date": "2026-01-13",
+          "displayDate": "January 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Started the Dungeon Crawler repository on January 13 by laying down the player controller, heart-based health HUD, and menu navigation architecture that the entire adventure would sit on.</p><h3>What changed</h3><ul><li>Implemented 8-directional top-down movement and directional blend-tree animations in <code>PlayerMovement.cs</code> and <code>UserInputManager.cs</code>.</li><li>Created the player stat and health foundation across <code>PlayerHealth.cs</code>, <code>PlayerStats.cs</code>, <code>StatsData.cs</code>, and <code>HeartUIManager.cs</code>.</li><li>Built the pause/inventory menu shell with <code>MenuController.cs</code>, <code>TabController.cs</code>, and <code>StatsUIManager.cs</code>.</li></ul><h3>Problems I hit</h3><p>Diagonal movement initially accelerated faster than cardinal movement until input vectors were normalized and animation facing preserved the last non-zero direction on idle.</p><h3>What I learned</h3><p>Getting input routing, health state, and menu tabbing organized on day one keeps later RPG systems from turning into spaghetti.</p><h3>Next devlog</h3><p>Overhaul the scenes, build out Tilemap rooms, and connect multi-room map transitions.</p>"
         },
         {
           "id": "devlog-2",
-          "title": "Devlog #2: Creating the Dungeon",
-          "date": "2026-04-04",
-          "displayDate": "April 4, 2026",
+          "title": "Devlog #2: Scene Overhaul, Tilemaps & Map Transitions",
+          "date": "2026-03-27",
+          "displayDate": "March 27, 2026",
           "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>With the player systems complete, I shifted my focus to building the game world. I set up Unity Tilemaps to make level creation easier and started designing the first dungeon layout. I also introduced interactable objects and traps to make exploration more engaging.</p><h3>What changed</h3><ul><li>Implemented Unity Tilemaps for map creation.</li><li>Built the first playable dungeon layout.</li><li>Added interactable objects.</li><li>Implemented environmental traps.</li></ul><h3>Problems I hit</h3><p>Configuring tile collisions correctly took some iteration, especially around corners and narrow pathways.</p><h3>What I learned</h3><p>Using Tilemaps makes it much faster to iterate on level layouts while keeping collision handling organized.</p><h3>Next devlog</h3><p>Add collectible items, player pickups, and the first weapon.</p>"
+          "html": "<h3>What I worked on</h3><p>Returned to the dungeon on March 27 with a big scene restructuring pass — connecting outdoor and interior dungeon rooms through smooth screen fades, doors, and Unity Tilemap collision layers.</p><h3>What changed</h3><ul><li>Reorganized scene flow with <code>MainMenuHandler.cs</code>, <code>GameManager.cs</code>, and <code>ScreenFader.cs</code>.</li><li>Built room-to-room traversal triggers in <code>MapTransition.cs</code>, <code>DungeonEntrance.cs</code>, and locked <code>Door.cs</code> gates.</li><li>Laid out the opening dungeon tilemaps with separate floor, wall, and decoration collider layers.</li></ul><h3>Problems I hit</h3><p>Tight dungeon doorways caught the player's box collider on tile corners until I trimmed collider edges slightly smaller than the visual sprite footprint.</p><h3>What I learned</h3><p>Forgiving player colliders and smooth <code>ScreenFader.cs</code> transitions make room-based exploration feel classic and effortless instead of snaggy.</p><h3>Next devlog</h3><p>Build a generic interaction interface and introduce the first equippable defensive item: the Shield.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Shield Object & Interaction Framework",
+          "date": "2026-04-01",
+          "displayDate": "April 1, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>On April 1 I introduced the first defensive dungeon relic — the Shield object — and built a clean interaction layer so chests, doors, NPCs, and pickups all communicate through one contract.</p><h3>What changed</h3><ul><li>Defined the shared <code>IInteractable.cs</code> interface and range checker in <code>InteractionDetector.cs</code>.</li><li>Created the base item hierarchy using <code>Item.cs</code>, <code>Pickup.cs</code>, and the new <code>ShieldItem.cs</code> prefab logic.</li><li>Set up visual pickup cues so interactable relics stand out clearly against stone tilemaps.</li></ul><h3>Problems I hit</h3><p>Standing between two nearby interactables caused unpredictable prompt flickering until <code>InteractionDetector.cs</code> tracked active targets cleanly.</p><h3>What I learned</h3><p>Investing in an <code>IInteractable</code> interface early pays dividends immediately once you start filling rooms with doors, chests, NPCs, and item pedestals.</p><h3>Next devlog</h3><p>Wire up shield collection, shield durability HUD, and fix damage interactions with player health.</p>"
         },
         {
           "id": "devlog-4",
-          "title": "Devlog #4: Enemy AI and Behaviour",
+          "title": "Devlog #4: Shield Pickup, Shield UI & Health Bug Fixes",
+          "date": "2026-04-02",
+          "displayDate": "April 2, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Turned the shield from a world object into a fully functional defense system on April 2, adding pickup collection, dedicated shield UI feedback, and fixing a nasty health-update bug.</p><h3>What changed</h3><ul><li>Hooked up pickup collection and automatic shield application via <code>PlayerItemCollector.cs</code> and <code>ShieldItem.cs</code>.</li><li>Built <code>ShieldUIManager.cs</code> alongside animated damage/heal feedback in <code>HeartEffectUI.cs</code> and <code>HealthItem.cs</code>.</li><li>Tracked down and fixed a bug in <code>PlayerHealth.cs</code> where heart UI slots desynced after taking shielded or partial damage.</li></ul><h3>Problems I hit</h3><p>When a hit broke the player's active shield, overflow damage occasionally subtracted a heart without triggering the invulnerability blink, double-hitting the player.</p><h3>What I learned</h3><p>Health and shield bars should read from a single state change event rather than letting UI scripts guess what changed.</p><h3>Next devlog</h3><p>Expand the player's toolkit with fireball attacks, keys, coins, and collectible rings.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Fireball Combat, Keys & Inventory Pickups",
+          "date": "2026-04-04",
+          "displayDate": "April 4, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>On April 4 I fleshed out the core dungeon pickup economy and ranged combat so exploring side rooms actually rewards the player with keys, coins, stat rings, and offensive fireballs.</p><h3>What changed</h3><ul><li>Implemented ranged projectile combat in <code>Fireball.cs</code> and unlockable pickup logic in <code>FireballPickup.cs</code>.</li><li>Added dungeon progression keys via <code>KeyPickup.cs</code> and <code>KeyManager.cs</code> to unlock gated <code>Door.cs</code> passages.</li><li>Added currency and accessory loot through <code>CoinItem.cs</code>, <code>CoinManager.cs</code>, <code>RingPickup.cs</code>, and toast notifications in <code>ItemPickupUIController.cs</code>.</li></ul><h3>Problems I hit</h3><p>Fireballs spawned too close to the player collider occasionally clipped wall corners when cast while hugging a dungeon corridor.</p><h3>What I learned</h3><p>Showing a crisp pickup notification banner through <code>ItemPickupUIController.cs</code> makes discovering keys and rings feel genuinely rewarding.</p><h3>Next devlog</h3><p>Make dungeon hallways dangerous with an abstract trap architecture: fire, spikes, and push traps.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Modular Trap System — Fire, Push & Spike Traps",
+          "date": "2026-04-05",
+          "displayDate": "April 5, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Dedicated April 5 to dungeon hazards. Rather than hardcoding each trap from scratch, I built a shared abstract trap base class and spawned three distinct hazard types to test player timing and spatial awareness.</p><h3>What changed</h3><ul><li>Designed <code>TrapsAbstract.cs</code> to handle shared trigger timing, cooldown cycles, and player hit detection.</li><li>Built three concrete hazards: timed flame jets in <code>FireTrap.cs</code>, floor hazards in <code>SpikeTrap.cs</code>, and knockback bumpers in <code>PushTrap.cs</code>.</li><li>Wired hazard impacts into <code>PlayerKnockBack.cs</code> and <code>CameraShake.cs</code> so stepping on a trap packs real physical punch.</li></ul><h3>Problems I hit</h3><p><code>PushTrap.cs</code> could knock the player straight into an adjacent spike tile without recovery frames, creating unfair stunlock loops until knockback respected invulnerability timing.</p><h3>What I learned</h3><p>An abstract base class like <code>TrapsAbstract.cs</code> makes mixing and matching trap rooms effortless while keeping damage timing consistent across the whole dungeon.</p><h3>Next devlog</h3><p>Build multiple chest tiers with juicy loot bounces and enemy drops.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Multi-Tier Chests & Loot Drops",
+          "date": "2026-04-06",
+          "displayDate": "April 6, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>With traps guarding side corridors, players needed exciting rewards at the end of them — so on April 6 I built multiple chest tiers with popped-out loot animations and enemy drop tables.</p><h3>What changed</h3><ul><li>Implemented multi-tier loot containers in <code>Chest.cs</code> supporting different reward types (coins, keys, hearts, and special relics).</li><li>Added playful loot pop-out physics and hovering sparkles via <code>BounceEffect.cs</code> and <code>FloatingItemFX.cs</code>.</li><li>Wired enemy defeat drops in <code>EnemyDropper.cs</code> and layered chest-open/pickup SFX through <code>AudioManager.cs</code>.</li></ul><h3>Problems I hit</h3><p>Bouncing loot items occasionally landed inside wall colliders when chests sat flush against a dungeon wall; clamping bounce targets toward the player's side fixed it.</p><h3>What I learned</h3><p>Small visual flourishes like <code>BounceEffect.cs</code> and <code>FloatingItemFX.cs</code> elevate opening a chest from a static UI swap into a classic action-RPG moment.</p><h3>Next devlog</h3><p>Expand the dungeon map with enemies, NPCs, dialogue boxes, and a persistent quest system.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Expanding the Map, Enemy AI & Quest Progression",
           "date": "2026-04-07",
-          "displayDate": "August 7, 2026",
+          "displayDate": "April 7, 2026",
           "readTime": "4 min read",
-          "html": "<h3>What I worked on</h3><p>To bring the dungeon to life, I implemented the first enemy along with its movement and AI behaviour. Enemies can now navigate the map, detect the player, and react accordingly, making the dungeon feel much more interactive.</p><h3>What changed</h3><ul><li>Implemented enemy movement.</li><li>Added basic enemy AI behaviour.</li><li>Integrated enemies into the dungeon environment.</li></ul><h3>Problems I hit</h3><p>Fine-tuning enemy movement around obstacles took several iterations before the behaviour felt natural.</p><h3>What I learned</h3><p>Even simple AI dramatically improves gameplay by making exploration and combat feel rewarding.</p><h3>Next devlog</h3><p>Expand enemy variety, improve combat mechanics, and begin adding progression systems.</p>"
+          "html": "<h3>What I worked on</h3><p>On April 7–8 I expanded the world map with new dungeon chambers and brought the adventure to life with patrolling enemies, NPC dialogue, and a full quest tracking and save system.</p><h3>What changed</h3><ul><li>Added enemy patrols, aggro detection, attacks, and damage states across <code>EnemyMovement.cs</code>, <code>EnemyAttack.cs</code>, and <code>EnemyHealth.cs</code>.</li><li>Built the quest architecture with <code>Quest.cs</code>, <code>QuestManager.cs</code>, <code>QuestGiver.cs</code>, <code>QuestUIController.cs</code>, and <code>QuestCompleteUI.cs</code>.</li><li>Implemented quest persistence via <code>QuestSaveSystem.cs</code> and <code>QuestSaveData.cs</code>, plus NPC conversations in <code>NPCDialouge.cs</code> and <code>DialogBox.cs</code>.</li><li>Expanded the Tilemap world with new combat rooms and exploration loops.</li></ul><h3>Problems I hit</h3><p>Enemy chase vectors got stuck hugging sharp tilemap corners when pursuing around pillars, requiring smoother obstacle steering and aggro leash tuning.</p><h3>What I learned</h3><p>Pairing simple chase/attack enemies with clear quest objectives turns disconnected dungeon rooms into a cohesive story-driven crawl.</p><h3>Next devlog</h3><p>Fix lingering shield edge cases and wire up the Princess rescue ending sequence.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Ending Sequence, Princess Escort & Shield Polish",
+          "date": "2026-04-10",
+          "displayDate": "April 10, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up the dungeon crawler build on April 10 by fixing the remaining shield behavior bugs and connecting the full finale — rescuing the Princess, playing the ending cutscene, and stabilizing save/game-over flows.</p><h3>What changed</h3><ul><li>Fixed shield durability and mitigation edge cases across <code>ShieldItem.cs</code> and <code>ShieldUIManager.cs</code>.</li><li>Implemented the rescue finale with <code>PrincessMovement.cs</code>, <code>EndingSequence.cs</code>, and <code>EndSceneText.cs</code>.</li><li>Hardened fail/restart transitions and shared data helpers in <code>GameOver.cs</code>, <code>DatabaseManager.cs</code>, and <code>GlobalHelper.cs</code>.</li></ul><h3>Problems I hit</h3><p>Triggering the shield right as a trap or enemy strike connected could leave the shield visual stuck active after its charges depleted — fixed by enforcing cleanup inside the damage resolution callback.</p><h3>What I learned</h3><p>Finishing a game all the way to a playable ending sequence — even a compact one — forces every system (health, keys, traps, quests, UI) to actually work together cleanly.</p><h3>Next devlog</h3><p>Play Dungeon Crawler directly in the 3D World or on itch.io!</p>"
         }
       ]
     }
