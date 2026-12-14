@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:12:16.779Z",
+  "updatedAt": "2026-12-14T01:14:18.900Z",
   "categories": [
     {
       "id": "devlog",
@@ -623,6 +623,99 @@
           "displayDate": "July 18, 2026",
           "readTime": "2 min read",
           "html": "<h3>What I worked on</h3><p>Closed out the GMC Winter Game Jam on July 18 by wiring up full Game Over conditions, adding an unmistakable HUD progress bar, and running final playtests across all systems.</p><h3>What changed</h3><ul><li>Implemented clear completion tracking in <code>ProgressBar.cs</code> tied to <code>MissionManager.cs</code>.</li><li>Built fail and win state transitions in <code>GameManager.cs</code> triggered by <code>OwnerTimerManager.cs</code> and <code>CatStats.cs</code> extremes.</li><li>Completed end-to-end jam verification from opening dialogue through minigames to win/loss screens.</li></ul><h3>Problems I hit</h3><p>Finishing the final mission on the exact second the owner timer expired triggered both win and lose overlays briefly — locking terminal game state in <code>GameManager.cs</code> solved the race condition.</p><h3>What I learned</h3><p>Packing a pet AI, emotion system, dialogue manager, and three distinct minigames into 6 days taught me how powerful modular manager scripts are under jam deadlines.</p><h3>Next devlog</h3><p>GMC Winter Game Jam build complete!</p>"
+        }
+      ]
+    },
+    {
+      "slug": "success-probability-0",
+      "title": "Success Probability: 0% — Devlogs",
+      "excerpt": "Building a comedy minigame anthology in Unity (12 commits, Mar–Jul 2026) where every coin flip, lucky draw, number guess, and target shot is playfully stacked against you.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-07-12",
+      "displayDate": "Jul 12, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/icons/sucessprobability0.png",
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Comedy",
+        "Minigames",
+        "UI"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Concept & Menu Setup — A Game Designed Against You",
+          "date": "2026-03-14",
+          "displayDate": "March 14, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off <em>Success Probability: 0%</em> on March 14 with a pure comedy premise: a slick hub of familiar luck and skill minigames where every mechanic is cheekily engineered to crush the player's optimism.</p><h3>What changed</h3><ul><li>Initialized the Unity project and built the main menu hub in <code>MenuManager.cs</code> alongside seamless scene returns in <code>BackToMenu.cs</code>.</li><li>Established a clean shared scene template so each standalone minigame loads fast and drops cleanly back to the hub.</li><li>Mapped out the first wave of \"unwinnable\" minigames so each delivers a distinct punchline.</li></ul><h3>Problems I hit</h3><p>Keeping comedy games snappy means zero bloated loading screens — structuring each minigame as a lightweight, self-contained scene kept iteration fast.</p><h3>What I learned</h3><p>A ridiculous high-concept title instantly guides every design decision: if a mechanic feels fair, it doesn't belong here.</p><h3>Next devlog</h3><p>Build Minigame #1: the rigged Coin Flip.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Minigame #1 — Rigged Heads-or-Tails Coin Flip",
+          "date": "2026-03-15",
+          "displayDate": "March 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Implemented the first playable minigame on March 15: a deceptively clean Heads-or-Tails coin flip that looks 50/50 until you realize the odds are suspiciously never in your favor.</p><h3>What changed</h3><ul><li>Built the flip physics, spin animations, and rigged outcome resolution in <code>CoinFlip.cs</code> and <code>CoinGameManager.cs</code>.</li><li>Added clean scene initialization and intro pacing via <code>HT_SceneStart.cs</code>.</li><li>Tuned anticipation pause right before the coin lands so every rigged result hits with maximum comedic timing.</li></ul><h3>Problems I hit</h3><p>Making the flip feel physically genuine right up until the reveal required tuning angular spin speed and bounce timing rather than snapping straight to the losing face.</p><h3>What I learned</h3><p>Comedic game feel relies on anticipation — the more convinced the player is that they're about to win, the funnier the twist lands.</p><h3>Next devlog</h3><p>Add two more impossible minigames: Number Guessing and Lucky Draw.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Minigames #2 & #3 — Number Guess & Lucky Draw",
+          "date": "2026-03-15",
+          "displayDate": "March 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Kept the momentum rolling on March 15 by shipping two brand-new minigames back-to-back, expanding the hub from a single joke into an actual anthology.</p><h3>What changed</h3><ul><li>Built <code>NumberGuessManager.cs</code> — an impossible number-guessing duel where your guess always falls hilariously short of the hidden target.</li><li>Implemented <code>LuckyDrawManager.cs</code> — a rigged prize raffle that teases jackpot excitement before pulling the rug out.</li><li>Linked both new scenes cleanly into <code>MenuManager.cs</code> and <code>BackToMenu.cs</code>.</li></ul><h3>Problems I hit</h3><p>Input validation in <code>NumberGuessManager.cs</code> broke when players typed empty strings or non-numeric characters rapidly; guarding input parsing made trolling inputs gracefully handled.</p><h3>What I learned</h3><p>Varying pacing across minigames (quick flip vs deliberate guess vs spinning draw) keeps the anthology funny across repeated clicks.</p><h3>Next devlog</h3><p>Polish visual hierarchy, transitions, and button reactivity across all three minigames.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: First Polish Pass — Timing, Tension & Comedy Beats",
+          "date": "2026-03-17",
+          "displayDate": "March 17, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Returned on March 17 to slow down and audit how each minigame actually feels in a player's hands — tightening result delays, reset flows, and visual clarity.</p><h3>What changed</h3><ul><li>Refined reveal delays and retry resets across <code>CoinGameManager.cs</code>, <code>NumberGuessManager.cs</code>, and <code>LuckyDrawManager.cs</code>.</li><li>Eliminated awkward dead-click windows where buttons could fire twice mid-animation.</li><li>Balanced spacing and contrast so result banners read cleanly at a glance.</li></ul><h3>Problems I hit</h3><p>Spam-clicking retry in <code>CoinGameManager.cs</code> triggered overlapping coroutines that flipped the coin mid-air twice; locking input during active animations cleaned it right up.</p><h3>What I learned</h3><p>Even tiny joke games deserve airtight input locking — accidental coroutine overlap ruins the comedic beat immediately.</p><h3>Next devlog</h3><p>Give buttons and menu navigation proper UI juice.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Button Micro-Interactions & UI Readability",
+          "date": "2026-03-17",
+          "displayDate": "March 17, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Followed the first polish pass with a dedicated UI/UX upgrade focused purely on buttons, hover states, typography alignment, and menu navigation comfort.</p><h3>What changed</h3><ul><li>Polished button states, scale/hover response, and click crispness across <code>MenuManager.cs</code> and every minigame HUD.</li><li>Standardized the return flow in <code>BackToMenu.cs</code> so bouncing between challenges takes a single reliable click.</li><li>Aligned Canvas Scaler anchors so menus look sharp in WebGL iframes as well as full desktop windows.</li></ul><h3>Problems I hit</h3><p>Embedding the build inside narrower WebGL aspect ratios cropped edge buttons on the Lucky Draw screen until anchors and safe margins were unified.</p><h3>What I learned</h3><p>Crisp UI buttons trick the player's brain into taking the rigged challenges seriously — which makes the inevitable 0% outcome even funnier.</p><h3>Next devlog</h3><p>Do a full gameplay polish pass and add music and sound effects.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Full Gameplay Polish Pass",
+          "date": "2026-03-23",
+          "displayDate": "March 23, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Came back on March 23 to run a complete top-to-bottom gameplay polish sweep before introducing audio — testing every failure state, edge input, and scene reload.</p><h3>What changed</h3><ul><li>Audited state resets across all minigames so returning from the hub never carries stale labels or locked buttons.</li><li>Tightened animation curves on coin flips and draw ticks so every round feels deliberately crafted.</li><li>Cleaned up scene references and unused inspector fields across all manager scripts.</li></ul><h3>Problems I hit</h3><p>Returning to the Coin Flip scene a second time skipped the intro framing inside <code>HT_SceneStart.cs</code> unless initial UI opacities were explicitly reset in <code>Start()</code>.</p><h3>What I learned</h3><p>Playtesting repeated scene-switching loops catches state persistence bugs that single-scene editor runs completely hide.</p><h3>Next devlog</h3><p>Build <code>MusicManager.cs</code> and layer in upbeat music and punchy sound effects.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Soundtrack & Comedic SFX Integration",
+          "date": "2026-03-23",
+          "displayDate": "March 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Added the missing ingredient that sells comedy games more than anything else: persistent upbeat music and deadpan sound effects via <code>MusicManager.cs</code>.</p><h3>What changed</h3><ul><li>Created a persistent <code>MusicManager.cs</code> singleton using <code>DontDestroyOnLoad</code> so background tracks glide uninterrupted across menu and minigame scene loads.</li><li>Hooked up tactile SFX for coin tosses, number guesses, button taps, and dramatic fail reveals.</li><li>Guarded singleton initialization so returning to the title scene never spawns duplicate stacked audio tracks.</li></ul><h3>Problems I hit</h3><p>Navigating back to the main menu originally instantiated a second <code>MusicManager.cs</code>, layering two copies of the soundtrack slightly out of phase until duplicate instance destruction was added in <code>Awake()</code>.</p><h3>What I learned</h3><p>Audio transforms a dry UI gag into genuine laugh-out-loud game feel — a single sad trombone or sharp buzzer carries the whole punchline.</p><h3>Next devlog</h3><p>Return later in the summer to expand the anthology with an action-timing minigame.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Summer Return — Building the Target Hit Minigame",
+          "date": "2026-07-10",
+          "displayDate": "July 10, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Reopened the project in July to expand <em>Success Probability: 0%</em> beyond pure luck games by adding a skill-based illusion: a precision Target Hit minigame powered by <code>TargetHitManager.cs</code>.</p><h3>What changed</h3><ul><li>Designed and coded <code>TargetHitManager.cs</code> featuring a tempting moving target that makes victory look one clean tap away.</li><li>Engineered subtle timing/evasion twists so players swear they almost nailed it — keeping the 0% guarantee intact.</li><li>Wired the new challenge into the menu hub alongside Coin Flip, Number Guess, and Lucky Draw.</li></ul><h3>Problems I hit</h3><p>Early target dodging snapped away so abruptly that players instantly spotted the trick; smoothing evasion reactions right at the last split-second made it hilarious instead of broken.</p><h3>What I learned</h3><p>Adding a pseudo-skill minigame alongside luck minigames makes players double down (\"okay THIS one I can beat\") before realizing the joke.</p><h3>Next devlog</h3><p>Hook up final hub integration, test WebGL export, and finalize the release.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Final Minigame Integration & Shipping 0% Odds",
+          "date": "2026-07-12",
+          "displayDate": "July 12, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up the July update across two final commits on July 12 — hooking the newest minigame seamlessly into the hub, verifying audio persistence, and shipping the finalized WebGL build.</p><h3>What changed</h3><ul><li>Completed final hub wiring in <code>MenuManager.cs</code> and verified <code>BackToMenu.cs</code> round-trips from every challenge.</li><li>Tested audio levels, Canvas scaling, and retry resets across all 4 minigames (<code>CoinGameManager.cs</code>, <code>NumberGuessManager.cs</code>, <code>LuckyDrawManager.cs</code>, <code>TargetHitManager.cs</code>).</li><li>Shipped the final WebGL build (\"final\") ready for browser play.</li></ul><h3>Problems I hit</h3><p>Verifying Unity Build Settings scene indices caught one misaligned scene order before export — quick catch before publishing!</p><h3>What I learned</h3><p>Compact anthology projects are awesome sandboxes for experimenting with UI juice, audio persistence, and comedic timing without drowning in scope.</p><h3>Next devlog</h3><p>Test your luck — play Success Probability: 0% inside the 3D World or on itch.io!</p>"
         }
       ]
     },
