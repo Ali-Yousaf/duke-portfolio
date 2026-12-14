@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:09:44.494Z",
+  "updatedAt": "2026-12-14T01:09:44.990Z",
   "categories": [
     {
       "id": "devlog",
@@ -76,7 +76,7 @@
     {
       "slug": "Pakistan Game Jam",
       "title": "Pakistan Game Jam — Devlogs",
-      "excerpt": "Building a desktop game where you play as a Dinosaur having a 9-5 job.",
+      "excerpt": "48-hour Unity jam sprint (19 commits & 2 merged PRs) building a quirky simulated desktop OS where you play as a Dinosaur grinding through a chaotic 9-to-5 office job.",
       "category": "devlog",
       "categoryLabel": "Devlog",
       "date": "2026-08-11",
@@ -88,16 +88,81 @@
         "Unity",
         "DOTween",
         "UI",
-        "Game Jam"
+        "Game Jam",
+        "OS Sim"
       ],
       "devlogs": [
         {
           "id": "devlog-1",
-          "title": "Devlog #1: Built the Desktop System",
+          "title": "Devlog #1: Jam Kickoff & Dinosaur 9-to-5 Desktop Layout",
+          "date": "2026-08-10",
+          "displayDate": "August 10, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off Pakistan Game Jam on August 10 with a comedy concept: you are a Dinosaur working a soul-crushing 9-to-5 desk job, and the entire game takes place inside your office computer's desktop OS.</p><h3>What changed</h3><ul><li>Initialized the jam repository and set up the base Unity UI Canvas hierarchy for a retro-modern desktop monitor.</li><li>Blocked out the core screen zones: wallpaper workspace, clickable desktop app icons, window bounds, and bottom taskbar strip.</li><li>Established pixel-clean canvas scaling so office apps stay crisp at 16:9.</li></ul><h3>Problems I hit</h3><p>Simulating a real OS inside Unity UI means every click competes with raycast targets — getting canvas layers sorted right at the start saved huge headaches.</p><h3>What I learned</h3><p>Locking the entire jam scope inside one strong framing device (a computer desktop) lets you spend 100% of your time on funny, tactile interactions instead of bloated 3D worlds.</p><h3>Next devlog</h3><p>Make apps data-driven with a reusable <code>AppData.cs</code> descriptor.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Designing AppData.cs for Reusable Windows",
+          "date": "2026-08-10",
+          "displayDate": "August 10, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Rather than hardcoding every office application separately, I created a ScriptableObject/data structure in <code>AppData.cs</code> paired with a reusable <code>AppWindow.cs</code> controller so any new app can be dropped onto the desktop in seconds.</p><h3>What changed</h3><ul><li>Created <code>AppData.cs</code> to define each app's ID, title, icon, prefab reference, and default window dimensions.</li><li>Built the core window shell in <code>AppWindow.cs</code> supporting title-bar dragging, close buttons, minimize, and maximize/restore controls.</li><li>Added randomized spawn offsets so opening multiple office apps cascades them like a real desktop instead of stacking identically.</li></ul><h3>Problems I hit</h3><p>Dragging windows smoothly under Canvas Scaler required converting pointer deltas cleanly by canvas scale factor so the window never drifted away from the cursor.</p><h3>What I learned</h3><p>Data-driven UI architecture pays off even inside a 48-hour jam — every new app window inherits drag, focus, and minimize behavior for free.</p><h3>Next devlog</h3><p>Build <code>DesktopManager.cs</code> to orchestrate open apps, z-ordering, and DOTween animations.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Building DesktopManager & Window Focus Stacking",
+          "date": "2026-08-10",
+          "displayDate": "August 10, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Built <code>DesktopManager.cs</code> as the central window manager of the dinosaur's OS, handling app launching, single-instance focus switching, z-index sibling ordering, and juicy DOTween animations.</p><h3>What changed</h3><ul><li>Implemented <code>DesktopManager.cs</code> to spawn apps from <code>AppData.cs</code>, track running instances, and bring clicked windows to the front via sibling hierarchy order.</li><li>Wired up DOTween scale/fade animations when opening, minimizing, and closing windows so the desktop feels snappy and alive.</li><li>Connected desktop icons and taskbar buttons so clicking an already-open app focuses or restores it instead of spawning duplicates.</li><li>Fixed initial coupling bugs between the app window handler and <code>DesktopManager.cs</code>.</li></ul><h3>Problems I hit</h3><p>Clicking inside a child scroll view or button of a background window didn't originally raise the parent window to the front until I intercepted pointer-down events at the window root.</p><h3>What I learned</h3><p>Real desktop feel lives in tiny focus details — clicking anywhere inside a window should pop it cleanly above everything else.</p><h3>Next devlog</h3><p>Squash window resize, maximize, and restore layout bugs.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Fixing Window Resize, Minimize & Restore Edge Cases",
+          "date": "2026-08-10",
+          "displayDate": "August 10, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Ran a focused bug-fix pass on <code>AppWindow.cs</code> after testing aggressive window spamming — minimizing maximized windows, restoring, and resizing across screen edges.</p><h3>What changed</h3><ul><li>Saved pre-maximize position and <code>RectTransform</code> size properly so clicking Restore always snaps back to the exact previous frame.</li><li>Fixed resize clamping so windows cannot collapse to zero width or get dragged permanently behind the taskbar.</li><li>Cleaned up DOTween tween kills on rapid toggle clicks so open/minimize animations never fight each other.</li></ul><h3>Problems I hit</h3><p>Minimizing a maximized window and then restoring it from the taskbar briefly restored its shrunk scale instead of its maximized bounds.</p><h3>What I learned</h3><p>Explicitly calling <code>DOKill()</code> before starting a new window state tween prevents half-finished animations from corrupting layout sizes.</p><h3>Next devlog</h3><p>Add an in-game taskbar clock and date system to drive workday deadlines.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Taskbar Clock, In-Game Date & Workday Pacing",
+          "date": "2026-08-10",
+          "displayDate": "August 10, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up Day 1 of the jam by building the taskbar's live clock and calendar widget in <code>TaskBarClock.cs</code> — giving the dinosaur's 9-to-5 shift an unmistakable ticking deadline right in the bottom-right corner.</p><h3>What changed</h3><ul><li>Implemented <code>TaskBarClock.cs</code> displaying formatted in-game hours, minutes, and date on the desktop taskbar.</li><li>Structured simulated time progression so the workday pace can be tuned independently of real-world seconds.</li><li>Styled the taskbar tray layout to anchor cleanly alongside active window tabs.</li></ul><h3>Problems I hit</h3><p>Updating text strings every single frame is wasteful even in a small jam game; gating formatting updates to when the displayed minute actually changes kept it clean and GC-free.</p><h3>What I learned</h3><p>A visible clock in the corner creates immediate comedic urgency — watching 4:55 PM tick closer while unread emails pile up sells the whole 9-to-5 premise.</p><h3>Next devlog</h3><p>Clean up remaining desktop bugs, merge the Application Handler branch (PR #1), and wire up DinoMail.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Merging Application Handler (PR #1) & DinoMail App",
           "date": "2026-08-11",
           "displayDate": "August 11, 2026",
           "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Today I focused on building the computer desktop that will serve as the main interface for my dinosaur-themed 9-to-5 game.</p><p>I added the taskbar, app icons, reusable app windows, and a system for opening and closing applications. Windows can also be minimized, maximized, restored, and brought to the front.</p><h3>Small details</h3><p>I added DOTween animations for opening and minimizing windows, randomized their spawn positions, and created a taskbar system that lets the player switch between open apps.</p><p>I also added an in-game clock displaying both the time and date, which will later drive the workday and task deadlines.</p><h3>Next</h3><p>Next I will start building the individual office applications and connect them to a central task system.</p>"
+          "html": "<h3>What I worked on</h3><p>Started Day 2 (August 11) by squashing small desktop UI issues, merging the <code>application-handler</code> feature branch via PR #1, and building our first bespoke office application: <code>DinoMailWindow.cs</code>.</p><h3>What changed</h3><ul><li>Fixed lingering focus and button-state glitches across the desktop shell (\"fixed smol issues\").</li><li>Merged <strong>PR #1 (Application Handler)</strong> cleanly into main so the OS foundation was locked and stable.</li><li>Created <code>DinoMailWindow.cs</code> extending <code>AppWindow.cs</code> to serve as the dinosaur's work email inbox where boss requests and office chaos roll in.</li></ul><h3>Problems I hit</h3><p>Inheriting custom app behaviors from <code>AppWindow.cs</code> required carefully separating base window lifecycle hooks from app-specific content initialization.</p><h3>What I learned</h3><p>Using clean feature branches even during a 48-hour jam kept the OS windowing core completely safe while I pivoted into gameplay tasks.</p><h3>Next devlog</h3><p>Start the <code>task-handler</code> branch and build a central <code>TaskManager.cs</code> for spawning office tasks.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Building TaskManager, TaskData & Dynamic Task Spawning",
+          "date": "2026-08-11",
+          "displayDate": "August 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>With the desktop OS merged, I opened the <code>task-handler</code> branch to build the actual game loop: generating incoming office assignments, tracking their runtime progress, and linking them to the right apps.</p><h3>What changed</h3><ul><li>Created <code>TaskData.cs</code> to author reusable task templates (title, target app, description, duration/deadline).</li><li>Built <code>RuntimeTask.cs</code> to represent live active task instances with completion and failure states.</li><li>Implemented <code>TaskManager.cs</code> to instantiate tasks dynamically and broadcast task lifecycle updates to the desktop UI.</li></ul><h3>Problems I hit</h3><p>Separating immutable task templates (<code>TaskData.cs</code>) from live mutable progress (<code>RuntimeTask.cs</code>) took a quick refactor after early test runs mutated shared asset fields directly.</p><h3>What I learned</h3><p>Never store live gameplay timers on a ScriptableObject template — spawning lightweight <code>RuntimeTask</code> instances keeps repeated tasks clean and bug-free.</p><h3>Next devlog</h3><p>Add an OS-style notification toast panel and sync taskbar indicators with live tasks.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Notification Panel, Taskbar Sync & Bug Hunt",
+          "date": "2026-08-11",
+          "displayDate": "August 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Added the signature stress-inducer of every corporate 9-to-5: pop-up desktop notifications! Built <code>NotificationPanel.cs</code> and spent a focused stretch syncing taskbar buttons, notifications, and <code>TaskManager.cs</code> state.</p><h3>What changed</h3><ul><li>Implemented <code>NotificationPanel.cs</code> to slide in alerts whenever new office tasks or DinoMail messages arrive.</li><li>Fixed taskbar button alignment and active-window highlight syncing when apps open or close from notifications.</li><li>Ran multiple bug-fix passes on <code>TaskManager.cs</code> and <code>NotificationPanel.cs</code> so dismissing or completing tasks clears pending alerts reliably.</li></ul><h3>Problems I hit</h3><p>Firing multiple tasks in rapid succession caused notification popups to stack on top of each other and broke vertical layout rebuilds until I forced clean queue/layout updates.</p><h3>What I learned</h3><p>In an OS simulator, notifications are the game's enemy telegraphing — if alerts overlap or fail to clear, the player loses trust in the interface immediately.</p><h3>Next devlog</h3><p>Add an in-scene debug tester, merge PR #3 (Task Handler), and wrap up the jam build.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Scene Tester Tool, Merging Task Handler (PR #3) & Jam Wrap",
+          "date": "2026-08-11",
+          "displayDate": "August 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Closed out the Pakistan Game Jam sprint by building a lightweight scene test harness, merging the <code>task-handler</code> branch in PR #3, and completing final cleanup across the OS and task loops.</p><h3>What changed</h3><ul><li>Added <code>Tester.cs</code> with quick debug triggers so I could fire tasks, notifications, and window launches on demand without waiting for real-time timers.</li><li>Merged <strong>PR #3 (Task Handler)</strong> cleanly into main, uniting the desktop window manager with dynamic tasks and notifications.</li><li>Performed final sanity checks and polish commits across all 10 scripts to leave the jam build clean and playable.</li></ul><h3>Problems I hit</h3><p>Testing deadline timing manually during the final hour of a jam wastes precious minutes — adding <code>Tester.cs</code> immediately cut iteration loops from minutes down to seconds.</p><h3>What I learned</h3><p>Even on a tight 48-hour jam clock, small engineering habits — data-driven <code>AppData</code>/<code>TaskData</code>, PR branches, and a dedicated <code>Tester.cs</code> — let you move way faster at the finish line.</p><h3>Next devlog</h3><p>Jam sprint complete! Every window, notification, and dinosaur 9-to-5 task system is up and running.</p>"
         }
       ]
     },
