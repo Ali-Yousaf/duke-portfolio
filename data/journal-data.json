@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:09:43.983Z",
+  "updatedAt": "2026-12-14T01:09:44.494Z",
   "categories": [
     {
       "id": "devlog",
@@ -386,43 +386,93 @@
     {
       "slug": "dungeon-crawler",
       "title": "Dungeon Crawler — Devlogs",
-      "excerpt": "Building a top-down dungeon crawler in Unity: movement, tilemaps, and enemy AI, one session at a time.",
+      "excerpt": "Building a top-down 2D dungeon crawler in Unity across 62 C# scripts — 8-directional combat, tilemap transitions, shields, fireballs, modular traps, multi-tier chests, quests, and a princess rescue finale.",
       "category": "devlog",
       "categoryLabel": "Devlog",
-      "date": "2026-01-14",
-      "displayDate": "Jan 1, 2026",
+      "date": "2026-04-10",
+      "displayDate": "Apr 10, 2026",
       "author": "Duke",
       "featured": false,
       "coverImage": "assets/icons/dungeoncrawler.png",
       "tags": [
         "Devlog",
         "Unity",
-        "Dungeon Crawler"
+        "Dungeon Crawler",
+        "2D RPG",
+        "Tilemap"
       ],
       "devlogs": [
         {
           "id": "devlog-1",
-          "title": "Devlog #1: Building the Player Foundation",
-          "date": "2026-01-14",
-          "displayDate": "Jan 1, 2026",
-          "readTime": "4 min read",
-          "html": "<h3>What I worked on</h3><p>Today was all about creating the core player systems. I implemented eight-directional movement and animations, making the character feel responsive from every angle. I also created the first version of the player status system, including a health bar and a menu controller to manage the in-game UI.</p><h3>What changed</h3><ul><li>Implemented 8-directional player movement.</li><li>Added animations for all movement directions.</li><li>Created a player health system with a health bar.</li><li>Added a basic menu controller for the UI.</li></ul><h3>Problems I hit</h3><p>Synchronizing movement with directional animations required some tweaking to ensure the correct animation always played without noticeable delays.</p><h3>What I learned</h3><p>Building the player controller first provides a solid foundation for every other gameplay system that comes later.</p><h3>Next devlog</h3><p>Begin building the world using Unity Tilemaps and start creating the first playable dungeon.</p>"
+          "title": "Devlog #1: Building the 8-Directional Player & UI Foundation",
+          "date": "2026-01-13",
+          "displayDate": "January 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Started the Dungeon Crawler repository on January 13 by laying down the player controller, heart-based health HUD, and menu navigation architecture that the entire adventure would sit on.</p><h3>What changed</h3><ul><li>Implemented 8-directional top-down movement and directional blend-tree animations in <code>PlayerMovement.cs</code> and <code>UserInputManager.cs</code>.</li><li>Created the player stat and health foundation across <code>PlayerHealth.cs</code>, <code>PlayerStats.cs</code>, <code>StatsData.cs</code>, and <code>HeartUIManager.cs</code>.</li><li>Built the pause/inventory menu shell with <code>MenuController.cs</code>, <code>TabController.cs</code>, and <code>StatsUIManager.cs</code>.</li></ul><h3>Problems I hit</h3><p>Diagonal movement initially accelerated faster than cardinal movement until input vectors were normalized and animation facing preserved the last non-zero direction on idle.</p><h3>What I learned</h3><p>Getting input routing, health state, and menu tabbing organized on day one keeps later RPG systems from turning into spaghetti.</p><h3>Next devlog</h3><p>Overhaul the scenes, build out Tilemap rooms, and connect multi-room map transitions.</p>"
         },
         {
           "id": "devlog-2",
-          "title": "Devlog #2: Creating the Dungeon",
-          "date": "2026-04-04",
-          "displayDate": "April 4, 2026",
+          "title": "Devlog #2: Scene Overhaul, Tilemaps & Map Transitions",
+          "date": "2026-03-27",
+          "displayDate": "March 27, 2026",
           "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>With the player systems complete, I shifted my focus to building the game world. I set up Unity Tilemaps to make level creation easier and started designing the first dungeon layout. I also introduced interactable objects and traps to make exploration more engaging.</p><h3>What changed</h3><ul><li>Implemented Unity Tilemaps for map creation.</li><li>Built the first playable dungeon layout.</li><li>Added interactable objects.</li><li>Implemented environmental traps.</li></ul><h3>Problems I hit</h3><p>Configuring tile collisions correctly took some iteration, especially around corners and narrow pathways.</p><h3>What I learned</h3><p>Using Tilemaps makes it much faster to iterate on level layouts while keeping collision handling organized.</p><h3>Next devlog</h3><p>Add collectible items, player pickups, and the first weapon.</p>"
+          "html": "<h3>What I worked on</h3><p>Returned to the dungeon on March 27 with a big scene restructuring pass — connecting outdoor and interior dungeon rooms through smooth screen fades, doors, and Unity Tilemap collision layers.</p><h3>What changed</h3><ul><li>Reorganized scene flow with <code>MainMenuHandler.cs</code>, <code>GameManager.cs</code>, and <code>ScreenFader.cs</code>.</li><li>Built room-to-room traversal triggers in <code>MapTransition.cs</code>, <code>DungeonEntrance.cs</code>, and locked <code>Door.cs</code> gates.</li><li>Laid out the opening dungeon tilemaps with separate floor, wall, and decoration collider layers.</li></ul><h3>Problems I hit</h3><p>Tight dungeon doorways caught the player's box collider on tile corners until I trimmed collider edges slightly smaller than the visual sprite footprint.</p><h3>What I learned</h3><p>Forgiving player colliders and smooth <code>ScreenFader.cs</code> transitions make room-based exploration feel classic and effortless instead of snaggy.</p><h3>Next devlog</h3><p>Build a generic interaction interface and introduce the first equippable defensive item: the Shield.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Shield Object & Interaction Framework",
+          "date": "2026-04-01",
+          "displayDate": "April 1, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>On April 1 I introduced the first defensive dungeon relic — the Shield object — and built a clean interaction layer so chests, doors, NPCs, and pickups all communicate through one contract.</p><h3>What changed</h3><ul><li>Defined the shared <code>IInteractable.cs</code> interface and range checker in <code>InteractionDetector.cs</code>.</li><li>Created the base item hierarchy using <code>Item.cs</code>, <code>Pickup.cs</code>, and the new <code>ShieldItem.cs</code> prefab logic.</li><li>Set up visual pickup cues so interactable relics stand out clearly against stone tilemaps.</li></ul><h3>Problems I hit</h3><p>Standing between two nearby interactables caused unpredictable prompt flickering until <code>InteractionDetector.cs</code> tracked active targets cleanly.</p><h3>What I learned</h3><p>Investing in an <code>IInteractable</code> interface early pays dividends immediately once you start filling rooms with doors, chests, NPCs, and item pedestals.</p><h3>Next devlog</h3><p>Wire up shield collection, shield durability HUD, and fix damage interactions with player health.</p>"
         },
         {
           "id": "devlog-4",
-          "title": "Devlog #4: Enemy AI and Behaviour",
+          "title": "Devlog #4: Shield Pickup, Shield UI & Health Bug Fixes",
+          "date": "2026-04-02",
+          "displayDate": "April 2, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Turned the shield from a world object into a fully functional defense system on April 2, adding pickup collection, dedicated shield UI feedback, and fixing a nasty health-update bug.</p><h3>What changed</h3><ul><li>Hooked up pickup collection and automatic shield application via <code>PlayerItemCollector.cs</code> and <code>ShieldItem.cs</code>.</li><li>Built <code>ShieldUIManager.cs</code> alongside animated damage/heal feedback in <code>HeartEffectUI.cs</code> and <code>HealthItem.cs</code>.</li><li>Tracked down and fixed a bug in <code>PlayerHealth.cs</code> where heart UI slots desynced after taking shielded or partial damage.</li></ul><h3>Problems I hit</h3><p>When a hit broke the player's active shield, overflow damage occasionally subtracted a heart without triggering the invulnerability blink, double-hitting the player.</p><h3>What I learned</h3><p>Health and shield bars should read from a single state change event rather than letting UI scripts guess what changed.</p><h3>Next devlog</h3><p>Expand the player's toolkit with fireball attacks, keys, coins, and collectible rings.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Fireball Combat, Keys & Inventory Pickups",
+          "date": "2026-04-04",
+          "displayDate": "April 4, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>On April 4 I fleshed out the core dungeon pickup economy and ranged combat so exploring side rooms actually rewards the player with keys, coins, stat rings, and offensive fireballs.</p><h3>What changed</h3><ul><li>Implemented ranged projectile combat in <code>Fireball.cs</code> and unlockable pickup logic in <code>FireballPickup.cs</code>.</li><li>Added dungeon progression keys via <code>KeyPickup.cs</code> and <code>KeyManager.cs</code> to unlock gated <code>Door.cs</code> passages.</li><li>Added currency and accessory loot through <code>CoinItem.cs</code>, <code>CoinManager.cs</code>, <code>RingPickup.cs</code>, and toast notifications in <code>ItemPickupUIController.cs</code>.</li></ul><h3>Problems I hit</h3><p>Fireballs spawned too close to the player collider occasionally clipped wall corners when cast while hugging a dungeon corridor.</p><h3>What I learned</h3><p>Showing a crisp pickup notification banner through <code>ItemPickupUIController.cs</code> makes discovering keys and rings feel genuinely rewarding.</p><h3>Next devlog</h3><p>Make dungeon hallways dangerous with an abstract trap architecture: fire, spikes, and push traps.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Modular Trap System — Fire, Push & Spike Traps",
+          "date": "2026-04-05",
+          "displayDate": "April 5, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Dedicated April 5 to dungeon hazards. Rather than hardcoding each trap from scratch, I built a shared abstract trap base class and spawned three distinct hazard types to test player timing and spatial awareness.</p><h3>What changed</h3><ul><li>Designed <code>TrapsAbstract.cs</code> to handle shared trigger timing, cooldown cycles, and player hit detection.</li><li>Built three concrete hazards: timed flame jets in <code>FireTrap.cs</code>, floor hazards in <code>SpikeTrap.cs</code>, and knockback bumpers in <code>PushTrap.cs</code>.</li><li>Wired hazard impacts into <code>PlayerKnockBack.cs</code> and <code>CameraShake.cs</code> so stepping on a trap packs real physical punch.</li></ul><h3>Problems I hit</h3><p><code>PushTrap.cs</code> could knock the player straight into an adjacent spike tile without recovery frames, creating unfair stunlock loops until knockback respected invulnerability timing.</p><h3>What I learned</h3><p>An abstract base class like <code>TrapsAbstract.cs</code> makes mixing and matching trap rooms effortless while keeping damage timing consistent across the whole dungeon.</p><h3>Next devlog</h3><p>Build multiple chest tiers with juicy loot bounces and enemy drops.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Multi-Tier Chests & Loot Drops",
+          "date": "2026-04-06",
+          "displayDate": "April 6, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>With traps guarding side corridors, players needed exciting rewards at the end of them — so on April 6 I built multiple chest tiers with popped-out loot animations and enemy drop tables.</p><h3>What changed</h3><ul><li>Implemented multi-tier loot containers in <code>Chest.cs</code> supporting different reward types (coins, keys, hearts, and special relics).</li><li>Added playful loot pop-out physics and hovering sparkles via <code>BounceEffect.cs</code> and <code>FloatingItemFX.cs</code>.</li><li>Wired enemy defeat drops in <code>EnemyDropper.cs</code> and layered chest-open/pickup SFX through <code>AudioManager.cs</code>.</li></ul><h3>Problems I hit</h3><p>Bouncing loot items occasionally landed inside wall colliders when chests sat flush against a dungeon wall; clamping bounce targets toward the player's side fixed it.</p><h3>What I learned</h3><p>Small visual flourishes like <code>BounceEffect.cs</code> and <code>FloatingItemFX.cs</code> elevate opening a chest from a static UI swap into a classic action-RPG moment.</p><h3>Next devlog</h3><p>Expand the dungeon map with enemies, NPCs, dialogue boxes, and a persistent quest system.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Expanding the Map, Enemy AI & Quest Progression",
           "date": "2026-04-07",
-          "displayDate": "August 7, 2026",
+          "displayDate": "April 7, 2026",
           "readTime": "4 min read",
-          "html": "<h3>What I worked on</h3><p>To bring the dungeon to life, I implemented the first enemy along with its movement and AI behaviour. Enemies can now navigate the map, detect the player, and react accordingly, making the dungeon feel much more interactive.</p><h3>What changed</h3><ul><li>Implemented enemy movement.</li><li>Added basic enemy AI behaviour.</li><li>Integrated enemies into the dungeon environment.</li></ul><h3>Problems I hit</h3><p>Fine-tuning enemy movement around obstacles took several iterations before the behaviour felt natural.</p><h3>What I learned</h3><p>Even simple AI dramatically improves gameplay by making exploration and combat feel rewarding.</p><h3>Next devlog</h3><p>Expand enemy variety, improve combat mechanics, and begin adding progression systems.</p>"
+          "html": "<h3>What I worked on</h3><p>On April 7–8 I expanded the world map with new dungeon chambers and brought the adventure to life with patrolling enemies, NPC dialogue, and a full quest tracking and save system.</p><h3>What changed</h3><ul><li>Added enemy patrols, aggro detection, attacks, and damage states across <code>EnemyMovement.cs</code>, <code>EnemyAttack.cs</code>, and <code>EnemyHealth.cs</code>.</li><li>Built the quest architecture with <code>Quest.cs</code>, <code>QuestManager.cs</code>, <code>QuestGiver.cs</code>, <code>QuestUIController.cs</code>, and <code>QuestCompleteUI.cs</code>.</li><li>Implemented quest persistence via <code>QuestSaveSystem.cs</code> and <code>QuestSaveData.cs</code>, plus NPC conversations in <code>NPCDialouge.cs</code> and <code>DialogBox.cs</code>.</li><li>Expanded the Tilemap world with new combat rooms and exploration loops.</li></ul><h3>Problems I hit</h3><p>Enemy chase vectors got stuck hugging sharp tilemap corners when pursuing around pillars, requiring smoother obstacle steering and aggro leash tuning.</p><h3>What I learned</h3><p>Pairing simple chase/attack enemies with clear quest objectives turns disconnected dungeon rooms into a cohesive story-driven crawl.</p><h3>Next devlog</h3><p>Fix lingering shield edge cases and wire up the Princess rescue ending sequence.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Ending Sequence, Princess Escort & Shield Polish",
+          "date": "2026-04-10",
+          "displayDate": "April 10, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up the dungeon crawler build on April 10 by fixing the remaining shield behavior bugs and connecting the full finale — rescuing the Princess, playing the ending cutscene, and stabilizing save/game-over flows.</p><h3>What changed</h3><ul><li>Fixed shield durability and mitigation edge cases across <code>ShieldItem.cs</code> and <code>ShieldUIManager.cs</code>.</li><li>Implemented the rescue finale with <code>PrincessMovement.cs</code>, <code>EndingSequence.cs</code>, and <code>EndSceneText.cs</code>.</li><li>Hardened fail/restart transitions and shared data helpers in <code>GameOver.cs</code>, <code>DatabaseManager.cs</code>, and <code>GlobalHelper.cs</code>.</li></ul><h3>Problems I hit</h3><p>Triggering the shield right as a trap or enemy strike connected could leave the shield visual stuck active after its charges depleted — fixed by enforcing cleanup inside the damage resolution callback.</p><h3>What I learned</h3><p>Finishing a game all the way to a playable ending sequence — even a compact one — forces every system (health, keys, traps, quests, UI) to actually work together cleanly.</p><h3>Next devlog</h3><p>Play Dungeon Crawler directly in the 3D World or on itch.io!</p>"
         }
       ]
     }
