@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:12:15.243Z",
+  "updatedAt": "2026-12-14T01:12:15.839Z",
   "categories": [
     {
       "id": "devlog",
@@ -437,6 +437,99 @@
           "displayDate": "July 22, 2026",
           "readTime": "3 min read",
           "html": "<h3>What I worked on</h3><p>For the final feature commit on July 22, I implemented a dynamic Day & Night background transition so extended arcade runs feel visually alive as your score climbs.</p><h3>What changed</h3><ul><li>Built smooth sky, lighting, and backdrop blending inside <code>BackgroundTransition.cs</code>.</li><li>Coordinated environmental layers with <code>Parallax.cs</code> so dusk, night, and dawn phases cycle seamlessly without hitching frame times.</li><li>Adjusted foreground pipe and coin contrast so pickups stay unmistakably readable even during the darkest night phase.</li></ul><h3>Problems I hit</h3><p>First pass nighttime palettes made dark pipe edges blend into the sky; nudging silhouette brightness and coin glow restored instant visual clarity.</p><h3>What I learned</h3><p>Visual progression tied to survival time rewards skilled players with a sense of journey — even in a single-button endless flyer.</p><h3>Next devlog</h3><p>Project feature-complete! Play Better Flappy Bird in the 3D World or on itch.io.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "gmc-winter-game-jam",
+      "title": "GMC Winter Game Jam (Cat Chaos) — Devlogs",
+      "excerpt": "6-day Unity jam build (18 commits) starring a chaotic pet cat — fetch & ball throwing, petting & feeding, dynamic cat emotions, owner countdown timers, and Chess, GeoGuess & Math minigames.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-07-18",
+      "displayDate": "Jul 18, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": null,
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Game Jam",
+        "Minigames",
+        "Simulation"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Jam Kickoff & Building the Cat Controller",
+          "date": "2026-07-13",
+          "displayDate": "July 13, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Started the GMC Winter Game Jam on July 13 with a cozy-chaotic pet sim premise: keep your moody cat entertained, fed, and happy while juggling quirky household tasks before the owner timer runs out.</p><h3>What changed</h3><ul><li>Initialized the Unity project and central state coordination in <code>GameManager.cs</code>.</li><li>Built the core movement, navigation, and interaction state machine in <code>CatController.cs</code>.</li><li>Added foundational cat sprites and Animator states so the cat felt expressive from hour one.</li></ul><h3>Problems I hit</h3><p>Making an autonomous cat feel mischievous without wandering permanently off-screen required bounding roam points inside the play area early.</p><h3>What I learned</h3><p>In a character-driven jam game, getting the star character moving and emoting on Day 1 gives the entire project immediate personality.</p><h3>Next devlog</h3><p>Add fetch mechanics, cat pickup carrying, and ball throwing.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Cat Animations, Fetch & Ball Throwing",
+          "date": "2026-07-13",
+          "displayDate": "July 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Turned the cat from a wandering sprite into an interactive playmate on Day 1 by wiring up animations, ball throwing, and pickup/fetch behavior.</p><h3>What changed</h3><ul><li>Implemented ball aiming and launch physics in <code>ThrowBall.cs</code>.</li><li>Built pickup, carry, and drop logic inside <code>CatPickup.cs</code> so the cat can chase down thrown toys and bring them back.</li><li>Connected fetch triggers directly into <code>CatController.cs</code> animation states.</li></ul><h3>Problems I hit</h3><p>When the cat grabbed the ball mid-bounce, physics impulses occasionally launched the cat sideways until I disabled ball Rigidbody simulation while parented to the cat's mouth.</p><h3>What I learned</h3><p>Kinematic-while-carried is a lifesaver pattern for any Unity pickup and throw system.</p><h3>Next devlog</h3><p>Layer in petting, feeding, and eating loops to round out core cat care.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Petting, Feeding & Core Care Interactions",
+          "date": "2026-07-14",
+          "displayDate": "July 14, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Spent Day 2 (July 14) fleshing out the tactile pet-care verbs — petting the cat, pouring food bowls, and watching the cat trot over to eat.</p><h3>What changed</h3><ul><li>Implemented tactile petting interactions in <code>PetCat.cs</code> with playful feedback.</li><li>Built the feeding pipeline across <code>GiveFood.cs</code> and <code>CatEat.cs</code> so dropping food immediately attracts a hungry cat.</li><li>Tuned interaction ranges and animation blending so transitions from fetch to eating feel natural.</li></ul><h3>Problems I hit</h3><p>Spamming food bowls while the cat was already mid-meal caused <code>CatEat.cs</code> to restart its eating coroutine repeatedly until I guarded active meal states.</p><h3>What I learned</h3><p>Small, distinct scripts (<code>PetCat.cs</code>, <code>GiveFood.cs</code>, <code>CatEat.cs</code>) make it super fast to iterate on pet behaviors without breaking <code>CatController.cs</code>.</p><h3>Next devlog</h3><p>Give the cat real personality with dynamic emotions and stat tracking.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Cat Emotions & Stat Management",
+          "date": "2026-07-15",
+          "displayDate": "July 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>On July 15 I brought the cat's mood system to life — tracking hunger, happiness, and energy inside <code>CatStats.cs</code> and driving visible emotion controllers that change how the cat behaves.</p><h3>What changed</h3><ul><li>Implemented live stat decay and restoration inside <code>CatStats.cs</code> tied to petting, feeding, and fetch sessions.</li><li>Added dedicated cat emotion states and visual emotion controllers so players can read the cat's mood at a glance.</li><li>Hooked emotion thresholds into <code>CatController.cs</code> so a grumpy or hungry cat acts differently than a happy one.</li></ul><h3>Problems I hit</h3><p>Rapidly crossing an emotion threshold back and forth caused visual mood icons to flicker rapidly; adding hysteresis thresholds smoothed mood shifts cleanly.</p><h3>What I learned</h3><p>Visible emotional feedback turns raw float meters into an endearing creature the player genuinely wants to keep happy.</p><h3>Next devlog</h3><p>Squash ball-throw physics glitches and polish interaction edge cases.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Fixing Ball Throw Physics & Interaction Glitches",
+          "date": "2026-07-15",
+          "displayDate": "July 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Dedicated the second half of July 15 to a thorough bug-fix sweep (\"fixed some shi\" and \"fixed ball throw\") targeting throw arcs, pickup handoffs, and emotion-state edge cases.</p><h3>What changed</h3><ul><li>Fixed erratic release velocities and aim vectors in <code>ThrowBall.cs</code> so throws feel predictable and fun.</li><li>Cleaned up pickup/release collisions in <code>CatPickup.cs</code> so the ball never clips out of bounds.</li><li>Patched interaction conflicts when clicking to pet the cat while holding the ball.</li></ul><h3>Problems I hit</h3><p>Cursor raycasts hit both the cat collider and the held ball collider on the same click, accidentally triggering a pet animation mid-throw.</p><h3>What I learned</h3><p>Prioritizing cursor interaction states (holding toy vs empty hand) prevents frustrating misclicks in point-and-click pet sims.</p><h3>Next devlog</h3><p>Add a dialogue system for story/owner beats and build a clean level loader.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Dialogue Manager & Level Transitions",
+          "date": "2026-07-16",
+          "displayDate": "July 16, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>On July 16 I built the narrative glue around the sandbox — a reusable <code>DialogManager.cs</code> for owner banter and tutorial prompts, plus <code>LevelLoader.cs</code> to tie scenes together cleanly.</p><h3>What changed</h3><ul><li>Implemented queued dialogue lines and typewriter-style prompts in <code>DialogManager.cs</code>.</li><li>Created <code>LevelLoader.cs</code> to manage transitions between menus, main playroom scenes, and endings.</li><li>Connected introductory dialogue cues so first-time jam players immediately understand their goals.</li></ul><h3>Problems I hit</h3><p>Clicking rapidly to advance dialogue accidentally registered as world clicks behind the dialogue box until UI raycast blocking was enforced while dialogue is open.</p><h3>What I learned</h3><p>Blocking gameplay raycasts cleanly during dialogue boxes is a tiny detail that immediately stops jarring unintended actions.</p><h3>Next devlog</h3><p>Build a chaotic trio of embedded minigames: Chess, GeoGuess, and Math!</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Building the Minigame Suite — Chess, GeoGuess & Math",
+          "date": "2026-07-17",
+          "displayDate": "July 17, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>July 17 was peak jam ambition: built a full multi-genre minigame orchestrator with three wildly different bite-sized challenges players have to complete while keeping their cat under control.</p><h3>What changed</h3><ul><li>Built <code>MinigameManager.cs</code> to launch, pause, score, and return cleanly from embedded challenges.</li><li>Implemented three distinct minigames: puzzle moves in <code>ChessMinigame.cs</code>, location spotting in <code>GeoGuessMinigame.cs</code>, and quick arithmetic in <code>MathMinigame.cs</code>.</li><li>Connected minigame completions directly into player progression rewards.</li></ul><h3>Problems I hit</h3><p>Switching focus between an active minigame panel and the live cat room initially let background hotkeys fire accidentally inside minigame prompts.</p><h3>What I learned</h3><p>Having a single <code>MinigameManager.cs</code> own modal open/close state makes adding wildly varied jam minigames clean and modular.</p><h3>Next devlog</h3><p>Tie minigames and cat chores together with a Mission Manager and Owner Countdown Timer.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Mission Indicators & Owner Countdown Pressure",
+          "date": "2026-07-17",
+          "displayDate": "July 17, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>With minigames and cat care both working independently, I connected them into a cohesive loop using missions, directional indicators, and a ticking owner timer.</p><h3>What changed</h3><ul><li>Built <code>MissionManager.cs</code> to sequence active objectives across cat care and minigames.</li><li>Added clear visual signposting via <code>MissionIndicator.cs</code> so players always know which chore or minigame needs attention next.</li><li>Implemented <code>OwnerTimerManager.cs</code> to create rising deadline tension as the clock counts down.</li></ul><h3>Problems I hit</h3><p>Without <code>MissionIndicator.cs</code>, playtesters spent too long hunting for the next active station — adding a crisp indicator immediately tightened the pace.</p><h3>What I learned</h3><p>Multitasking jam games live or die by visual signposting: players should feel pressured by the clock, never confused about what to click.</p><h3>Next devlog</h3><p>Add the visual progress bar, wire up win/loss Game Over logic, and wrap the jam build.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Progress Bar, Game Over Logic & Jam Submission",
+          "date": "2026-07-18",
+          "displayDate": "July 18, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Closed out the GMC Winter Game Jam on July 18 by wiring up full Game Over conditions, adding an unmistakable HUD progress bar, and running final playtests across all systems.</p><h3>What changed</h3><ul><li>Implemented clear completion tracking in <code>ProgressBar.cs</code> tied to <code>MissionManager.cs</code>.</li><li>Built fail and win state transitions in <code>GameManager.cs</code> triggered by <code>OwnerTimerManager.cs</code> and <code>CatStats.cs</code> extremes.</li><li>Completed end-to-end jam verification from opening dialogue through minigames to win/loss screens.</li></ul><h3>Problems I hit</h3><p>Finishing the final mission on the exact second the owner timer expired triggered both win and lose overlays briefly — locking terminal game state in <code>GameManager.cs</code> solved the race condition.</p><h3>What I learned</h3><p>Packing a pet AI, emotion system, dialogue manager, and three distinct minigames into 6 days taught me how powerful modular manager scripts are under jam deadlines.</p><h3>Next devlog</h3><p>GMC Winter Game Jam build complete!</p>"
         }
       ]
     },
