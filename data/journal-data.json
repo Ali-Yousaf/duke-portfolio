@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:18:42.651Z",
+  "updatedAt": "2026-12-14T01:18:43.595Z",
   "categories": [
     {
       "id": "devlog",
@@ -1003,6 +1003,99 @@
           "displayDate": "July 12, 2026",
           "readTime": "2 min read",
           "html": "<h3>What I worked on</h3><p>Wrapped up the July update across two final commits on July 12 — hooking the newest minigame seamlessly into the hub, verifying audio persistence, and shipping the finalized WebGL build.</p><h3>What changed</h3><ul><li>Completed final hub wiring in <code>MenuManager.cs</code> and verified <code>BackToMenu.cs</code> round-trips from every challenge.</li><li>Tested audio levels, Canvas scaling, and retry resets across all 4 minigames (<code>CoinGameManager.cs</code>, <code>NumberGuessManager.cs</code>, <code>LuckyDrawManager.cs</code>, <code>TargetHitManager.cs</code>).</li><li>Shipped the final WebGL build (\"final\") ready for browser play.</li></ul><h3>Problems I hit</h3><p>Verifying Unity Build Settings scene indices caught one misaligned scene order before export — quick catch before publishing!</p><h3>What I learned</h3><p>Compact anthology projects are awesome sandboxes for experimenting with UI juice, audio persistence, and comedic timing without drowning in scope.</p><h3>Next devlog</h3><p>Test your luck — play Success Probability: 0% inside the 3D World or on itch.io!</p>"
+        }
+      ]
+    },
+    {
+      "slug": "cpp-arcade-sprint",
+      "title": "C++ & Raylib Arcade Sprint (Pong, Snake, Game of Life & Tetris) — Devlogs",
+      "excerpt": "One week of pure C++ and Raylib fundamentals (16 commits, Jun 15–22, 2026) — building Ping Pong, stutter-free Snake, Conway's Game of Life, and modular OOP Tetris from scratch without a game engine.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-06-22",
+      "displayDate": "Jun 22, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": null,
+      "tags": [
+        "C++",
+        "Raylib",
+        "Game Loop",
+        "Arcade",
+        "Data Structures"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Ping Pong in Raylib — Kickoff, Paddle Physics & Ball Bounce",
+          "date": "2026-06-15",
+          "displayDate": "June 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Stepped away from Unity for a focused week of bare-metal C++ game programming using <strong>Raylib</strong>! Started on June 15 with the ultimate engine-free warm-up: <em>Ping Pong</em> inside <code>main.cpp</code>.</p><h3>What changed</h3><ul><li>Initialized the Raylib window, target 60 FPS loop, and custom drawing pipeline in <code>ping-pong-cpp/main.cpp</code>.</li><li>Built ball movement, wall reflection math, and responsive player paddle clamping within screen bounds.</li><li>Implemented circle-vs-rectangle collision checks so ball rebounds feel crisp off both paddle faces.</li></ul><h3>Problems I hit</h3><p>When the ball grazed the top or bottom edge of a paddle, reversing X velocity repeatedly trapped it vibrating inside the paddle until collision position clamping nudged the ball cleanly outside the edge.</p><h3>What I learned</h3><p>Writing your own <code>while (!WindowShouldClose())</code> loop in C++ gives you total clarity over update order, draw order, and collision resolution.</p><h3>Next devlog</h3><p>Add CPU paddle tracking, live scoreboards, and wrap up Ping Pong.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Ping Pong — CPU Opponent, Scoring & Wrapping Day 1",
+          "date": "2026-06-15",
+          "displayDate": "June 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Finished <code>ping-pong-cpp</code> on Day 1 by wiring up a fair CPU opponent paddle, score tracking on both ends of the court, serve resets, and a clean README.</p><h3>What changed</h3><ul><li>Added CPU paddle tracking that follows the ball's Y coordinate at a capped speed so skilled shots can still beat it.</li><li>Built left/right goal detection, randomized serve direction resets, and crisp HUD score drawing.</li><li>Documented the build in <code>README.md</code> and shipped Day 1 cleanly.</li></ul><h3>Problems I hit</h3><p>Giving the CPU paddle instantaneous speed made it literally unbeatable — matching its max speed closely to player paddle speed immediately created fun rallies.</p><h3>What I learned</h3><p>Shipping a complete C++ game in one afternoon builds serious momentum for bigger grid-based challenges.</p><h3>Next devlog</h3><p>Day 2: build classic Snake in Raylib with grid movement and growing tails.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Snake in Raylib — Grid Coordinates & Core Movement",
+          "date": "2026-06-16",
+          "displayDate": "June 16, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Moved straight into <code>snake-game-cpp</code> on June 16 — shifting from continuous pixel motion in Pong to discrete grid-cell simulation with a double-ended queue (<code>std::deque</code>) representing the snake's body.</p><h3>What changed</h3><ul><li>Set up a clean tile grid coordinate system and retro visual styling in <code>snake-game-cpp/main.cpp</code>.</li><li>Built discrete step movement advancing the snake head along its directional vector while popping the tail cell.</li><li>Blocked illegal 180-degree instant reversals so pressing left while moving right doesn't cause accidental self-collision.</li></ul><h3>Problems I hit</h3><p>Tapping two directional keys quickly inside a single movement tick still let the snake fold back onto its own neck until input changes locked cleanly per simulation step.</p><h3>What I learned</h3><p><code>std::deque</code> is practically tailor-made for Snake: pushing a new head onto the front and popping the tail off the back is O(1) and super clean.</p><h3>Next devlog</h3><p>Implement food pickups, tail growth, collision resets, and live scoring.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Snake — Tail Growth, Food Spawning & Live Scoring",
+          "date": "2026-06-16",
+          "displayDate": "June 16, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Hooked up the full Snake loop later on June 16 (\"smake growing and score working\"): randomized food placement that avoids the snake's body, tail segment growth, wall/self collision detection, and live HUD scoring.</p><h3>What changed</h3><ul><li>Added randomized grid food spawning with occupancy checks so apples never appear directly on top of a snake segment.</li><li>Wired eating detection to skip tail popping on the next move tick, smoothly growing the snake and incrementing score.</li><li>Added wall-bound and self-body collision checks with instant restart flow.</li></ul><h3>Problems I hit</h3><p>Comparing <code>Vector2</code> grid cells directly without a helper equality check made body-overlap checks verbose; writing a crisp grid-cell match helper cleaned up both food spawning and self-collision.</p><h3>What I learned</h3><p>Keeping gameplay rules strictly in integer grid space and converting to pixels only inside <code>Draw()</code> eliminates rounding drift completely.</p><h3>Next devlog</h3><p>Diagnose and eliminate visual stuttering in the Snake tick loop.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Snake — Hunting Down Frame-Rate Stuttering",
+          "date": "2026-06-16",
+          "displayDate": "June 16, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>During playtesting on June 16 I noticed subtle uneven pacing as the snake moved across the board — so I dedicated a focused commit (<code>0a14a4d</code>, \"fixed stuttering\") to tightening the Raylib timing loop.</p><h3>What changed</h3><ul><li>Audited delta-time / elapsed-time interval checks controlling discrete snake steps inside <code>main.cpp</code>.</li><li>Fixed timing jitter so every movement interval fires on an exact steady rhythm regardless of frame fluctuation.</li><li>Verified consistent input responsiveness right on tick boundaries.</li></ul><h3>Problems I hit</h3><p>Resetting the movement timer bluntly to <code>GetTime()</code> instead of accounting properly for elapsed tick drift caused subtle uneven pauses between consecutive grid hops.</p><h3>What I learned</h3><p>Understanding fixed-step timing vs render framerate in raw C++ immediately makes you a better Unity developer too (it's the exact philosophy behind <code>FixedUpdate</code>!).</p><h3>Next devlog</h3><p>Apply a final polish pass to Snake, then jump into cellular automata with Conway's Game of Life.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Snake Final Polish & Kicking Off Conway's Game of Life",
+          "date": "2026-06-17",
+          "displayDate": "June 17, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up <code>snake-game-cpp</code> on June 17 with a clean polish commit (visual framing, crisp UX, updated README), then immediately spun up repo #3 of the sprint: <code>game-of-life-cpp</code>.</p><h3>What changed</h3><ul><li>Applied final visual and gameplay polish to <code>snake-game-cpp</code> (6 commits total).</li><li>Initialized <code>game-of-life-cpp</code> and broke away from single-file <code>main.cpp</code> sketches by splitting headers and implementations cleanly across multiple C++ translation units.</li><li>Mapped out interactive cell toggling, pause/play stepping, and toroidal neighbor wrapping.</li></ul><h3>Problems I hit</h3><p>Moving from single-file Raylib demos to multi-file C++ headers required keeping include guards and build configurations tidy from commit #1.</p><h3>What I learned</h3><p>Knowing when to graduate from a single <code>main.cpp</code> to proper <code>.hpp</code>/<code>.cpp</code> class separation keeps growing C++ projects effortless to read.</p><h3>Next devlog</h3><p>Build Conway's Game of Life cleanly across <code>Grid</code> and <code>Simulation</code> classes.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Conway's Game of Life — Separating Grid & Cellular Simulation",
+          "date": "2026-06-18",
+          "displayDate": "June 18, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Completed <code>game-of-life-cpp</code> on June 18 with clean OOP separation: a pure 2D cell buffer in <code>grid.hpp/cpp</code> and Conway's cellular rules running double-buffered updates inside <code>simulation.hpp/cpp</code>.</p><h3>What changed</h3><ul><li>Implemented 2D cell storage, bounds validation, randomized seeding, and crisp grid rendering in <code>grid.hpp</code> and <code>grid.cpp</code>.</li><li>Built 8-neighbor counting (with modulo edge wrapping) and generation stepping inside <code>simulation.hpp</code> and <code>simulation.cpp</code>.</li><li>Wired live mouse cell painting, play/pause toggling, speed controls, and clear/random resets inside <code>main.cpp</code>.</li></ul><h3>Problems I hit</h3><p>Updating cells in-place on a single grid corrupted neighbor counts for adjacent cells on the exact same generation — maintaining a separate <code>tempGrid</code> buffer and swapping cleanly at the end of each step solved it properly!</p><h3>What I learned</h3><p>Double-buffering simulation state (<code>grid</code> + <code>tempGrid</code>) is one of the cleanest classic patterns in computer science and game physics.</p><h3>Next devlog</h3><p>Tackle the biggest boss of the C++ Raylib sprint: full OOP Tetris across 12 source files.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Tetris in Raylib — Grid Architecture, Colors & Cell Positions",
+          "date": "2026-06-22",
+          "displayDate": "June 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Capped the C++ arcade sprint on June 22 by building <strong>Tetris</strong> in Raylib — cleanly modularized across 12 C++ headers and implementation files instead of one monolithic loop.</p><h3>What changed</h3><ul><li>Built the 20×10 playfield matrix, row-clear logic, and cell drawing in <code>grid.h</code> and <code>grid.cpp</code>.</li><li>Defined a dedicated palette helper in <code>colors.h</code> and <code>colors.cpp</code> mapping numeric cell IDs cleanly to vibrant tetromino colors.</li><li>Created a lightweight <code>Position</code> coordinate struct across <code>position.h</code> and <code>position.cpp</code> for clean row/column offsets.</li></ul><h3>Problems I hit</h3><p>Keeping cell padding consistent between the 20×10 board and surrounding UI margins required defining shared cell-size constants cleanly inside <code>Grid</code>.</p><h3>What I learned</h3><p>Representing the entire Tetris board as simple integer IDs (<code>0</code> = empty, <code>1..7</code> = tetromino colors) turns rendering and full-row detection into tiny, ultra-fast loops.</p><h3>Next devlog</h3><p>Implement all 7 classic tetrominoes, rotation states, and core game loop orchestration.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Tetris — Tetromino Rotation, Block Inheritance & Game Loop",
+          "date": "2026-06-22",
+          "displayDate": "June 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Brought <code>tetris-cpp</code> to life on June 22 with full C++ inheritance for all seven classic tetrominoes (I, J, L, O, S, T, Z), rotation state maps, collision bounds, and central orchestration in <code>game.h/cpp</code>.</p><h3>What changed</h3><ul><li>Created the polymorphic base class in <code>block.h</code> and <code>block.cpp</code> storing rotation states, row/column offsets, movement helpers, and clockwise/undo rotation.</li><li>Defined all seven classic pieces cleanly in <code>blocks.cpp</code> inheriting directly from <code>Block</code>.</li><li>Wired piece spawning, movement validation, locking, and rendering inside <code>game.h</code>, <code>game.cpp</code>, and <code>main.cpp</code>.</li></ul><h3>Problems I hit</h3><p>Rotating a long I-piece or L-piece flush against the left/right board edges could clip outside column bounds; implementing instant rotation rollback when <code>IsBlockOutside()</code> or cell-overlap triggers kept rotations safe and crisp.</p><h3>What I learned</h3><p>Building four complete C++ Raylib games in 8 days (Pong → Snake → Game of Life → Tetris) sharpened my low-level C++, memory/header discipline, and game-loop intuition more than any textbook ever could.</p><h3>Next devlog</h3><p>C++ & Raylib Arcade Sprint complete — 4 games, 16 commits, zero engines!</p>"
         }
       ]
     },
