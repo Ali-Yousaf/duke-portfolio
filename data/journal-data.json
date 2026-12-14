@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:16:23.938Z",
+  "updatedAt": "2026-12-14T01:18:42.651Z",
   "categories": [
     {
       "id": "devlog",
@@ -1383,6 +1383,99 @@
           "displayDate": "January 23, 2026",
           "readTime": "2 min read",
           "html": "<h3>What I worked on</h3><p>Ran final cross-network playtests on January 23 to confirm online Lobby discovery, Relay handshakes, turn swaps, win lines, and multi-round rematches all hold up over real internet latency.</p><h3>What changed</h3><ul><li>Tested real remote Host + Client sessions end-to-end and fixed remaining transport/lobby edge cases (\"multiplayer working\").</li><li>Verified score syncing, rematch resets, and clean UI transitions across consecutive matches.</li><li>Packaged the finished learning build for portfolio showcase.</li></ul><h3>Problems I hit</h3><p>Real-world latency made rapid double-clicks on an empty square possible before the server RPC round-trip returned; guarding duplicate clicks locally while keeping server validation authoritative kept responsiveness sharp and bug-free.</p><h3>What I learned</h3><p>This 11-commit project unlocked online networking for me — every pattern I learned here (server authority, NetworkVariables, RPCs, Relay) fed directly into my bigger co-op Unity games later in 2026!</p><h3>Next devlog</h3><p>Multiplayer Tic-Tac-Toe complete and verified online!</p>"
+        }
+      ]
+    },
+    {
+      "slug": "unity-2d-shader-pack",
+      "title": "Unity 2D Shader Pack (All-in-One Sprite & UI VFX) — Devlogs",
+      "excerpt": "Authoring a reusable Unity 2D VFX shader suite (Glow, Fade, Flash, Outline, Perlin Shake & MasterAllIn1) that works cleanly on both SpriteRenderer and UI Image with one script.",
+      "category": "shaders",
+      "categoryLabel": "Shaders",
+      "date": "2026-01-22",
+      "displayDate": "Jan 22, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": null,
+      "tags": [
+        "Shaders",
+        "Unity",
+        "HLSL",
+        "2D VFX",
+        "Tech Art"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Project Goal — One-Click 2D VFX for Sprites & UI Images",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off <code>unity-shader-package</code> on January 22 to solve a problem I kept hitting in every single 2D game jam: rebuilding hit-flashes, sprite outlines, glow pulses, and fades from scratch every weekend.</p><h3>What changed</h3><ul><li>Initialized the standalone Unity package structure with cleanly separated Shader, Material, and Script folders.</li><li>Scoped the first milestone around five foundational 2D effects (Glow, Fade, Flash, Outline, and procedural Shake) usable individually or combined inside one uber-shader.</li><li>Targeted drop-in compatibility for both world-space <code>SpriteRenderer</code> objects and Canvas <code>UI Image</code> components.</li></ul><h3>Problems I hit</h3><p>Deciding between authoring isolated per-effect shaders versus a combined master shader meant carefully balancing GPU branch cost against artist ergonomics — building both individual shaders and a unified <code>_MasterShader.shader</code> gave me the best of both worlds.</p><h3>What I learned</h3><p>Building reusable tech-art packages between game jams compounds across every single game you ship afterward.</p><h3>Next devlog</h3><p>Write the first standalone visual effect: adjustable sprite glow in <code>GlowShader.shader</code>.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Building GlowShader.shader — Color, Intensity & Blinking",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Authored <code>GlowShader.shader</code> to give pickups, powerups, and magical UI buttons an instant HDR-style bloom aura with customizable color, intensity, glow size, and optional blinking oscillation.</p><h3>What changed</h3><ul><li>Wrote the core fragment pass in <code>GlowShader.shader</code> sampling neighboring UV offsets around sprite alpha edges to build a smooth halo.</li><li>Exposed Inspector properties for Glow Color, Glow Intensity, Glow Size, and Blink Speed driven by shader <code>_Time</code>.</li><li>Verified clean alpha premultiplication so dark transparent borders never turn into muddy grey fringes.</li></ul><h3>Problems I hit</h3><p>Sprites tightly cropped to their texture bounds clipped the outer glow halo right at UV <code>0.0</code> and <code>1.0</code> — reminding users to keep a few transparent padding pixels around glowing sprites solved it cleanly.</p><h3>What I learned</h3><p>Sampling alpha gradients cleanly around sprite silhouettes delivers convincing 2D glow even without heavy full-screen post-processing bloom.</p><h3>Next devlog</h3><p>Implement smooth directional and timed fades in <code>FadeShader.shader</code>.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Building FadeShader.shader — Directional & Timed Alpha Fades",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Built <code>FadeShader.shader</code> so sprites and UI banners can cleanly fade in, fade out, or pulse continuously with tinted color control — zero tedious coroutine color-lerping required.</p><h3>What changed</h3><ul><li>Implemented customizable fade speed, fade tint color, and toggleable fade-in vs continuous fade-in/out modes inside <code>FadeShader.shader</code>.</li><li>Preserved original sprite vertex tint colors so Unity's built-in <code>SpriteRenderer.color</code> still multiplies cleanly.</li><li>Tested smooth transparency blending with standard <code>Blend SrcAlpha OneMinusSrcAlpha</code> without sorting artifacts.</li></ul><h3>Problems I hit</h3><p>Mixing fade tint color directly into RGB without scaling by original alpha caused transparent empty quad areas to glow faintly; masking RGB output cleanly by texture alpha fixed it.</p><h3>What I learned</h3><p>Always multiply additive or tinted fragment outputs by source alpha when writing transparent 2D sprite shaders.</p><h3>Next devlog</h3><p>Build instant hit-flash feedback with <code>FlashShader.shader</code>.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Building FlashShader.shader — Hit-Flash & Damage Feedback",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Implemented one of the most essential combat feel effects in 2D games: <code>FlashShader.shader</code>, letting any enemy, player, or destructible prop flash crisp solid white (or any custom damage color) on impact.</p><h3>What changed</h3><ul><li>Wrote <code>FlashShader.shader</code> blending the sampled sprite color toward a configurable flash tint using a <code>0..1</code> flash amount parameter.</li><li>Added clean script/key triggering hooks so combat managers can pulse a 100ms damage flash in one line of code.</li><li>Ensured transparent pixels stay completely untouched during peak flash intensity.</li></ul><h3>Problems I hit</h3><p>Using additive blending for flashes washed out dark sprites inconsistently compared to bright sprites; using a clean <code>lerp(texColor.rgb, _FlashColor.rgb, _FlashAmount)</code> produces uniform, crisp arcade flashes on every art style.</p><h3>What I learned</h3><p>A clean <code>lerp</code> hit-flash shader plus 50ms of hit-pause does more for 2D combat juice than almost any other effect.</p><h3>Next devlog</h3><p>Write crisp static and pulsing sprite outlines in <code>OutlineShader.shader</code>.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Building OutlineShader.shader — Static & Pulsing Pixel Outlines",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Created <code>OutlineShader.shader</code> to wrap interactive objects, hovered items, and bosses in clean configurable outlines — complete with adjustable thickness, outline color, and animated pulsing.</p><h3>What changed</h3><ul><li>Sampled cardinal and diagonal texel offsets using <code>_MainTex_TexelSize</code> inside <code>OutlineShader.shader</code> to detect crisp outer alpha boundaries.</li><li>Exposed outline thickness, color, and pulse toggle properties directly in the material Inspector.</li><li>Handled interior sprite pixels cleanly so the outline sits around the silhouette rather than eating into the artwork.</li></ul><h3>Problems I hit</h3><p>Hardcoding fixed UV offsets broke across sprites of different pixel resolutions — switching offsets to scale by <code>_MainTex_TexelSize.xy</code> kept thickness pixel-consistent across tiny icons and large bosses.</p><h3>What I learned</h3><p><code>_MainTex_TexelSize</code> is every 2D shader author's best friend for resolution-independent edge detection.</p><h3>Next devlog</h3><p>Combine Glow, Fade, Flash, and Outline cleanly into the unified <code>_MasterShader.shader</code>.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Unifying Effects into _MasterShader.shader (MasterAllIn1)",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Swapping materials at runtime just to flash an outlined glowing enemy is miserable — so I merged all individual shader effects into a single unified <code>_MasterShader.shader</code> (<em>MasterAllIn1</em>).</p><h3>What changed</h3><ul><li>Combined Outline, Glow, Fade, and Flash passes into a predictable compositing pipeline inside <code>_MasterShader.shader</code>.</li><li>Organized effect toggles cleanly so developers can stack multiple effects simultaneously (e.g. a pulsing outline + hit flash + smooth death fade) on one shared material.</li><li>Ordered compositing carefully so hit-flash overrides sprite interior cleanly without clobbering alpha fadeout.</li></ul><h3>Problems I hit</h3><p>Stacking Glow + Outline in the wrong evaluation order caused the glow halo to double-outline itself; evaluating base sprite → outline → flash → glow → final alpha fade produced clean, predictable layering.</p><h3>What I learned</h3><p>Layering order inside an uber-shader is a design decision as much as a math decision — documenting the exact stack makes tuning materials effortless.</p><h3>Next devlog</h3><p>Build <code>ShaderPackController.cs</code> with Perlin-noise object/screen shake and runtime material control.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: ShaderPackController.cs & Perlin-Noise Shake Effects",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Shaders alone need a friendly C# driver so gameplay scripts don't have to hunt down raw shader property strings — so I built <code>ShaderPackController.cs</code> along with smooth Perlin-noise shake support.</p><h3>What changed</h3><ul><li>Built <code>ShaderPackController.cs</code> to expose clean Inspector toggles and runtime methods for triggering Flash, Fade, Glow, Outline, and Shake.</li><li>Implemented organic Perlin-noise-based shake displacement for both object-space and screen-space shake feedback.</li><li>Used cached shader property IDs (<code>Shader.PropertyToID</code>) so runtime updates stay allocation-free every frame.</li></ul><h3>Problems I hit</h3><p>Mutating <code>renderer.sharedMaterial</code> accidentally flashed every enemy sharing the same material at once; ensuring per-object material instancing inside <code>ShaderPackController.cs</code> isolated individual hit reactions cleanly.</p><h3>What I learned</h3><p>Pairing every custom shader with a clean, cached-ID C# controller makes reusing VFX across future games genuinely \"one click\".</p><h3>Next devlog</h3><p>Verify seamless compatibility across both world-space <code>SpriteRenderer</code> and Canvas <code>UI Image</code> elements.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Supporting Both SpriteRenderer & Unity UI Image Pipelines",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>A common trap with Unity 2D shaders is working great on world sprites and completely breaking inside Unity UI Masks and Canvas renderers. I updated the shader pack so every material works cleanly on both <code>SpriteRenderer</code> and <code>UI Image</code>.</p><h3>What changed</h3><ul><li>Added standard UI stencil and <code>_ColorMask</code> / <code>UnityGet2DClipping</code> properties so <code>_MasterShader.shader</code> respects Canvas ScrollViews and UI Masks cleanly.</li><li>Wired <code>ShaderPackController.cs</code> to detect automatically whether it sits on a <code>SpriteRenderer</code> or a Unity UI <code>Image</code> component.</li><li>Tested blinking glows, outlines, and flashes directly on menu buttons and HUD icons.</li></ul><h3>Problems I hit</h3><p>Forgetting UI stencil properties caused outlined HUD buttons to spill right outside masked ScrollView containers until the standard Unity UI stencil block was added to the shader pass.</p><h3>What I learned</h3><p>Adding Unity UI stencil support up front takes ten lines of shader boilerplate and doubles the usefulness of any 2D VFX pack.</p><h3>Next devlog</h3><p>Write comprehensive documentation, disclaimer notes, and clean installation steps in <code>README.md</code>.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Documentation, Material Setup & Packaging for Reuse",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up the initial five-commit release of <code>unity-shader-package</code> by polishing <code>README.md</code> with a clear table of contents, transparent work-in-progress disclaimer, feature breakdown, and 5-step drag-and-drop installation instructions.</p><h3>What changed</h3><ul><li>Authored and refined <code>README.md</code> detailing MasterAllIn1 capabilities, Inspector knobs, and installation workflow.</li><li>Verified clean folder structure (<code>Shaders Pack &gt; Scripts</code> and <code>Shaders Pack &gt; Shader_Mat</code>) so dropping the folder into any new Unity jam project takes seconds.</li><li>Prepared the foundation for expanding the library toward 15+ modular 2D sprite & UI shaders.</li></ul><h3>Problems I hit</h3><p>Double-checking installation steps from a fresh empty Unity project caught small naming inconsistencies between material presets and controller references.</p><h3>What I learned</h3><p>Treating personal tooling like a real open-source package — with a clean README, clear disclaimers, and plug-and-play prefabs — makes your future self way happier during 48-hour game jams.</p><h3>Next devlog</h3><p>Next shader expansion goals: dissolve noise, chromatic aberration, hologram scanlines, and pixelation!</p>"
         }
       ]
     }
