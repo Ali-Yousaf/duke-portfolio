@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T17:27:18.698Z",
+  "updatedAt": "2026-12-14T01:09:42.974Z",
   "categories": [
     {
       "id": "devlog",
@@ -260,8 +260,8 @@
     },
     {
       "slug": "minimalist-game-jam",
-      "title": "Minimalist Game Jam — Devlogs",
-      "excerpt": "Building a top-down survival shooter for a game jam in Unity — enemy variety, boss fights, powerup unlocks, and a maze finale.",
+      "title": "Minimalist Game Jam (Overdrive) — Devlogs",
+      "excerpt": "Building Overdrive, a top-down minimalist survival shooter in Unity — 87 commits spanning enemy variety, shields, explosive bullets, tank bosses, unlock sequences, and a dark URP maze finale.",
       "category": "devlog",
       "categoryLabel": "Devlog",
       "date": "2026-04-27",
@@ -273,72 +273,89 @@
         "Devlog",
         "Unity",
         "Game Jam",
-        "Survival Shooter"
+        "Survival Shooter",
+        "URP"
       ],
       "devlogs": [
         {
           "id": "devlog-1",
-          "title": "Devlog #1: Core Shooting Loop and Enemy Variety",
+          "title": "Devlog #1: Core Shooting Loop, Enemy Variety & Early Juice",
           "date": "2026-02-28",
           "displayDate": "February 28, 2026",
-          "readTime": "2 min read",
-          "html": "<h3>What I worked on</h3><p>Kicked off the jam project with the core gameplay loop — shooting and enemies to shoot at. Got the base movement and shooting working first, then layered enemy variety on top.</p><h3>What changed</h3><ul><li>Set up the initial project and shooting mechanic.</li><li>Added multiple enemy types with distinct behavior.</li><li>Added upgrade milestones tied to progression.</li><li>Added sound effects and particle effects for feedback.</li><li>Added an enemy spawner and did an early polish pass.</li></ul><h3>Problems I hit</h3><p>Getting the spawner to scale enemy variety without overwhelming the player early on took some tuning.</p><h3>What I learned</h3><p>Adding audio and particles early, even placeholder ones, makes it much easier to judge if a mechanic actually feels good.</p><h3>Next devlog</h3><p>Add UI, scoring, and push toward a shippable first build.</p>"
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off the Minimalist Game Jam prototype on February 26 and spent the first 48 hours nailing the core top-down survival shooter loop. Once <code>PlayerController.cs</code> movement and firing felt snappy, I layered in multiple enemy behaviours, upgrade milestones, and immediate combat feedback.</p><h3>What changed</h3><ul><li>Initialized the Unity project with core movement and directional shooting in <code>PlayerController.cs</code> and <code>Laser.cs</code>.</li><li>Built distinct enemy archetypes using <code>EnemyFollow.cs</code>, <code>ZigZagFollow.cs</code>, <code>EnemyHealth.cs</code>, and <code>EnemyKnockback.cs</code>.</li><li>Wired up progression milestones in <code>UpgradeManager.cs</code> alongside wave pacing in <code>Spawner.cs</code>.</li><li>Added early game feel hooks — sound effects via <code>AudioManager.cs</code>, screen shake in <code>CameraShake.cs</code>, impact freeze in <code>HitPause.cs</code>, and particles.</li></ul><h3>Problems I hit</h3><p>Getting <code>Spawner.cs</code> to ramp enemy variety without burying the player in zig-zag flankers during the opening 30 seconds took several tuning passes.</p><h3>What I learned</h3><p>Dropping in audio, particles, and hit-pause early — even with minimalist shapes — makes it dramatically easier to tell whether shooting actually feels good.</p><h3>Next devlog</h3><p>Wrap the arena loop with stats, highscores, a pause menu, a screen-clearing rocket, and push the first shipped build.</p>"
         },
         {
           "id": "devlog-2",
-          "title": "Devlog #2: Stats, Scoring, and First Ship",
+          "title": "Devlog #2: Stats, Kill Counters, Screen-Clear Rocket & First Ship",
           "date": "2026-03-03",
           "displayDate": "March 3, 2026",
-          "readTime": "2 min read",
-          "html": "<h3>What I worked on</h3><p>Focused on wrapping the core loop into an actual playable build — stats, a pause menu, scoring, and a satisfying &quot;clear the screen&quot; moment.</p><h3>What changed</h3><ul><li>Added a stats display and pause menu.</li><li>Added a highscore and per-enemy-type kill counter.</li><li>Added a rocket ability that kills all enemies on screen.</li><li>Ran several polish passes and fixed a small upgrade manager bug.</li><li>Shipped the first playable version.</li></ul><h3>Problems I hit</h3><p>The upgrade manager had an edge case that only showed up after multiple upgrade milestones stacked — took a couple passes to track down.</p><h3>What I learned</h3><p>&quot;Final polish&quot; is never actually final — better to timebox it and ship than keep chasing small tweaks.</p><h3>Next devlog</h3><p>Start layering in powerups, beginning with a player shield.</p>"
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Turned the playable arena into a complete first release across March 1–3. Added a pause menu, persistent stats and per-enemy kill counters, a panic-button rocket that wipes the screen, and several back-to-back polish passes (\"final polish i swear\").</p><h3>What changed</h3><ul><li>Implemented <code>StatsUI.cs</code>, <code>ScoreUI.cs</code>, <code>ScoreManager.cs</code>, and <code>PauseMenuHandler.cs</code> with persistent saving in <code>PlayerPrefsManager.cs</code>.</li><li>Added highscore tracking and per-enemy kill counts in <code>KillCouter.cs</code>.</li><li>Built the screen-clearing rocket ability in <code>PlayerRocket.cs</code> and <code>Rocket.cs</code>.</li><li>Shipped the first public jam build on March 2, then patched a milestone edge case in <code>UpgradeManager.cs</code> on March 3.</li></ul><h3>Problems I hit</h3><p><code>UpgradeManager.cs</code> had a subtle bug when multiple upgrade milestones triggered back-to-back in the same wave, leaving one stat multiplier unapplied until the next threshold.</p><h3>What I learned</h3><p>\"Final polish\" is never actually final — timeboxing a shippable build gets real player feedback way faster than endlessly tweaking menu margins.</p><h3>Next devlog</h3><p>Start post-jam content expansions, beginning with a defensive shield powerup.</p>"
         },
         {
           "id": "devlog-3",
-          "title": "Devlog #3: Player Shield Powerup",
+          "title": "Devlog #3: Player Shield Powerup & Damage Pipeline",
           "date": "2026-03-23",
           "displayDate": "March 23, 2026",
-          "readTime": "1 min read",
-          "html": "<h3>What I worked on</h3><p>Added the first defensive powerup — a player shield — and got it fully hooked into the existing damage pipeline.</p><h3>What changed</h3><ul><li>Added a player shield powerup.</li><li>Fixed shield activation and damage-absorption logic.</li><li>Hooked the shield into the player&apos;s existing health and damage flow.</li></ul><h3>Problems I hit</h3><p>The shield initially absorbed damage in the wrong order relative to other damage modifiers, which needed a logic fix.</p><h3>What I learned</h3><p>Defensive powerups need to plug into a single, well-defined damage pipeline — bolting them on separately causes ordering bugs.</p><h3>Next devlog</h3><p>Introduce a new enemy type with area-of-effect explosions.</p>"
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Came back to expand Overdrive beyond the jam build, starting with a defensive player shield powerup hooked cleanly into the player's damage and UI systems.</p><h3>What changed</h3><ul><li>Created <code>Shield.cs</code> to manage active shield absorption, recharge timing, and visual feedback.</li><li>Added radial progress feedback using <code>CircularFill.cs</code> so the player can read remaining shield duration mid-combat.</li><li>Fixed shield activation edge cases and routed incoming enemy hits through <code>PlayerHealth.cs</code> so shield mitigation resolves before HP loss.</li></ul><h3>Problems I hit</h3><p>Initially the shield checked collisions separately from <code>PlayerHealth.cs</code>, causing simultaneous contact damage and knockback to slip through on the same frame.</p><h3>What I learned</h3><p>Defensive mechanics belong inside a single authoritative damage pipeline — bolting them on as parallel collision listeners always invites ordering bugs.</p><h3>Next devlog</h3><p>Build a high-pressure bomber enemy and pair it with explosive player bullets.</p>"
         },
         {
           "id": "devlog-4",
-          "title": "Devlog #4: Bomber Enemy and Explosive Bullets",
+          "title": "Devlog #4: Bomber Enemy & Explosive Bullets",
           "date": "2026-03-26",
           "displayDate": "March 26, 2026",
-          "readTime": "2 min read",
-          "html": "<h3>What I worked on</h3><p>Built a new bomber enemy type along with an explosive bullet variant, both centered around area damage and proximity-based tension.</p><h3>What changed</h3><ul><li>Added the bomber enemy with movement and explosion logic.</li><li>Added proximity ticking so the bomber telegraphs its explosion.</li><li>Built explosive bullets end-to-end: canvas feedback, core logic, and directional explosion effects.</li><li>Fixed a bug in the bomber&apos;s behavior and cleaned up audio issues.</li></ul><h3>Problems I hit</h3><p>Getting the bomber&apos;s proximity ticking to feel threatening without being unfair required several iterations on timing.</p><h3>What I learned</h3><p>Telegraphing enemy attacks (audio and visual ticking) matters as much as the mechanic itself — players need to see danger coming.</p><h3>Next devlog</h3><p>Add a dash ability and start work on a proper boss encounter.</p>"
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Spent March 25–26 adding two area-of-effect mechanics that raise the arena's intensity: a proximity-ticking Bomber enemy and an Explosive Bullet upgrade for the player.</p><h3>What changed</h3><ul><li>Built the Bomber archetype with <code>BomberFollow.cs</code> and <code>BomberExplode.cs</code>, adding proximity ticking that accelerates as it nears detonation.</li><li>Implemented explosive player rounds end-to-end across <code>ExplosiveBullet.cs</code>, <code>ExplosiveBulletObject.cs</code>, and expanding blast waves in <code>ProgressiveExplosion.cs</code>.</li><li>Added directional explosion visuals, fixed a bomber state reset bug, and cleaned up overlapping blast SFX in <code>AudioManager.cs</code>.</li></ul><h3>Problems I hit</h3><p>Balancing the bomber's proximity fuse took multiple tries — too short felt unfair when kiting crowds, while too long let players ignore bombers completely.</p><h3>What I learned</h3><p>Clear telegraphing through rising audio ticks and expanding visual cues matters just as much as the explosion radius itself.</p><h3>Next devlog</h3><p>Give the player a dash ability for evasion and start building the first true boss encounter: the Tank.</p>"
         },
         {
           "id": "devlog-5",
-          "title": "Devlog #5: Dash Movement and Tank Boss",
+          "title": "Devlog #5: Dash Movement & Tank Boss Foundation",
           "date": "2026-03-28",
           "displayDate": "March 28, 2026",
-          "readTime": "2 min read",
-          "html": "<h3>What I worked on</h3><p>Added a dash movement option for the player and introduced the first boss encounter — a tank enemy with its own health system and spawner.</p><h3>What changed</h3><ul><li>Added dash movement for more mobility options.</li><li>Added the tank boss and a dedicated spawner for it.</li><li>Built a tank health bar and wired up tank health tracking.</li><li>Fixed tank movement and enemy spawning issues.</li></ul><h3>Problems I hit</h3><p>Tank movement initially fought with the spawner&apos;s placement logic, causing it to occasionally spawn stuck against level geometry.</p><h3>What I learned</h3><p>Boss enemies benefit from their own dedicated spawner and health system rather than reusing the generic enemy pipeline — it is worth the extra setup.</p><h3>Next devlog</h3><p>Finish the tank boss and add unlockable powerups.</p>"
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>With bombers forcing tighter positioning, I added a burst dash to <code>PlayerController.cs</code> and laid the foundation for the game's first boss fight — a heavily armored Tank with dedicated spawning and its own health bar.</p><h3>What changed</h3><ul><li>Added dash movement and cooldown handling in <code>PlayerController.cs</code> for snappy dodging through bullet and bomber crowds.</li><li>Created the Tank boss scripts: <code>TankMovement.cs</code>, <code>TankHealth.cs</code>, and <code>TankHealthBar.cs</code>.</li><li>Added a dedicated tank spawner and boss encounter coordination via <code>BossFightManager.cs</code>.</li><li>Resolved tank pathing stalls and edge-of-arena spawn collisions on March 28–29.</li></ul><h3>Problems I hit</h3><p>The tank initially reused the generic enemy spawner placement logic, which caused its larger collider to occasionally wedge against arena bounds.</p><h3>What I learned</h3><p>Bosses deserve their own spawner, health UI, and arena-clearance rules rather than stretching the regular mob spawner past what it was built for.</p><h3>Next devlog</h3><p>Give the tank a rocket attack, scale encounter difficulty dynamically, and start building unlockable powerups.</p>"
         },
         {
           "id": "devlog-6",
-          "title": "Devlog #6: Tank Boss Complete and Unlockable Powerups",
+          "title": "Devlog #6: Tank Rockets, Difficulty Scaling & Unlockable Powerups",
           "date": "2026-04-01",
           "displayDate": "April 1, 2026",
-          "readTime": "2 min read",
-          "html": "<h3>What I worked on</h3><p>Closed out the tank boss with a rocket attack and a difficulty manager, then shifted focus to a progression system built around unlockable powerups.</p><h3>What changed</h3><ul><li>Added a tank rocket attack.</li><li>Built a difficulty manager to scale challenge over time.</li><li>Added a testing script and fixed audio issues.</li><li>Marked the tank boss as complete.</li><li>Added unlockable powerups and fixed the unlocking logic.</li></ul><h3>Problems I hit</h3><p>The unlocking logic had a state bug where powerups could unlock out of order under certain conditions.</p><h3>What I learned</h3><p>Writing a small testing script early made it much faster to verify boss attack patterns without playtesting the whole loop each time.</p><h3>Next devlog</h3><p>Build a proper entry scene and sequence for the unlock system.</p>"
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Finished the Tank boss's combat kit between March 30 and April 1 by adding a heavy rocket attack, a dedicated boss difficulty manager, and an in-editor testing helper — then pivoted into unlockable powerup progression.</p><h3>What changed</h3><ul><li>Implemented the tank's projectile barrage in <code>TankRocket.cs</code> and layered boss-specific audio cues.</li><li>Built <code>BossDifficultyManager.cs</code> to scale boss speed, health, and aggression across repeated encounters.</li><li>Wrote <code>TankTesterScript.cs</code> so I could trigger boss phases on demand without grinding through early waves.</li><li>Marked the tank boss complete on March 31, then added unlockable powerups and fixed unlock state persistence on April 1.</li></ul><h3>Problems I hit</h3><p>Unlock conditions initially relied on loose flags, letting powerups unlock out of sequence if the player died mid-boss fight.</p><h3>What I learned</h3><p>Spending ten minutes on a debug spawner like <code>TankTesterScript.cs</code> easily saves hours of manual playtesting when tuning boss attacks.</p><h3>Next devlog</h3><p>Build a cinematic tank entry scene and turn powerup unlocks into a proper choreographed sequence.</p>"
         },
         {
           "id": "devlog-7",
-          "title": "Devlog #7: Tank Entry Scene and Unlock Sequence",
+          "title": "Devlog #7: Tank Entry Scene & Powerup Unlock Sequence",
           "date": "2026-04-12",
           "displayDate": "April 12, 2026",
-          "readTime": "2 min read",
-          "html": "<h3>What I worked on</h3><p>Built a dedicated entry scene for the tank encounter and got the full powerup unlock sequence working end-to-end.</p><h3>What changed</h3><ul><li>Added a tank entry scene and fixed issues within it.</li><li>Fixed tank movement carried over from the boss work.</li><li>Implemented the unlocking sequence for powerups.</li><li>Fixed unlocking logic bugs and got the full sequence working reliably.</li></ul><h3>Problems I hit</h3><p>The unlock sequence needed several passes before state transitions (locked to unlocking to unlocked) were consistent across replays.</p><h3>What I learned</h3><p>Sequenced UI and gameplay moments like unlocks are much more reliable as an explicit state machine than as a chain of flags.</p><h3>Next devlog</h3><p>Polish the unlock sequence and build out the maze section.</p>"
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Dedicated April 11–12 to presentation and progression feel: created a dramatic entry scene for the Tank boss and rebuilt the powerup unlocking flow into a step-by-step sequence.</p><h3>What changed</h3><ul><li>Added the tank intro presentation with letterboxing/camera staging via <code>MovieScreens.cs</code> and fixed transition hiccups.</li><li>Tracked down lingering steering glitches in <code>TankMovement.cs</code> during boss intro handoff.</li><li>Implemented <code>RewardUnlockSequence.cs</code> to animate locked, unlocking, and unlocked powerup states cleanly.</li><li>Fixed repeat-run unlock logic bugs until the full sequence executed reliably end-to-end.</li></ul><h3>Problems I hit</h3><p>Handoff between the entry cutscene and active boss AI briefly left the tank frozen or firing before player control returned.</p><h3>What I learned</h3><p>Sequenced gameplay moments like boss intros and reward reveals work far better as explicit state steps than chains of overlapping booleans.</p><h3>Next devlog</h3><p>Polish the unlock sequence, introduce a new boss, and prototype an atmospheric dark maze section.</p>"
         },
         {
           "id": "devlog-8",
-          "title": "Devlog #8: Maze Section, Dialogue, and Reward Unlocking",
+          "title": "Devlog #8: Unlock Polish, New Boss & Darkness Maze Prototype",
+          "date": "2026-04-19",
+          "displayDate": "April 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>After polishing <code>RewardUnlockSequence.cs</code> on April 14 and adding a new boss encounter on April 18, I shifted gears on April 19 to build a stark change of pace: a dark maze stage powered by URP 2D lighting.</p><h3>What changed</h3><ul><li>Polished timing, audio, and transitions in <code>RewardUnlockSequence.cs</code>.</li><li>Introduced the second boss encounter and tuned its combat pacing.</li><li>Built the initial pre-maze flow in <code>MazeManager.cs</code> with global URP darkness lighting variables and visual styling alongside <code>GradientBackgroundShader.shader</code> and <code>GridEffects.cs</code>.</li><li>Hooked up contextual maze music switching in <code>AudioManager.cs</code> so the soundtrack drops into tension the moment the lights go out.</li></ul><h3>Problems I hit</h3><p>Toggling global URP lighting intensity between the bright arcade arena and the pitch-black maze initially bled into menu transitions.</p><h3>What I learned</h3><p>Storing global lighting state in a dedicated URP variable managed by <code>MazeManager.cs</code> keeps atmospheric shifts reversible and bug-free.</p><h3>Next devlog</h3><p>Build out the full Tilemap maze layout and refine player visibility lighting.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Maze Tilemap & Switching Point Light to Spot Light",
+          "date": "2026-04-20",
+          "displayDate": "April 20, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Replaced the prototype walls with a proper Unity Tilemap maze on April 20 and reworked the player's lighting cone to turn navigation into an actual survival-horror moment inside a minimalist shooter.</p><h3>What changed</h3><ul><li>Built the full maze geometry on a Unity Tilemap with clean wall colliders and corridor sightlines.</li><li>Switched the player's maze light source from an omnidirectional 2D Point Light to a directional Spot Light that follows aim direction.</li><li>Polished maze entry transitions through <code>LevelLoader.cs</code> and patched corridor collision snags on April 22.</li></ul><h3>Problems I hit</h3><p>With a Point Light, players could see around corners too easily and the maze felt flat; switching to a Spot Light immediately created real blind spots, though it exposed small alignment issues in narrow turns.</p><h3>What I learned</h3><p>In top-down dark environments, directional sightlines do half the level design work for you — forcing the player to sweep their flashlight creates tension without adding a single extra enemy.</p><h3>Next devlog</h3><p>Add throwable flares, a dialogue manager for narrative beats, and proper maze exit/ending triggers.</p>"
+        },
+        {
+          "id": "devlog-10",
+          "title": "Devlog #10: Flares, Dialogue Manager & Maze Finale Triggers",
           "date": "2026-04-27",
           "displayDate": "April 27, 2026",
           "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Polished the unlock sequence and then built out an entirely new maze section — including lighting, dialogue, and a reward-unlocking flow to cap it off.</p><h3>What changed</h3><ul><li>Polished the powerup unlock sequence.</li><li>Added the maze using a tile map, with darkness and a global URP lighting variable for atmosphere.</li><li>Switched maze lighting from a point light to a spot light and fixed camera size issues.</li><li>Added flares, music, and a dialogue manager for the maze section.</li><li>Added a new boss and fixed minor maze issues.</li><li>Got reward unlocking fully working, then fixed the maze manager and added entry, exit, and ending triggers.</li></ul><h3>Problems I hit</h3><p>The maze manager had a bug where the ending trigger could fire before the reward-unlocking sequence had finished, so I had to add an explicit check to gate it.</p><h3>What I learned</h3><p>Atmosphere-heavy sections like a dark maze need lighting decisions (point vs spot, global URP settings) made early — retrofitting them after gameplay is built is much more disruptive.</p><h3>Next devlog</h3><p>Final testing pass and wrap-up before submission.</p>"
+          "html": "<h3>What I worked on</h3><p>Wrapped up the maze chapter across April 25–27 by giving players light-management tools, narrative dialogue, camera framing fixes, and clean entry/exit finale triggers.</p><h3>What changed</h3><ul><li>Implemented throwable illumination flares in <code>MazeFlare.cs</code> and fixed orthographic camera size mismatches inside the maze.</li><li>Built and refined <code>DialougeManager.cs</code> to pace narrative prompts during the maze sequence.</li><li>Finished bug fixes in <code>RewardUnlockSequence.cs</code> and updated test helpers so reward unlocks fired cleanly every run.</li><li>Fixed state handling in <code>MazeManager.cs</code> and wired up the finale via <code>MazeExitTrigger.cs</code>.</li></ul><h3>Problems I hit</h3><p><code>MazeExitTrigger.cs</code> could originally trigger the ending sequence before <code>RewardUnlockSequence.cs</code> finished playing, cutting off the final unlock banner.</p><h3>What I learned</h3><p>Gating exit triggers behind explicit completion states keeps multi-part finales rock solid — and after 87 commits, Overdrive grew from a tiny jam shooter into a full arc of arenas, bosses, and a lit maze finale.</p><h3>Next devlog</h3><p>Series complete! Play Overdrive directly in the 3D World or on itch.io.</p>"
         }
       ]
     },
