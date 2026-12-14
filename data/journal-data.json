@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:18:45.326Z",
+  "updatedAt": "2026-12-14T01:42:20.048Z",
   "categories": [
     {
       "id": "devlog",
@@ -147,7 +147,7 @@
       "displayDate": "Dec 13, 2026",
       "author": "Duke",
       "featured": true,
-      "coverImage": null,
+      "coverImage": "assets/devlog-cover-imgs/delivery-chaos.jpg",
       "tags": [
         "Devlog",
         "Unity 6",
@@ -240,7 +240,7 @@
       "displayDate": "Nov 1, 2026",
       "author": "Duke",
       "featured": true,
-      "coverImage": null,
+      "coverImage": "assets/devlog-cover-imgs/be-free.jpg",
       "tags": [
         "Devlog",
         "Unity",
@@ -341,7 +341,7 @@
       "displayDate": "Oct 11, 2026",
       "author": "Duke",
       "featured": false,
-      "coverImage": null,
+      "coverImage": "assets/devlog-cover-imgs/knights-forever.jpg",
       "tags": [
         "Devlog",
         "Unity",
@@ -434,7 +434,7 @@
       "displayDate": "Aug 16, 2026",
       "author": "Duke",
       "featured": false,
-      "coverImage": null,
+      "coverImage": "assets/devlog-cover-imgs/unity-tip-tick-manager.jpg",
       "tags": [
         "Unity",
         "Performance",
@@ -463,7 +463,7 @@
       "displayDate": "Aug 11, 2026",
       "author": "Duke",
       "featured": false,
-      "coverImage": null,
+      "coverImage": "assets/devlog-cover-imgs/pakistan-game-jam.jpg",
       "tags": [
         "Unity",
         "DOTween",
@@ -556,7 +556,7 @@
       "displayDate": "Aug 6, 2026",
       "author": "Duke",
       "featured": false,
-      "coverImage": null,
+      "coverImage": "assets/devlog-cover-imgs/unity-tip-caching.jpg",
       "tags": [
         "Unity",
         "Performance",
@@ -830,7 +830,7 @@
       "displayDate": "Jul 18, 2026",
       "author": "Duke",
       "featured": false,
-      "coverImage": null,
+      "coverImage": "assets/devlog-cover-imgs/cat-chaos.jpg",
       "tags": [
         "Devlog",
         "Unity",
@@ -1016,7 +1016,7 @@
       "displayDate": "Jun 22, 2026",
       "author": "Duke",
       "featured": false,
-      "coverImage": null,
+      "coverImage": "assets/devlog-cover-imgs/cpp-arcade-sprint.jpg",
       "tags": [
         "C++",
         "Raylib",
@@ -1583,7 +1583,7 @@
       "displayDate": "Jan 22, 2026",
       "author": "Duke",
       "featured": false,
-      "coverImage": null,
+      "coverImage": "assets/devlog-cover-imgs/unity-2d-shader-pack.jpg",
       "tags": [
         "Shaders",
         "Unity",
