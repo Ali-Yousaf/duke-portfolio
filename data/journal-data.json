@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:14:18.900Z",
+  "updatedAt": "2026-12-14T01:14:20.148Z",
   "categories": [
     {
       "id": "devlog",
@@ -1003,6 +1003,99 @@
           "displayDate": "February 20, 2026",
           "readTime": "3 min read",
           "html": "<h3>What I worked on</h3><p>Across February 19–20 I dressed the entire map with atmospheric storm props, locked down wave spawning via <code>EnemySpawner.cs</code>, completed the full stage layout, and shipped final touches for Chill Jam 14.</p><h3>What changed</h3><ul><li>Placed foreground and background environmental props across the completed map to sell the storm-swept atmosphere.</li><li>Fixed spawn positioning and wave triggers in <code>EnemySpawner.cs</code> so enemies never materialize mid-air or inside walls.</li><li>Balanced chaos cadence, audio levels in <code>AudioManager.cs</code>, and menu flow in <code>MainMenuManager.cs</code> for final submission.</li></ul><h3>Problems I hit</h3><p>Testing full runs with <code>BlindnessShader.shader</code> active revealed a couple of platform gaps that were slightly too wide to read in low visibility — tightening jump arcs and placing subtle prop landmarks fixed them.</p><h3>What I learned</h3><p>Finishing 37 cleanly scoped scripts across 12 days gave me a reusable 2D action toolkit (combat, knockback, hit-pause, shaders) I kept building on in future jams.</p><h3>Next devlog</h3><p>Blade in the Storm is shipped! Try surviving the storm in the 3D World or on itch.io.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "tic-tac-toe-online",
+      "title": "Multiplayer Tic-Tac-Toe (Netcode + Relay) — Devlogs",
+      "excerpt": "Learning online multiplayer architecture in Unity across 11 commits — Netcode for GameObjects, Server/Client RPCs, synchronized turns, animated UI, rematches, and Unity Lobby + Relay.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-01-23",
+      "displayDate": "Jan 23, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/icons/tictactoe.png",
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Multiplayer",
+        "Netcode",
+        "Relay"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Netcode for GameObjects Setup & Learning Goals",
+          "date": "2026-01-15",
+          "displayDate": "January 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Started a dedicated multiplayer learning project on January 15: building online Tic-Tac-Toe from scratch using Unity Netcode for GameObjects (NGO) so I could master server authority, RPCs, lobbies, and Relay without drowning in complex 3D physics.</p><h3>What changed</h3><ul><li>Initialized the Unity project with Netcode for GameObjects packages and clean board scene layout.</li><li>Mapped out the 3x3 grid coordinates via <code>GridPosition.cs</code> so board clicks translate cleanly into network-friendly integer indices.</li><li>Set up dual local testing builds (Host + Client) to iterate rapidly on real network synchronization.</li></ul><h3>Problems I hit</h3><p>Before writing a single RPC, deciding whether clients or the host own game state is critical — committing early to full server authority inside <code>GameManager.cs</code> prevented desync chaos.</p><h3>What I learned</h3><p>Tic-Tac-Toe is the ultimate multiplayer lab: tiny ruleset, zero physics noise, and it still forces you to solve every core networking problem cleanly.</p><h3>Next devlog</h3><p>Get my first networked X/O spawns firing over RPCs.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: First ServerRPC & ClientRPC Symbol Spawning",
+          "date": "2026-01-15",
+          "displayDate": "January 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Got my very first networked visual spawns working across Host and Client! Clicking any tile in <code>GridPosition.cs</code> sends a request to the server, which spawns the synchronized X or O prefab via <code>GameVisualManager.cs</code>.</p><h3>What changed</h3><ul><li>Implemented click-to-grid coordinate reporting in <code>GridPosition.cs</code>.</li><li>Built networked symbol spawning inside <code>GameVisualManager.cs</code> using NGO <code>Rpc</code> calls and registered network prefabs.</li><li>Verified that symbols spawned on the host appear immediately at identical grid slots on connected clients.</li></ul><h3>Problems I hit</h3><p>Early spawn attempts failed silently on the client because the X and O prefabs had a <code>NetworkObject</code> component but hadn't been registered inside the Default NetworkPrefabs list yet.</p><h3>What I learned</h3><p>Always verify NetworkPrefab registration and server ownership first whenever a networked object shows up on Host but vanishes on Client.</p><h3>Next devlog</h3><p>Implement the core turn-based rules and player roles.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Designing the Turn-Based Board Architecture",
+          "date": "2026-01-15",
+          "displayDate": "January 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Built the turn system inside <code>GameManager.cs</code> alongside player identity indicators in <code>PlayerUI.cs</code>, assigning Cross vs Circle roles as players join the match.</p><h3>What changed</h3><ul><li>Added <code>PlayerType</code> assignment (Cross for Host, Circle for Client) and 3x3 board state array tracking inside <code>GameManager.cs</code>.</li><li>Prevented players from placing marks on already-occupied cells or acting out of turn.</li><li>Created <code>PlayerUI.cs</code> to display active turn arrows and score readouts for both competitors.</li></ul><h3>Problems I hit</h3><p>Local client state originally tried to guess whose turn was next independently instead of letting the server remain the single source of truth.</p><h3>What I learned</h3><p>In turn-based networking, clients should only ask \"may I click tile (x, y)?\" — the server alone decides if the move is legal and flips the turn.</p><h3>Next devlog</h3><p>Build out the animated UI canvas for clean menus, overlays, and modals.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Building the Animated UI Canvas",
+          "date": "2026-01-15",
+          "displayDate": "January 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up Day 1 by assembling a polished UI Canvas backed by modular UI animation components so lobby modals, game-over screens, and HUD transitions slide smoothly instead of snapping.</p><h3>What changed</h3><ul><li>Set up the main UI Canvas hierarchy alongside custom animation helpers (<code>AnimatedElement.cs</code>, <code>AnimatedElementsGroup.cs</code>, <code>AnimationPositions.cs</code>, <code>Anchors.cs</code>).</li><li>Wired responsive close controls via <code>CloseButton.cs</code>, <code>EscCloseButton.cs</code>, and <code>UICloseButton.cs</code>.</li><li>Positioned player cards, score counters, and turn indicators cleanly around the 3x3 arena.</li></ul><h3>Problems I hit</h3><p>Raycasting through full-screen UI panels accidentally blocked clicks on the 2D/3D board tiles underneath until transparent containers disabled <code>Raycast Target</code>.</p><h3>What I learned</h3><p>Treating UI polish as part of Day 1 keeps multiplayer testing way more enjoyable because you can clearly see who's Host, who's Client, and whose turn is active.</p><h3>Next devlog</h3><p>Synchronize turn variables, win-line detection, and tie states cleanly across the network.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Synchronizing Turns & Win Detection Across Clients",
+          "date": "2026-01-16",
+          "displayDate": "January 16, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Day 2 started with rock-solid synchronization: converted turn tracking and scores into Unity <code>NetworkVariable</code> state and implemented server-side win/draw evaluation with animated winning lines.</p><h3>What changed</h3><ul><li>Synced current active player turn and Cross/Circle scores using NGO <code>NetworkVariable</code> callbacks inside <code>GameManager.cs</code>.</li><li>Added full row, column, and diagonal win detection plus draw detection on the server after every move.</li><li>Hooked <code>GameVisualManager.cs</code> and <code>GameOverUI.cs</code> to draw the winning strike line and pop the victory/defeat/tie banner simultaneously on both machines.</li></ul><h3>Problems I hit</h3><p>When Player 2 joined late, their UI missed the initial turn banner because they weren't subscribed before the first state write — firing an explicit UI refresh inside <code>OnNetworkSpawn()</code> fixed late-join state completely.</p><h3>What I learned</h3><p><code>NetworkVariable.OnValueChanged</code> paired with an initial read in <code>OnNetworkSpawn()</code> guarantees every client renders identical state regardless of join timing.</p><h3>Next devlog</h3><p>Build <code>NetworkManagerUI.cs</code> for effortless Host/Client testing.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: NetworkManagerUI & Host/Client Connection Flow",
+          "date": "2026-01-16",
+          "displayDate": "January 16, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Added a clean connection interface in <code>NetworkManagerUI.cs</code> so starting a Host session or connecting a Client takes a single click without touching Inspector buttons.</p><h3>What changed</h3><ul><li>Created <code>NetworkManagerUI.cs</code> wiring Host and Client start buttons directly to <code>NetworkManager.Singleton</code>.</li><li>Auto-hid connection controls once a session establishes and surfaced live waiting-for-opponent status in <code>PlayerUI.cs</code>.</li><li>Verified graceful startup ordering so gameplay only begins once two players are connected.</li></ul><h3>Problems I hit</h3><p>Starting a game on Host before Client finished spawning allowed Host to place marks while Client's board wasn't ready; gating game start on <code>OnClientConnectedCallback</code> with 2 connected clients eliminated the race.</p><h3>What I learned</h3><p>Explicitly gating match start on player-count callbacks avoids an entire class of startup desync bugs.</p><h3>Next devlog</h3><p>Implement a complete networked Rematch system and polish match flow.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Rematch System, Board Reset & First Polish",
+          "date": "2026-01-16",
+          "displayDate": "January 16, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Completed the full match loop on January 16 by adding a synchronized Rematch button that clears every spawned X/O and winning line on both clients while keeping persistent session scores intact.</p><h3>What changed</h3><ul><li>Wired the Rematch trigger in <code>GameOverUI.cs</code> to send a reset RPC to <code>GameManager.cs</code>.</li><li>Despawned all tracked networked symbol instances and cleared the 3x3 state grid cleanly on the server before launching the next round.</li><li>Ran a full polish pass (\"final polish\") smoothing UI transitions, turn highlights, and alternating starting turns.</li></ul><h3>Problems I hit</h3><p>Calling standard <code>Destroy()</code> on spawned X/O prefabs caused NGO warnings on clients; properly calling <code>NetworkObject.Despawn()</code> on the server cleaned both Host and Client cleanly.</p><h3>What I learned</h3><p>Tracking spawned visual NetworkObjects in a server list makes multi-round rematches clean, leak-free, and rock solid.</p><h3>Next devlog</h3><p>Break free of localhost by integrating Unity Gaming Services Lobby & Relay!</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Integrating Unity Lobby & Relay Services",
+          "date": "2026-01-17",
+          "displayDate": "January 17, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Localhost multiplayer is cool, but real internet play without port forwarding is the real milestone. On January 17 I integrated Unity Gaming Services — Authentication, Lobby, and Relay — inside <code>LobbyManager.cs</code>.</p><h3>What changed</h3><ul><li>Built <code>LobbyManager.cs</code> to authenticate players anonymously, create public/code-based lobbies, and allocate Unity Relay servers automatically.</li><li>Connected Relay join codes directly into Unity Transport so friends on completely different networks can join a match seamlessly.</li><li>Polished lobby creation/joining status messages and error feedback (\"final polish... complete\").</li></ul><h3>Problems I hit</h3><p>Forgetting to call Relay host allocation before calling <code>NetworkManager.Singleton.StartHost()</code> left Unity Transport still pointing at <code>127.0.0.1</code> — chaining async Relay setup strictly before <code>StartHost()</code> / <code>StartClient()</code> fixed internet play.</p><h3>What I learned</h3><p>Unity Lobby + Relay removes the nightmare of NAT traversal and router port forwarding, turning a localhost prototype into a playable online game in one afternoon.</p><h3>Next devlog</h3><p>Verify cross-machine online matches and wrap the final build.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: End-to-End Online Multiplayer Verification & Ship",
+          "date": "2026-01-23",
+          "displayDate": "January 23, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Ran final cross-network playtests on January 23 to confirm online Lobby discovery, Relay handshakes, turn swaps, win lines, and multi-round rematches all hold up over real internet latency.</p><h3>What changed</h3><ul><li>Tested real remote Host + Client sessions end-to-end and fixed remaining transport/lobby edge cases (\"multiplayer working\").</li><li>Verified score syncing, rematch resets, and clean UI transitions across consecutive matches.</li><li>Packaged the finished learning build for portfolio showcase.</li></ul><h3>Problems I hit</h3><p>Real-world latency made rapid double-clicks on an empty square possible before the server RPC round-trip returned; guarding duplicate clicks locally while keeping server validation authoritative kept responsiveness sharp and bug-free.</p><h3>What I learned</h3><p>This 11-commit project unlocked online networking for me — every pattern I learned here (server authority, NetworkVariables, RPCs, Relay) fed directly into my bigger co-op Unity games later in 2026!</p><h3>Next devlog</h3><p>Multiplayer Tic-Tac-Toe complete and verified online!</p>"
         }
       ]
     }
