@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:12:15.839Z",
+  "updatedAt": "2026-12-14T01:12:16.779Z",
   "categories": [
     {
       "id": "devlog",
@@ -44,6 +44,99 @@
     }
   ],
   "articles": [
+    {
+      "slug": "knights-forever",
+      "title": "Knights Forever — Devlogs",
+      "excerpt": "Building a 2D action-adventure knight prototype in Unity (22 commits & 2 merged PRs) — fluid animation trees, DOTween health juice, melee combat, collectibles, and a 5-potion buff system.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-10-11",
+      "displayDate": "Oct 11, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": null,
+      "tags": [
+        "Devlog",
+        "Unity",
+        "2D Action",
+        "DOTween",
+        "RPG"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Project Setup & 2D Knight Movement",
+          "date": "2026-10-08",
+          "displayDate": "October 8, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off <em>Knights Forever</em> on October 8 with a disciplined branch-based Unity workflow, starting with the 2D scene foundation and crisp knight movement in <code>PlayerController.cs</code>.</p><h3>What changed</h3><ul><li>Initialized the Unity 2D repository and scene baseline (including the starter <code>Welcome2DScript.cs</code> setup).</li><li>Cut the <code>player</code> feature branch to build character systems cleanly in isolation.</li><li>Implemented responsive movement physics and facing control inside <code>PlayerController.cs</code>.</li></ul><h3>Problems I hit</h3><p>Tuning acceleration and stopping friction so a heavy armored knight still feels agile took a few rapid Inspector passes.</p><h3>What I learned</h3><p>Using dedicated feature branches (<code>player</code>, <code>collectibles</code>) right from day one makes refactoring Unity systems much less stressful.</p><h3>Next devlog</h3><p>Wire up the knight's Animator and animation trees.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Animation Trees & Knight Combat States",
+          "date": "2026-10-08",
+          "displayDate": "October 8, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Layered full sprite animations and Animator Blend Trees onto <code>PlayerController.cs</code> so running, idling, and directional transitions feel fluid instead of rigid.</p><h3>What changed</h3><ul><li>Configured Unity Animator states and Blend Trees for smooth movement transitions.</li><li>Connected movement speed and directional parameters directly from <code>PlayerController.cs</code>.</li><li>Cleaned up transition exit times so switching directions mid-stride reacts instantaneously.</li></ul><h3>Problems I hit</h3><p>Blend Tree thresholds briefly stalled on diagonal idle states until last-facing direction vectors were cached cleanly before velocity hit zero.</p><h3>What I learned</h3><p>Clean animation trees set up early make dropping in hurt frames and attack swings later almost plug-and-play.</p><h3>Next devlog</h3><p>Build the player health bar, import DOTween, and add punchy damage animations.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Health System, DOTween Juice & Hurt Feedback",
+          "date": "2026-10-08",
+          "displayDate": "October 8, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Built the core player health system, imported the DOTween package, and wired up animated health bar reactions alongside the knight's hurt animation.</p><h3>What changed</h3><ul><li>Implemented health tracking, damage intake, and hurt state hooks inside <code>PlayerHealth.cs</code>.</li><li>Created <code>HealthBar.cs</code> and imported DOTween to drive smooth bar fills, punch scales, and shake reactions on health pickups and hits.</li><li>Connected damage triggers to play the knight's hurt animation cleanly without locking movement permanently.</li></ul><h3>Problems I hit</h3><p>Taking rapid hits stacked multiple DOTween punch tweens on the health bar, slowly drifting its scale out of alignment until I added <code>DOComplete()</code> before starting each new hit tween.</p><h3>What I learned</h3><p>Five lines of DOTween on UI elements like <code>HealthBar.cs</code> give a prototype immediate studio-grade tactility.</p><h3>Next devlog</h3><p>Polish the test scene and merge PR #1 (<code>player</code>) cleanly into main.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Merging the Player Branch (PR #1) & Scene Setup",
+          "date": "2026-10-08",
+          "displayDate": "October 8, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up Day 1 by reviewing the entire player controller, animation tree, and DOTween health bar stack, merging <strong>PR #1 (player)</strong> into main, and tidying up the playground scene.</p><h3>What changed</h3><ul><li>Verified end-to-end movement, animation states, hurt reactions, and health bar tweening across repeated test runs.</li><li>Merged <strong>PR #1 from Ali-Yousaf/player</strong> locking in the complete knight character foundation.</li><li>Applied minor scene layout updates to prepare open room for testing items, combat, and potions.</li></ul><h3>Problems I hit</h3><p>Minor prefab override drift between the scene instance and the player prefab needed to be applied cleanly before merging so future branches inherit identical defaults.</p><h3>What I learned</h3><p>Merging small, verified milestones like the player foundation keeps Unity scenes clean and prevents painful YAML merge conflicts.</p><h3>Next devlog</h3><p>Start the collectibles system, beginning with pickupable coins.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: First Collectible — Coins & Pickup Architecture",
+          "date": "2026-10-09",
+          "displayDate": "October 9, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>On October 9 I kicked off the collectibles pillar by building a reusable pickup base class and implementing the game's first collectible: shiny gold coins.</p><h3>What changed</h3><ul><li>Created the shared <code>PickupItem.cs</code> base script handling trigger detection, collection audio/visual cues, and clean destruction.</li><li>Implemented <code>CoinItem.cs</code> extending the pickup flow for currency rewards.</li><li>Verified collision layers so only the player triggers pickups and items never interfere with combat hitboxes.</li></ul><h3>Problems I hit</h3><p>Trigger colliders on coins initially interacted with the player's attack zone; assigning collectibles to a dedicated layer kept trigger filtering crystal clear.</p><h3>What I learned</h3><p>A lightweight <code>PickupItem.cs</code> base class turns adding five different potion types later into a breeze.</p><h3>Next devlog</h3><p>Lay out the broader collectibles hierarchy and build <code>PlayerAttack.cs</code>.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Modular Collectibles Layout & PlayerAttack",
+          "date": "2026-10-11",
+          "displayDate": "October 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Opened October 11 on the <code>collectibles</code> branch by structuring the full collectible inheritance layout and implementing the knight's melee attack system in <code>PlayerAttack.cs</code>.</p><h3>What changed</h3><ul><li>Structured the collectibles hierarchy around <code>PickupItem.cs</code> so coins and timed potions share unified pickup behavior.</li><li>Implemented melee swing input, cooldown windows, and attack animation hooks in <code>PlayerAttack.cs</code>.</li><li>Updated scene prefabs and hit-layer configurations to test melee damage scaling cleanly.</li></ul><h3>Problems I hit</h3><p>Triggering an attack while taking damage briefly caused the attack animation and hurt animation to contend in the Animator; giving hurt priority while resetting attack flags cleaned it up.</p><h3>What I learned</h3><p>Keeping attack logic cleanly separated in <code>PlayerAttack.cs</code> makes adding Strength Potion damage multipliers dead simple.</p><h3>Next devlog</h3><p>Start crafting gameplay-changing potions, beginning with Shield and Speed potions.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Shield & Speed Potions",
+          "date": "2026-10-11",
+          "displayDate": "October 11, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Implemented the first two active combat potions — Shield and Speed — letting the knight soak incoming damage or zip across the arena on demand.</p><h3>What changed</h3><ul><li>Built <code>ShieldPotionItem.cs</code> to grant temporary damage mitigation upon pickup.</li><li>Built <code>SpeedPotionItem.cs</code> to temporarily boost movement speed inside <code>PlayerController.cs</code>.</li><li>Tested stacking pickups to make sure speed multipliers never drifted permanently away from base knight speed.</li></ul><h3>Problems I hit</h3><p>Picking up a second Speed Potion while the first was still active originally multiplied the already-boosted speed instead of refreshing the timer — a classic buff bug!</p><h3>What I learned</h3><p>Buffs should always calculate off a clean base stat and refresh duration cleanly rather than stacking raw multipliers blindly.</p><h3>Next devlog</h3><p>Complete the 5-potion alchemy roster with Health, Strength, and Invisibility potions.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Expanding the Potion Roster — Health, Strength & Invisibility",
+          "date": "2026-10-11",
+          "displayDate": "October 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Filled out the knight's full alchemy lineup by adding three more distinct potion pickups: instant healing, raw attack boosts, and stealth invisibility.</p><h3>What changed</h3><ul><li>Added <code>HealthPotionItem.cs</code> wired directly into <code>PlayerHealth.cs</code> and DOTween heal juice on <code>HealthBar.cs</code>.</li><li>Added <code>StrengthPotionItem.cs</code> to amplify melee damage output inside <code>PlayerAttack.cs</code>.</li><li>Added <code>InvisPotionItem.cs</code> to apply temporary stealth visual/detection states.</li></ul><h3>Problems I hit</h3><p>As five separate potion scripts each tried to manage their own coroutines and timers on destroyed pickup objects, coroutines died the instant the pickup GameObject was destroyed!</p><h3>What I learned</h3><p>Pickup objects should be pure triggers — never host timed buff coroutines on an object that destroys itself on collection.</p><h3>Next devlog</h3><p>Refactor all five potions onto a centralized <code>PlayerPotionManager.cs</code> and merge PR #2.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Centralizing PlayerPotionManager & Merging PR #2",
+          "date": "2026-10-11",
+          "displayDate": "October 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Executed a clean architectural refactor to solve pickup coroutine lifecycles: moved all timed buff tracking onto <code>PlayerPotionManager.cs</code> attached directly to the knight, then merged <strong>PR #2 (collectibles)</strong>.</p><h3>What changed</h3><ul><li>Created <code>PlayerPotionManager.cs</code> on the player GameObject to own active timers, refreshes, and clean teardown for Shield, Speed, Strength, Health, and Invisibility potions.</li><li>Rewired all five potion scripts (<code>ShieldPotionItem.cs</code>, <code>SpeedPotionItem.cs</code>, <code>StrengthPotionItem.cs</code>, <code>HealthPotionItem.cs</code>, <code>InvisPotionItem.cs</code>) to simply delegate effect activation to <code>PlayerPotionManager.cs</code>.</li><li>Refactored <code>PlayerAttack.cs</code>, applied scene updates, and merged <strong>PR #2 from Ali-Yousaf/collectibles</strong> into main.</li></ul><h3>Problems I hit</h3><p>Ensuring overlapping timers (like Speed + Strength + Invisibility active simultaneously) all expired independently required tracking individual coroutines/timers per buff type inside <code>PlayerPotionManager.cs</code>.</p><h3>What I learned</h3><p>Centralizing status effects on the player entity is one of the cleanest patterns in Unity RPG dev — pickups stay dumb and lightweight, while timers survive reliably forever.</p><h3>Next devlog</h3><p>Core knight combat and potion architecture complete and merged cleanly!</p>"
+        }
+      ]
+    },
     {
       "slug": "unity-centralized-update-system",
       "title": "Stop Putting Update() on Everything",
