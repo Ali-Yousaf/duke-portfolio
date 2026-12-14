@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:09:44.990Z",
+  "updatedAt": "2026-12-14T01:12:14.386Z",
   "categories": [
     {
       "id": "devlog",
@@ -251,6 +251,99 @@
           "displayDate": "August 26, 2026",
           "readTime": "3 min read",
           "html": "<h3>What I worked on</h3><p>This update focused on improving input management and continuing work on the multiplayer gun system. I added a centralized keybind manager so gameplay scripts no longer need to rely on hardcoded keys.</p><h3>What changed</h3><ul><li>Added KeyBindsManager.cs to store and manage the game's keybinds from a single place.</li><li>Added getter and setter methods for gameplay actions such as interact, drop item, sprint, RV controls, and item usage.</li><li>Added support for mouse buttons as keybinds, including left click through KeyCode.Mouse0.</li><li>Updated item interaction code to use the KeyBindsManager instead of hardcoded Q and mouse button inputs.</li><li>Added GunSystem.cs for handling the core weapon functionality.</li><li>Started integrating the gun system with Unity Netcode so weapon actions can work correctly in multiplayer.</li></ul><h3>What I learned</h3><p>Centralizing keybinds makes input changes much easier and prevents gameplay scripts from becoming filled with hardcoded keys. I also got a better understanding of how important it is to separate local input from networked gameplay logic when working with multiplayer weapons.</p><h3>Next devlog</h3><p>More multiplayer systems, more weapons RAHHHHHHH.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "didzis-game-jam-1",
+      "title": "Gravity Falls (Didzis Game Jam) — Devlogs",
+      "excerpt": "5-day Unity jam sprint (25 commits) building Gravity Falls — a gravity-flipping puzzle platformer with interactive doors, custom tilesets, portals, collectible stars, and a bonus endless mode.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-07-31",
+      "displayDate": "Jul 31, 2026",
+      "author": "Duke",
+      "featured": true,
+      "coverImage": "assets/icons/gravityfalls.png",
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Game Jam",
+        "2D Platformer",
+        "Gravity"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Jam Kickoff & Gravity-Flip Platformer Vision",
+          "date": "2026-07-27",
+          "displayDate": "July 27, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Started Didzis Game Jam #1 on July 27 with a clean, single-hook puzzle-platformer idea: instead of traditional jumping, the player flips gravity to fall between ceilings, floors, buttons, and hazards.</p><h3>What changed</h3><ul><li>Initialized the Unity 2D project structure, physics layers, and core game loop container in <code>GameManager.cs</code>.</li><li>Created a crisp stylized backdrop using <code>GradientBackgroundShader.shader</code> so silhouettes and platforms pop instantly.</li><li>Scoped the jam tightly around handcrafted puzzle rooms plus an arcade endless twist if time allowed.</li></ul><h3>Problems I hit</h3><p>Keeping physics crisp on a gravity-flipper means preventing mid-air flip spam from turning puzzles into flying — planning grounded checks upfront avoided major design rewrites.</p><h3>What I learned</h3><p>A single strong verb like gravity-flipping gives you an entire jam's worth of puzzle mechanics without bloating controls.</p><h3>Next devlog</h3><p>Implement <code>GravityController.cs</code> and make flipping feel weighty and responsive.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Building & Fixing GravityController.cs",
+          "date": "2026-07-28",
+          "displayDate": "July 28, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Spent the first half of Day 2 writing and tuning <code>GravityController.cs</code> — inverting Rigidbody2D gravity scale, flipping character orientation cleanly, and locking down edge cases when players slam into ceilings.</p><h3>What changed</h3><ul><li>Implemented core gravity inversion and ground/ceiling detection inside <code>GravityController.cs</code>.</li><li>Fixed orientation flip glitches and coyote/contact timing bugs in a follow-up patch commit.</li><li>Tuned fall acceleration so switching gravity feels snappy instead of sluggish.</li></ul><h3>Problems I hit</h3><p>The initial ground check only looked downward along world <code>Vector2.down</code>, which broke the moment gravity inverted; switching checks to align dynamically with current gravity direction solved it cleanly.</p><h3>What I learned</h3><p>Any mechanic that inverts world physics needs direction-relative raycasts everywhere — hardcoded down vectors will haunt you immediately.</p><h3>Next devlog</h3><p>Make levels dangerous with tile hazard deaths and wire up sound effects.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Tile Hazard Deaths & AudioManager",
+          "date": "2026-07-28",
+          "displayDate": "July 28, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>With movement feeling dialed in, I wired up instant hazard detection on spike/danger tilemaps and dropped in a centralized <code>AudioManager.cs</code> so flips, impacts, and restarts all carry real audio feedback.</p><h3>What changed</h3><ul><li>Built <code>DeathFromTiles.cs</code> to detect fatal Tilemap contacts and trigger clean fail/respawn handling through <code>GameManager.cs</code>.</li><li>Added <code>AudioManager.cs</code> to manage gravity-flip SFX, button clicks, death sounds, and background music cleanly.</li><li>Ran a quick tuning pass (\"wewewewe:\") adjusting respawn snappy-ness so dying never breaks rhythm.</li></ul><h3>Problems I hit</h3><p>Triggering a tilemap death on the exact physics frame as a gravity flip occasionally played the death sound twice before reload locked input.</p><h3>What I learned</h3><p>Fast respawns are non-negotiable in precision gravity games — guarding death state with a single boolean stops double triggers and keeps retries instant.</p><h3>Next devlog</h3><p>Add smooth screen fades, a level loader, and juicy camera effects.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Screen Fades, LevelLoader & Camera Juice",
+          "date": "2026-07-29",
+          "displayDate": "July 29, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Day 3 kicked off with presentation polish: smooth screen-fade transitions between scenes, a dedicated <code>LevelLoader.cs</code>, level finish gates, and reactive camera shakes on every heavy gravity slam.</p><h3>What changed</h3><ul><li>Implemented fade-in/fade-out transitions and async scene routing in <code>LevelLoader.cs</code> and <code>Finish.cs</code>.</li><li>Built <code>CameraEffects.cs</code> to add subtle impact shake and framing motion when flipping gravity or hitting hazards.</li><li>Wired smooth scene transition timing so retries and next-level loads feel effortless.</li></ul><h3>Problems I hit</h3><p>Loading the next scene immediately on trigger overlap cut off the finish sound effect; delaying load behind the screen fade solved both visual polish and audio cutoff.</p><h3>What I learned</h3><p>Building <code>LevelLoader.cs</code> and <code>CameraEffects.cs</code> mid-jam makes every new level you design afterward automatically feel twice as polished.</p><h3>Next devlog</h3><p>Introduce puzzle mechanics: pressure buttons, animated doors, and particle feedback.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Interactive Doors, Pressure Buttons & Particles",
+          "date": "2026-07-29",
+          "displayDate": "July 29, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Turned the platformer into a true puzzle game by adding ceiling- and floor-mounted pressure buttons that animate locked doors open with crisp particle bursts.</p><h3>What changed</h3><ul><li>Built <code>DoorButton.cs</code> to detect player triggers, play activation particles, and signal linked barriers.</li><li>Implemented <code>DoorOpen.cs</code> with dedicated door-opening animations and collider deactivation timing.</li><li>Layered activation sound effects and particle bursts so the player gets instant visual confirmation across the room.</li></ul><h3>Problems I hit</h3><p>Door colliders stayed active for half a second too long during the open animation, clipping fast-moving players who rushed straight through after pressing a button.</p><h3>What I learned</h3><p>In fast-paced platformers, erring generously on disabling door colliders early feels responsive and fair.</p><h3>Next devlog</h3><p>Add collectible stars for optional challenge and craft a custom tileset.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Collectible Stars & Custom Tileset",
+          "date": "2026-07-29",
+          "displayDate": "July 29, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Finished Day 3 by giving players an optional mastery goal in every room — floating collectible stars — and swapping placeholder blocks for a cohesive custom tileset.</p><h3>What changed</h3><ul><li>Implemented collectible tracking across <code>CollectibleStar.cs</code>, <code>StarsManager.cs</code>, and bobbing idle motion in <code>FloatAnimation.cs</code>.</li><li>Designed and sliced a custom tileset so walls, floors, ceilings, and hazard tiles read clearly at a glance.</li><li>Wired star counters into level persistence so players can chase 100% completion.</li></ul><h3>Problems I hit</h3><p>Standard Unity tile slicing initially left thin sub-pixel seams between adjacent tiles until I adjusted pixel-per-unit padding and sprite compression settings.</p><h3>What I learned</h3><p>Optional collectibles positioned in risky gravity-flip arcs naturally create two difficulty tiers inside the exact same level layout.</p><h3>Next devlog</h3><p>Design three full puzzle levels, build the settings panel, and finish the main menu.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Three Handcrafted Levels, Settings & Main Menu",
+          "date": "2026-07-30",
+          "displayDate": "July 30, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Day 4 was all about content and presentation: built three full puzzle stages, added player settings and menu navigation, and gave UI labels playful motion.</p><h3>What changed</h3><ul><li>Designed and playtested 3 handcrafted puzzle levels ramping up button, door, and spike-corridor challenges.</li><li>Built <code>MenuManager.cs</code> with level selection, audio/player settings, and bouncy typography via <code>UITextBounce.cs</code>.</li><li>Added extra tile variety and fixed level geometry snags caught during full playthroughs.</li></ul><h3>Problems I hit</h3><p>Level 2 had a blind gravity-flip drop where spikes sat right outside the camera view; nudging the tile layout and adding visual lead-in stars made the drop fair and readable.</p><h3>What I learned</h3><p>Playing your own levels cold after a short break immediately exposes blind jumps that felt obvious while editing the tilemap.</p><h3>Next devlog</h3><p>Add teleporting portals and build a surprise Endless Mode before the jam deadline.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: PortalController & Endless Gravity Mode",
+          "date": "2026-07-30",
+          "displayDate": "July 30, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>With the campaign levels solid, I added two huge replayability hooks on July 30: momentum-preserving portals via <code>PortalController.cs</code> and a full horizontal-scrolling Endless Mode combining gravity-flipping with pipe dodging and star pickups.</p><h3>What changed</h3><ul><li>Built <code>PortalController.cs</code> to warp the player cleanly between paired portal anchors without infinite teleport loops.</li><li>Created Endless Mode from scratch using <code>CameraFollowX.cs</code>, <code>BorderFollowX.cs</code>, <code>PipeSpawner.cs</code>, <code>StarSpawner.cs</code>, and cleanup in <code>DestroyPipe.cs</code>.</li><li>Wired Endless Mode directly into <code>MenuManager.cs</code> alongside the main puzzle levels.</li></ul><h3>Problems I hit</h3><p>Paired portals initially ping-ponged the player back and forth on entry until I added a brief exit cooldown flag inside <code>PortalController.cs</code>.</p><h3>What I learned</h3><p>Reusing your core movement script (<code>GravityController.cs</code>) inside a side-scrolling Endless Mode gives jam judges huge replay value in just a few focused scripts.</p><h3>Next devlog</h3><p>Final bug sweep, WebGL export checks, and shipping Gravity Falls.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Finalization & Shipping Gravity Falls",
+          "date": "2026-07-31",
+          "displayDate": "July 31, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Closed out Didzis Game Jam #1 on July 31 with a full end-to-end QA pass across all campaign levels, portals, settings persistence, and Endless Mode before packaging and shipping the final build.</p><h3>What changed</h3><ul><li>Completed final level collision checks, star counter resets, and audio mix balancing across menus and gameplay.</li><li>Verified Endless Mode pipe cleanup in <code>DestroyPipe.cs</code> so extended runs never leak off-screen GameObjects.</li><li>Tagged and shipped the finalized build (\"game is finalized and shipped\") for itch.io and WebGL play.</li></ul><h3>Problems I hit</h3><p>WebGL audio autoplay restrictions muted menu music until first user click, which required verifying that <code>AudioManager.cs</code> gracefully resumed on menu interaction.</p><h3>What I learned</h3><p>Shipping 25 tight commits across 5 days proved how much polish you can pack into a solo jam entry when core mechanics lock in by Day 2.</p><h3>Next devlog</h3><p>Gravity Falls is live — play it directly inside the 3D World or on itch.io!</p>"
         }
       ]
     },
