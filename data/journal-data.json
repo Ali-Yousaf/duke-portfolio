@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:16:23.938Z",
+  "updatedAt": "2026-12-14T01:18:45.326Z",
   "categories": [
     {
       "id": "devlog",
@@ -1007,6 +1007,99 @@
       ]
     },
     {
+      "slug": "cpp-arcade-sprint",
+      "title": "C++ & Raylib Arcade Sprint (Pong, Snake, Game of Life & Tetris) — Devlogs",
+      "excerpt": "One week of pure C++ and Raylib fundamentals (16 commits, Jun 15–22, 2026) — building Ping Pong, stutter-free Snake, Conway's Game of Life, and modular OOP Tetris from scratch without a game engine.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-06-22",
+      "displayDate": "Jun 22, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": null,
+      "tags": [
+        "C++",
+        "Raylib",
+        "Game Loop",
+        "Arcade",
+        "Data Structures"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Ping Pong in Raylib — Kickoff, Paddle Physics & Ball Bounce",
+          "date": "2026-06-15",
+          "displayDate": "June 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Stepped away from Unity for a focused week of bare-metal C++ game programming using <strong>Raylib</strong>! Started on June 15 with the ultimate engine-free warm-up: <em>Ping Pong</em> inside <code>main.cpp</code>.</p><h3>What changed</h3><ul><li>Initialized the Raylib window, target 60 FPS loop, and custom drawing pipeline in <code>ping-pong-cpp/main.cpp</code>.</li><li>Built ball movement, wall reflection math, and responsive player paddle clamping within screen bounds.</li><li>Implemented circle-vs-rectangle collision checks so ball rebounds feel crisp off both paddle faces.</li></ul><h3>Problems I hit</h3><p>When the ball grazed the top or bottom edge of a paddle, reversing X velocity repeatedly trapped it vibrating inside the paddle until collision position clamping nudged the ball cleanly outside the edge.</p><h3>What I learned</h3><p>Writing your own <code>while (!WindowShouldClose())</code> loop in C++ gives you total clarity over update order, draw order, and collision resolution.</p><h3>Next devlog</h3><p>Add CPU paddle tracking, live scoreboards, and wrap up Ping Pong.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Ping Pong — CPU Opponent, Scoring & Wrapping Day 1",
+          "date": "2026-06-15",
+          "displayDate": "June 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Finished <code>ping-pong-cpp</code> on Day 1 by wiring up a fair CPU opponent paddle, score tracking on both ends of the court, serve resets, and a clean README.</p><h3>What changed</h3><ul><li>Added CPU paddle tracking that follows the ball's Y coordinate at a capped speed so skilled shots can still beat it.</li><li>Built left/right goal detection, randomized serve direction resets, and crisp HUD score drawing.</li><li>Documented the build in <code>README.md</code> and shipped Day 1 cleanly.</li></ul><h3>Problems I hit</h3><p>Giving the CPU paddle instantaneous speed made it literally unbeatable — matching its max speed closely to player paddle speed immediately created fun rallies.</p><h3>What I learned</h3><p>Shipping a complete C++ game in one afternoon builds serious momentum for bigger grid-based challenges.</p><h3>Next devlog</h3><p>Day 2: build classic Snake in Raylib with grid movement and growing tails.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Snake in Raylib — Grid Coordinates & Core Movement",
+          "date": "2026-06-16",
+          "displayDate": "June 16, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Moved straight into <code>snake-game-cpp</code> on June 16 — shifting from continuous pixel motion in Pong to discrete grid-cell simulation with a double-ended queue (<code>std::deque</code>) representing the snake's body.</p><h3>What changed</h3><ul><li>Set up a clean tile grid coordinate system and retro visual styling in <code>snake-game-cpp/main.cpp</code>.</li><li>Built discrete step movement advancing the snake head along its directional vector while popping the tail cell.</li><li>Blocked illegal 180-degree instant reversals so pressing left while moving right doesn't cause accidental self-collision.</li></ul><h3>Problems I hit</h3><p>Tapping two directional keys quickly inside a single movement tick still let the snake fold back onto its own neck until input changes locked cleanly per simulation step.</p><h3>What I learned</h3><p><code>std::deque</code> is practically tailor-made for Snake: pushing a new head onto the front and popping the tail off the back is O(1) and super clean.</p><h3>Next devlog</h3><p>Implement food pickups, tail growth, collision resets, and live scoring.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Snake — Tail Growth, Food Spawning & Live Scoring",
+          "date": "2026-06-16",
+          "displayDate": "June 16, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Hooked up the full Snake loop later on June 16 (\"smake growing and score working\"): randomized food placement that avoids the snake's body, tail segment growth, wall/self collision detection, and live HUD scoring.</p><h3>What changed</h3><ul><li>Added randomized grid food spawning with occupancy checks so apples never appear directly on top of a snake segment.</li><li>Wired eating detection to skip tail popping on the next move tick, smoothly growing the snake and incrementing score.</li><li>Added wall-bound and self-body collision checks with instant restart flow.</li></ul><h3>Problems I hit</h3><p>Comparing <code>Vector2</code> grid cells directly without a helper equality check made body-overlap checks verbose; writing a crisp grid-cell match helper cleaned up both food spawning and self-collision.</p><h3>What I learned</h3><p>Keeping gameplay rules strictly in integer grid space and converting to pixels only inside <code>Draw()</code> eliminates rounding drift completely.</p><h3>Next devlog</h3><p>Diagnose and eliminate visual stuttering in the Snake tick loop.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Snake — Hunting Down Frame-Rate Stuttering",
+          "date": "2026-06-16",
+          "displayDate": "June 16, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>During playtesting on June 16 I noticed subtle uneven pacing as the snake moved across the board — so I dedicated a focused commit (<code>0a14a4d</code>, \"fixed stuttering\") to tightening the Raylib timing loop.</p><h3>What changed</h3><ul><li>Audited delta-time / elapsed-time interval checks controlling discrete snake steps inside <code>main.cpp</code>.</li><li>Fixed timing jitter so every movement interval fires on an exact steady rhythm regardless of frame fluctuation.</li><li>Verified consistent input responsiveness right on tick boundaries.</li></ul><h3>Problems I hit</h3><p>Resetting the movement timer bluntly to <code>GetTime()</code> instead of accounting properly for elapsed tick drift caused subtle uneven pauses between consecutive grid hops.</p><h3>What I learned</h3><p>Understanding fixed-step timing vs render framerate in raw C++ immediately makes you a better Unity developer too (it's the exact philosophy behind <code>FixedUpdate</code>!).</p><h3>Next devlog</h3><p>Apply a final polish pass to Snake, then jump into cellular automata with Conway's Game of Life.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Snake Final Polish & Kicking Off Conway's Game of Life",
+          "date": "2026-06-17",
+          "displayDate": "June 17, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up <code>snake-game-cpp</code> on June 17 with a clean polish commit (visual framing, crisp UX, updated README), then immediately spun up repo #3 of the sprint: <code>game-of-life-cpp</code>.</p><h3>What changed</h3><ul><li>Applied final visual and gameplay polish to <code>snake-game-cpp</code> (6 commits total).</li><li>Initialized <code>game-of-life-cpp</code> and broke away from single-file <code>main.cpp</code> sketches by splitting headers and implementations cleanly across multiple C++ translation units.</li><li>Mapped out interactive cell toggling, pause/play stepping, and toroidal neighbor wrapping.</li></ul><h3>Problems I hit</h3><p>Moving from single-file Raylib demos to multi-file C++ headers required keeping include guards and build configurations tidy from commit #1.</p><h3>What I learned</h3><p>Knowing when to graduate from a single <code>main.cpp</code> to proper <code>.hpp</code>/<code>.cpp</code> class separation keeps growing C++ projects effortless to read.</p><h3>Next devlog</h3><p>Build Conway's Game of Life cleanly across <code>Grid</code> and <code>Simulation</code> classes.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Conway's Game of Life — Separating Grid & Cellular Simulation",
+          "date": "2026-06-18",
+          "displayDate": "June 18, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Completed <code>game-of-life-cpp</code> on June 18 with clean OOP separation: a pure 2D cell buffer in <code>grid.hpp/cpp</code> and Conway's cellular rules running double-buffered updates inside <code>simulation.hpp/cpp</code>.</p><h3>What changed</h3><ul><li>Implemented 2D cell storage, bounds validation, randomized seeding, and crisp grid rendering in <code>grid.hpp</code> and <code>grid.cpp</code>.</li><li>Built 8-neighbor counting (with modulo edge wrapping) and generation stepping inside <code>simulation.hpp</code> and <code>simulation.cpp</code>.</li><li>Wired live mouse cell painting, play/pause toggling, speed controls, and clear/random resets inside <code>main.cpp</code>.</li></ul><h3>Problems I hit</h3><p>Updating cells in-place on a single grid corrupted neighbor counts for adjacent cells on the exact same generation — maintaining a separate <code>tempGrid</code> buffer and swapping cleanly at the end of each step solved it properly!</p><h3>What I learned</h3><p>Double-buffering simulation state (<code>grid</code> + <code>tempGrid</code>) is one of the cleanest classic patterns in computer science and game physics.</p><h3>Next devlog</h3><p>Tackle the biggest boss of the C++ Raylib sprint: full OOP Tetris across 12 source files.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Tetris in Raylib — Grid Architecture, Colors & Cell Positions",
+          "date": "2026-06-22",
+          "displayDate": "June 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Capped the C++ arcade sprint on June 22 by building <strong>Tetris</strong> in Raylib — cleanly modularized across 12 C++ headers and implementation files instead of one monolithic loop.</p><h3>What changed</h3><ul><li>Built the 20×10 playfield matrix, row-clear logic, and cell drawing in <code>grid.h</code> and <code>grid.cpp</code>.</li><li>Defined a dedicated palette helper in <code>colors.h</code> and <code>colors.cpp</code> mapping numeric cell IDs cleanly to vibrant tetromino colors.</li><li>Created a lightweight <code>Position</code> coordinate struct across <code>position.h</code> and <code>position.cpp</code> for clean row/column offsets.</li></ul><h3>Problems I hit</h3><p>Keeping cell padding consistent between the 20×10 board and surrounding UI margins required defining shared cell-size constants cleanly inside <code>Grid</code>.</p><h3>What I learned</h3><p>Representing the entire Tetris board as simple integer IDs (<code>0</code> = empty, <code>1..7</code> = tetromino colors) turns rendering and full-row detection into tiny, ultra-fast loops.</p><h3>Next devlog</h3><p>Implement all 7 classic tetrominoes, rotation states, and core game loop orchestration.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Tetris — Tetromino Rotation, Block Inheritance & Game Loop",
+          "date": "2026-06-22",
+          "displayDate": "June 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Brought <code>tetris-cpp</code> to life on June 22 with full C++ inheritance for all seven classic tetrominoes (I, J, L, O, S, T, Z), rotation state maps, collision bounds, and central orchestration in <code>game.h/cpp</code>.</p><h3>What changed</h3><ul><li>Created the polymorphic base class in <code>block.h</code> and <code>block.cpp</code> storing rotation states, row/column offsets, movement helpers, and clockwise/undo rotation.</li><li>Defined all seven classic pieces cleanly in <code>blocks.cpp</code> inheriting directly from <code>Block</code>.</li><li>Wired piece spawning, movement validation, locking, and rendering inside <code>game.h</code>, <code>game.cpp</code>, and <code>main.cpp</code>.</li></ul><h3>Problems I hit</h3><p>Rotating a long I-piece or L-piece flush against the left/right board edges could clip outside column bounds; implementing instant rotation rollback when <code>IsBlockOutside()</code> or cell-overlap triggers kept rotations safe and crisp.</p><h3>What I learned</h3><p>Building four complete C++ Raylib games in 8 days (Pong → Snake → Game of Life → Tetris) sharpened my low-level C++, memory/header discipline, and game-loop intuition more than any textbook ever could.</p><h3>Next devlog</h3><p>C++ & Raylib Arcade Sprint complete — 4 games, 16 commits, zero engines!</p>"
+        }
+      ]
+    },
+    {
       "slug": "minimalist-game-jam",
       "title": "Minimalist Game Jam (Overdrive) — Devlogs",
       "excerpt": "Building Overdrive, a top-down minimalist survival shooter in Unity — 87 commits spanning enemy variety, shields, explosive bullets, tank bosses, unlock sequences, and a dark URP maze finale.",
@@ -1294,6 +1387,100 @@
       ]
     },
     {
+      "slug": "cpp-systems-and-ai-builds",
+      "title": "From SFML Match-3 & Chess to Rocket League Plugins & NEAT AI — Postmortems",
+      "excerpt": "Retrospective across my non-Unity game engineering projects (2024–2026) — C++ console games, Gem Odyssey (SFML), Chess (SFML), a native Rocket League ImGui plugin, and Python NEAT Flappy Bird AI.",
+      "category": "postmortem",
+      "categoryLabel": "Postmortem",
+      "date": "2026-02-06",
+      "displayDate": "Feb 6, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/flapbot.png",
+      "tags": [
+        "Postmortem",
+        "C++",
+        "SFML",
+        "ImGui",
+        "NEAT AI",
+        "Python"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Gem Odyssey (Semester 1) — Building an 8×8 Match-3 Engine in C++ & SFML",
+          "date": "2024-07-02",
+          "displayDate": "July 2, 2024",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Looking back at where my real graphical game programming began: <em>Gem Odyssey</em>, my first-semester C++ and <strong>SFML</strong> match-3 puzzle game shipped on July 2, 2024 inside <code>game.cpp</code>.</p><h3>What changed</h3><ul><li>Built a complete 8×8 puzzle grid supporting 6 distinct gem types, mouse-click adjacent swapping, and horizontal/vertical match-3 detection in <code>game.cpp</code>.</li><li>Implemented gravity refills so matched gaps collapse smoothly downward and fresh gems cascade in from the top.</li><li>Added a ticking countdown timer, score counter, and clean SFML menu navigation.</li></ul><h3>Problems I hit</h3><p>Detecting cascading chain reactions after gems dropped into newly cleared slots initially missed secondary matches until match evaluation ran in a clean settle loop until the board stabilized.</p><h3>What I learned</h3><p>Building your very first graphical game in raw C++ and SFML teaches you how sprites, textures, event polling, and grid algorithms actually work under the hood.</p><h3>Next devlog</h3><p>Break down Gem Odyssey's special destroyer gems, combo multipliers, and full documentation.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Gem Odyssey — Special Destroyer Gems, Combos & Technical Docs",
+          "date": "2024-07-02",
+          "displayDate": "July 2, 2024",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Didn't stop at basic 3-in-a-row matching — layered in special 4+ match destroyer mechanics, combo chains, and wrote full multi-section technical documentation in <code>README.md</code>.</p><h3>What changed</h3><ul><li>Implemented special gems formed by 4+ matches capable of blasting entire rows and columns as destroyer powerups.</li><li>Built a combo multiplier system rewarding cascading matches while racing against the countdown clock.</li><li>Authored a structured 10-section <code>README.md</code> covering compilation flags (<code>-lsfml-graphics -lsfml-window -lsfml-system</code>), architecture, and troubleshooting.</li></ul><h3>Problems I hit</h3><p>Triggering a row-destroyer gem that hit another special gem risked recursive clear bugs; marking pending clears cleanly in a pass array prevented double-counting and infinite loops.</p><h3>What I learned</h3><p>Documenting installation steps and code architecture right after finishing a semester project turns coursework into an actual portfolio piece.</p><h3>Next devlog</h3><p>Revisit the 3 pure C++ console games I built that exact same week.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Console C++ Classics — Guessing Game, Hangman & Tic-Tac-Toe",
+          "date": "2024-07-05",
+          "displayDate": "July 5, 2024",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Three days after uploading <em>Gem Odyssey</em>, I archived my earliest C++ terminal games together in the <code>Games</code> repository — pure standard-library logic without a single sprite or library.</p><h3>What changed</h3><ul><li>Published <code>Guessing Game.cpp</code> practicing random seeding, loop bounds, and hint logic.</li><li>Published <code>Hangman.cpp</code> practicing string state masking, guess history tracking, and ASCII life states.</li><li>Published two iterations of terminal Tic-Tac-Toe (<code>Tic Tac Toe.cpp</code> and <code>Tic Tac Toe 2.cpp</code>) refining win-condition checks and turn handling.</li></ul><h3>Problems I hit</h3><p>Handling invalid non-integer terminal inputs cleanly without trapping <code>std::cin</code> in an infinite error loop was a classic early C++ rite of passage.</p><h3>What I learned</h3><p>Comparing <code>Tic Tac Toe.cpp</code> from July 2024 against my networked Unity Relay Tic-Tac-Toe in January 2026 is a super motivating snapshot of growth.</p><h3>Next devlog</h3><p>Fast-forward a year to June 2025: merging my first outside contributor PR on Gem Odyssey.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Gem Odyssey — Merging an Open-Source Contributor Pull Request",
+          "date": "2025-06-10",
+          "displayDate": "June 10, 2025",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Nearly a full year after shipping <em>Gem Odyssey</em>, the repo received a real GitHub pull request (<strong>PR #1</strong> from <code>abdulahshoaib/documentation</code>) improving and refining the project documentation.</p><h3>What changed</h3><ul><li>Reviewed the incoming documentation fixes and formatting cleanup in <code>README.md</code>.</li><li>Merged <strong>PR #1</strong> cleanly into <code>Gem-Odyssey</code> main on June 10, 2025.</li><li>Verified build instructions and markdown links stayed accurate for Windows, macOS, and Linux SFML setups.</li></ul><h3>Problems I hit</h3><p>Realized how valuable clean repo structure and clear docs are when someone else clones your project a year later and wants to contribute.</p><h3>What I learned</h3><p>Good documentation invites collaboration — even on first-semester university projects.</p><h3>Next devlog</h3><p>Step up to Semester 2's biggest C++ + SFML challenge: building a complete Chess engine with legal move validation.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Chess in C++ & SFML — Board Representation & Legal Move Validation",
+          "date": "2026-01-23",
+          "displayDate": "January 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Published my Semester 2 end-of-term project on January 23, 2026: a fully playable graphical <strong>Chess</strong> game built in C++ and SFML across <code>chess.cpp</code> and <code>Umairproj.cpp</code>.</p><h3>What changed</h3><ul><li>Implemented full 8×8 board state, piece rendering, drag/click selection, and turn alternation in SFML.</li><li>Coded legal move validation for pawns, knights, bishops, rooks, queens, and kings — including ray-blocking checks so sliding pieces can't phase through other pieces.</li><li>Enforced check safety and end-of-game detection so players cannot leave their own king exposed.</li></ul><h3>Problems I hit</h3><p>Validating pins and check-escaping moves is deceptively tricky compared to basic piece vectors — simulating a candidate move on a temporary board state and verifying king safety afterward proved way cleaner than writing fragile special-case rules.</p><h3>What I learned</h3><p>Chess is an unbeatable exercise in state validation and edge-case thinking: if your move generator handles pins and checks cleanly, you can debug almost any tactical game system.</p><h3>Next devlog</h3><p>Jump into native C++ game modding: building a Rocket League AutoChat plugin with Dear ImGui and DirectX 11.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Rocket League AutoChat Plugin — Native C++ Modding & ImGui DX11 Setup",
+          "date": "2026-02-04",
+          "displayDate": "February 4, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Pivoted into real-time game modding on February 4, 2026 by starting <code>rocketleague-autochat-plugin</code> — a native C++ BakkesMod plugin with an in-game Dear ImGui overlay for customizable auto-chat triggers and live match telemetry.</p><h3>What changed</h3><ul><li>Set up the native C++ plugin harness across <code>AutoChat.h</code>, <code>AutoChat.cpp</code>, <code>pch.h/cpp</code>, <code>logging.h</code>, and <code>version.h</code>.</li><li>Integrated the complete Dear ImGui DirectX 11 + Win32 UI stack (<code>GuiBase.h/cpp</code>, <code>imgui_impl_dx11.cpp</code>, <code>imgui_impl_win32.cpp</code>, <code>imgui_stdlib.cpp</code>, custom widgets &amp; searchable combos).</li><li>Hooked Rocket League match events so chat automation responds cleanly without freezing the game thread.</li></ul><h3>Problems I hit</h3><p>Working inside a host game's live memory and DirectX 11 process means any null wrapper dereference crashes the entire game immediately — guarding every game-wrapper pointer before reading state became rule #1.</p><h3>What I learned</h3><p>Building a real ImGui + C++ plugin inside a AAA title gives you massive respect for defensive null-checking, ABI boundaries, and lightweight UI overlays.</p><h3>Next devlog</h3><p>Wire up live match statistics inside the AutoChat plugin.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Rocket League Plugin — Live Match Stats Tracking & Overlay Polish",
+          "date": "2026-02-06",
+          "displayDate": "February 6, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Across February 5–6 I extended <code>AutoChat.cpp</code> beyond simple macro triggers by hooking live Rocket League match statistics directly into the plugin's UI and chat formatting pipeline.</p><h3>What changed</h3><ul><li>Implemented live player/match stat extraction and verification inside <code>AutoChat.cpp</code> (\"stats working...\" on Feb 5).</li><li>Completed full stat integration and ImGui overlay configuration (\"stats added\" on Feb 6) inside <code>GuiBase.cpp</code>.</li><li>Added clean debug logging via <code>logging.h</code> to inspect live Rocket League hook events reliably during matches.</li></ul><h3>Problems I hit</h3><p>Match stats aren't always populated cleanly during freeplay, kickoffs, or post-match transitions — checking active match state before formatting stats prevented bogus zeroed outputs.</p><h3>What I learned</h3><p>Dear ImGui makes iterating on native C++ tools ridiculously fast — sliders, searchable combos, and live telemetry panels take minutes instead of hours.</p><h3>Next devlog</h3><p>Switch gears to Python and machine learning: rebuilding Flappy Bird to train an unbeatable AI with NEAT!</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: FlapBot AI — Rebuilding Flappy Bird in Pygame for Fast Simulation",
+          "date": "2026-02-06",
+          "displayDate": "February 6, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Later on February 6 I shifted to Python + <strong>Pygame</strong> to build <em>FlapBot</em> (<code>flappy-bird-AI/flappyBird.py</code>) — recreating Flappy Bird cleanly from scratch specifically so dozens of AI birds could fly simultaneously in one simulation loop.</p><h3>What changed</h3><ul><li>Built the complete Pygame game loop inside <code>flappyBird.py</code> with <code>Bird</code> physics (parabolic displacement, terminal velocity clamping, tilt rotation, and 3-frame wing flap animation).</li><li>Implemented scrolling base ground, randomized pipe gaps, and pixel-perfect sprite mask collisions.</li><li>Structured the loop to support tracking an entire population of simultaneous birds instead of a single human player.</li></ul><h3>Problems I hit</h3><p>Simple bounding-box collisions unfairly killed birds whose transparent sprite corners brushed a pipe edge; using Pygame pixel masks gave the neural network clean, honest collision signals.</p><h3>What I learned</h3><p>Writing an AI-ready game simulation means separating \"who decides to flap\" cleanly from bird physics — once <code>bird.jump()</code> is decoupled from keyboard input, plugging in neural networks is trivial.</p><h3>Next devlog</h3><p>Plug in the NEAT neuroevolution library and watch generations of birds learn to play Flappy Bird flawlessly.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: FlapBot AI — Training Unbeatable Birds with NEAT Neuroevolution",
+          "date": "2026-02-06",
+          "displayDate": "February 6, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Wired the <strong>NEAT</strong> (NeuroEvolution of Augmenting Topologies) Python library straight into <code>flappyBird.py</code>, fed each bird clean spatial inputs, sculpted a survival + pipe-clear fitness reward, and watched generation after generation evolve into an unbeatable Flappy Bird pilot!</p><h3>What changed</h3><ul><li>Connected <code>neat</code> genomes and feed-forward neural networks to every active <code>Bird</code> in each generation (<code>gen</code> counter displayed live on screen).</li><li>Fed each network three lean inputs — bird Y position, vertical distance to top pipe, and vertical distance to bottom pipe — outputting a single flap activation threshold.</li><li>Rewarded continuous survival every frame plus strong fitness bonuses per cleared pipe, with <code>pickle</code> support to save winning genomes.</li></ul><h3>Problems I hit</h3><p>Without punishing ceiling hugging or floor skimming, early generations evolved lazy \"stay near the top edge\" local optima; tightening bounds checks and pipe-pass fitness rewards quickly produced smooth center-gap fliers within just a handful of generations!</p><h3>What I learned</h3><p>Minimal, clean feature inputs beat noisy raw pixels every time for small games — watching NEAT converge from chaotic flapping in Gen 1 to effortless infinite flight by Gen 4 never gets old.</p><h3>Next devlog</h3><p>Postmortem complete — from 2024 C++ console apps and SFML Match-3 to 2026 ImGui modding, Raylib arcade games, and NEAT AI!</p>"
+        }
+      ]
+    },
+    {
       "slug": "tic-tac-toe-online",
       "title": "Multiplayer Tic-Tac-Toe (Netcode + Relay) — Devlogs",
       "excerpt": "Learning online multiplayer architecture in Unity across 11 commits — Netcode for GameObjects, Server/Client RPCs, synchronized turns, animated UI, rematches, and Unity Lobby + Relay.",
@@ -1383,6 +1570,99 @@
           "displayDate": "January 23, 2026",
           "readTime": "2 min read",
           "html": "<h3>What I worked on</h3><p>Ran final cross-network playtests on January 23 to confirm online Lobby discovery, Relay handshakes, turn swaps, win lines, and multi-round rematches all hold up over real internet latency.</p><h3>What changed</h3><ul><li>Tested real remote Host + Client sessions end-to-end and fixed remaining transport/lobby edge cases (\"multiplayer working\").</li><li>Verified score syncing, rematch resets, and clean UI transitions across consecutive matches.</li><li>Packaged the finished learning build for portfolio showcase.</li></ul><h3>Problems I hit</h3><p>Real-world latency made rapid double-clicks on an empty square possible before the server RPC round-trip returned; guarding duplicate clicks locally while keeping server validation authoritative kept responsiveness sharp and bug-free.</p><h3>What I learned</h3><p>This 11-commit project unlocked online networking for me — every pattern I learned here (server authority, NetworkVariables, RPCs, Relay) fed directly into my bigger co-op Unity games later in 2026!</p><h3>Next devlog</h3><p>Multiplayer Tic-Tac-Toe complete and verified online!</p>"
+        }
+      ]
+    },
+    {
+      "slug": "unity-2d-shader-pack",
+      "title": "Unity 2D Shader Pack (All-in-One Sprite & UI VFX) — Devlogs",
+      "excerpt": "Authoring a reusable Unity 2D VFX shader suite (Glow, Fade, Flash, Outline, Perlin Shake & MasterAllIn1) that works cleanly on both SpriteRenderer and UI Image with one script.",
+      "category": "shaders",
+      "categoryLabel": "Shaders",
+      "date": "2026-01-22",
+      "displayDate": "Jan 22, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": null,
+      "tags": [
+        "Shaders",
+        "Unity",
+        "HLSL",
+        "2D VFX",
+        "Tech Art"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Project Goal — One-Click 2D VFX for Sprites & UI Images",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off <code>unity-shader-package</code> on January 22 to solve a problem I kept hitting in every single 2D game jam: rebuilding hit-flashes, sprite outlines, glow pulses, and fades from scratch every weekend.</p><h3>What changed</h3><ul><li>Initialized the standalone Unity package structure with cleanly separated Shader, Material, and Script folders.</li><li>Scoped the first milestone around five foundational 2D effects (Glow, Fade, Flash, Outline, and procedural Shake) usable individually or combined inside one uber-shader.</li><li>Targeted drop-in compatibility for both world-space <code>SpriteRenderer</code> objects and Canvas <code>UI Image</code> components.</li></ul><h3>Problems I hit</h3><p>Deciding between authoring isolated per-effect shaders versus a combined master shader meant carefully balancing GPU branch cost against artist ergonomics — building both individual shaders and a unified <code>_MasterShader.shader</code> gave me the best of both worlds.</p><h3>What I learned</h3><p>Building reusable tech-art packages between game jams compounds across every single game you ship afterward.</p><h3>Next devlog</h3><p>Write the first standalone visual effect: adjustable sprite glow in <code>GlowShader.shader</code>.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Building GlowShader.shader — Color, Intensity & Blinking",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Authored <code>GlowShader.shader</code> to give pickups, powerups, and magical UI buttons an instant HDR-style bloom aura with customizable color, intensity, glow size, and optional blinking oscillation.</p><h3>What changed</h3><ul><li>Wrote the core fragment pass in <code>GlowShader.shader</code> sampling neighboring UV offsets around sprite alpha edges to build a smooth halo.</li><li>Exposed Inspector properties for Glow Color, Glow Intensity, Glow Size, and Blink Speed driven by shader <code>_Time</code>.</li><li>Verified clean alpha premultiplication so dark transparent borders never turn into muddy grey fringes.</li></ul><h3>Problems I hit</h3><p>Sprites tightly cropped to their texture bounds clipped the outer glow halo right at UV <code>0.0</code> and <code>1.0</code> — reminding users to keep a few transparent padding pixels around glowing sprites solved it cleanly.</p><h3>What I learned</h3><p>Sampling alpha gradients cleanly around sprite silhouettes delivers convincing 2D glow even without heavy full-screen post-processing bloom.</p><h3>Next devlog</h3><p>Implement smooth directional and timed fades in <code>FadeShader.shader</code>.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Building FadeShader.shader — Directional & Timed Alpha Fades",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Built <code>FadeShader.shader</code> so sprites and UI banners can cleanly fade in, fade out, or pulse continuously with tinted color control — zero tedious coroutine color-lerping required.</p><h3>What changed</h3><ul><li>Implemented customizable fade speed, fade tint color, and toggleable fade-in vs continuous fade-in/out modes inside <code>FadeShader.shader</code>.</li><li>Preserved original sprite vertex tint colors so Unity's built-in <code>SpriteRenderer.color</code> still multiplies cleanly.</li><li>Tested smooth transparency blending with standard <code>Blend SrcAlpha OneMinusSrcAlpha</code> without sorting artifacts.</li></ul><h3>Problems I hit</h3><p>Mixing fade tint color directly into RGB without scaling by original alpha caused transparent empty quad areas to glow faintly; masking RGB output cleanly by texture alpha fixed it.</p><h3>What I learned</h3><p>Always multiply additive or tinted fragment outputs by source alpha when writing transparent 2D sprite shaders.</p><h3>Next devlog</h3><p>Build instant hit-flash feedback with <code>FlashShader.shader</code>.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Building FlashShader.shader — Hit-Flash & Damage Feedback",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Implemented one of the most essential combat feel effects in 2D games: <code>FlashShader.shader</code>, letting any enemy, player, or destructible prop flash crisp solid white (or any custom damage color) on impact.</p><h3>What changed</h3><ul><li>Wrote <code>FlashShader.shader</code> blending the sampled sprite color toward a configurable flash tint using a <code>0..1</code> flash amount parameter.</li><li>Added clean script/key triggering hooks so combat managers can pulse a 100ms damage flash in one line of code.</li><li>Ensured transparent pixels stay completely untouched during peak flash intensity.</li></ul><h3>Problems I hit</h3><p>Using additive blending for flashes washed out dark sprites inconsistently compared to bright sprites; using a clean <code>lerp(texColor.rgb, _FlashColor.rgb, _FlashAmount)</code> produces uniform, crisp arcade flashes on every art style.</p><h3>What I learned</h3><p>A clean <code>lerp</code> hit-flash shader plus 50ms of hit-pause does more for 2D combat juice than almost any other effect.</p><h3>Next devlog</h3><p>Write crisp static and pulsing sprite outlines in <code>OutlineShader.shader</code>.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Building OutlineShader.shader — Static & Pulsing Pixel Outlines",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Created <code>OutlineShader.shader</code> to wrap interactive objects, hovered items, and bosses in clean configurable outlines — complete with adjustable thickness, outline color, and animated pulsing.</p><h3>What changed</h3><ul><li>Sampled cardinal and diagonal texel offsets using <code>_MainTex_TexelSize</code> inside <code>OutlineShader.shader</code> to detect crisp outer alpha boundaries.</li><li>Exposed outline thickness, color, and pulse toggle properties directly in the material Inspector.</li><li>Handled interior sprite pixels cleanly so the outline sits around the silhouette rather than eating into the artwork.</li></ul><h3>Problems I hit</h3><p>Hardcoding fixed UV offsets broke across sprites of different pixel resolutions — switching offsets to scale by <code>_MainTex_TexelSize.xy</code> kept thickness pixel-consistent across tiny icons and large bosses.</p><h3>What I learned</h3><p><code>_MainTex_TexelSize</code> is every 2D shader author's best friend for resolution-independent edge detection.</p><h3>Next devlog</h3><p>Combine Glow, Fade, Flash, and Outline cleanly into the unified <code>_MasterShader.shader</code>.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Unifying Effects into _MasterShader.shader (MasterAllIn1)",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Swapping materials at runtime just to flash an outlined glowing enemy is miserable — so I merged all individual shader effects into a single unified <code>_MasterShader.shader</code> (<em>MasterAllIn1</em>).</p><h3>What changed</h3><ul><li>Combined Outline, Glow, Fade, and Flash passes into a predictable compositing pipeline inside <code>_MasterShader.shader</code>.</li><li>Organized effect toggles cleanly so developers can stack multiple effects simultaneously (e.g. a pulsing outline + hit flash + smooth death fade) on one shared material.</li><li>Ordered compositing carefully so hit-flash overrides sprite interior cleanly without clobbering alpha fadeout.</li></ul><h3>Problems I hit</h3><p>Stacking Glow + Outline in the wrong evaluation order caused the glow halo to double-outline itself; evaluating base sprite → outline → flash → glow → final alpha fade produced clean, predictable layering.</p><h3>What I learned</h3><p>Layering order inside an uber-shader is a design decision as much as a math decision — documenting the exact stack makes tuning materials effortless.</p><h3>Next devlog</h3><p>Build <code>ShaderPackController.cs</code> with Perlin-noise object/screen shake and runtime material control.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: ShaderPackController.cs & Perlin-Noise Shake Effects",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Shaders alone need a friendly C# driver so gameplay scripts don't have to hunt down raw shader property strings — so I built <code>ShaderPackController.cs</code> along with smooth Perlin-noise shake support.</p><h3>What changed</h3><ul><li>Built <code>ShaderPackController.cs</code> to expose clean Inspector toggles and runtime methods for triggering Flash, Fade, Glow, Outline, and Shake.</li><li>Implemented organic Perlin-noise-based shake displacement for both object-space and screen-space shake feedback.</li><li>Used cached shader property IDs (<code>Shader.PropertyToID</code>) so runtime updates stay allocation-free every frame.</li></ul><h3>Problems I hit</h3><p>Mutating <code>renderer.sharedMaterial</code> accidentally flashed every enemy sharing the same material at once; ensuring per-object material instancing inside <code>ShaderPackController.cs</code> isolated individual hit reactions cleanly.</p><h3>What I learned</h3><p>Pairing every custom shader with a clean, cached-ID C# controller makes reusing VFX across future games genuinely \"one click\".</p><h3>Next devlog</h3><p>Verify seamless compatibility across both world-space <code>SpriteRenderer</code> and Canvas <code>UI Image</code> elements.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Supporting Both SpriteRenderer & Unity UI Image Pipelines",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>A common trap with Unity 2D shaders is working great on world sprites and completely breaking inside Unity UI Masks and Canvas renderers. I updated the shader pack so every material works cleanly on both <code>SpriteRenderer</code> and <code>UI Image</code>.</p><h3>What changed</h3><ul><li>Added standard UI stencil and <code>_ColorMask</code> / <code>UnityGet2DClipping</code> properties so <code>_MasterShader.shader</code> respects Canvas ScrollViews and UI Masks cleanly.</li><li>Wired <code>ShaderPackController.cs</code> to detect automatically whether it sits on a <code>SpriteRenderer</code> or a Unity UI <code>Image</code> component.</li><li>Tested blinking glows, outlines, and flashes directly on menu buttons and HUD icons.</li></ul><h3>Problems I hit</h3><p>Forgetting UI stencil properties caused outlined HUD buttons to spill right outside masked ScrollView containers until the standard Unity UI stencil block was added to the shader pass.</p><h3>What I learned</h3><p>Adding Unity UI stencil support up front takes ten lines of shader boilerplate and doubles the usefulness of any 2D VFX pack.</p><h3>Next devlog</h3><p>Write comprehensive documentation, disclaimer notes, and clean installation steps in <code>README.md</code>.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Documentation, Material Setup & Packaging for Reuse",
+          "date": "2026-01-22",
+          "displayDate": "January 22, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up the initial five-commit release of <code>unity-shader-package</code> by polishing <code>README.md</code> with a clear table of contents, transparent work-in-progress disclaimer, feature breakdown, and 5-step drag-and-drop installation instructions.</p><h3>What changed</h3><ul><li>Authored and refined <code>README.md</code> detailing MasterAllIn1 capabilities, Inspector knobs, and installation workflow.</li><li>Verified clean folder structure (<code>Shaders Pack &gt; Scripts</code> and <code>Shaders Pack &gt; Shader_Mat</code>) so dropping the folder into any new Unity jam project takes seconds.</li><li>Prepared the foundation for expanding the library toward 15+ modular 2D sprite & UI shaders.</li></ul><h3>Problems I hit</h3><p>Double-checking installation steps from a fresh empty Unity project caught small naming inconsistencies between material presets and controller references.</p><h3>What I learned</h3><p>Treating personal tooling like a real open-source package — with a clean README, clear disclaimers, and plug-and-play prefabs — makes your future self way happier during 48-hour game jams.</p><h3>Next devlog</h3><p>Next shader expansion goals: dissolve noise, chromatic aberration, hologram scanlines, and pixelation!</p>"
         }
       ]
     }
