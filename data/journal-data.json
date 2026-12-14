@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:12:14.386Z",
+  "updatedAt": "2026-12-14T01:12:15.243Z",
   "categories": [
     {
       "id": "devlog",
@@ -631,6 +631,99 @@
           "displayDate": "April 10, 2026",
           "readTime": "3 min read",
           "html": "<h3>What I worked on</h3><p>Wrapped up the dungeon crawler build on April 10 by fixing the remaining shield behavior bugs and connecting the full finale — rescuing the Princess, playing the ending cutscene, and stabilizing save/game-over flows.</p><h3>What changed</h3><ul><li>Fixed shield durability and mitigation edge cases across <code>ShieldItem.cs</code> and <code>ShieldUIManager.cs</code>.</li><li>Implemented the rescue finale with <code>PrincessMovement.cs</code>, <code>EndingSequence.cs</code>, and <code>EndSceneText.cs</code>.</li><li>Hardened fail/restart transitions and shared data helpers in <code>GameOver.cs</code>, <code>DatabaseManager.cs</code>, and <code>GlobalHelper.cs</code>.</li></ul><h3>Problems I hit</h3><p>Triggering the shield right as a trap or enemy strike connected could leave the shield visual stuck active after its charges depleted — fixed by enforcing cleanup inside the damage resolution callback.</p><h3>What I learned</h3><p>Finishing a game all the way to a playable ending sequence — even a compact one — forces every system (health, keys, traps, quests, UI) to actually work together cleanly.</p><h3>Next devlog</h3><p>Play Dungeon Crawler directly in the 3D World or on itch.io!</p>"
+        }
+      ]
+    },
+    {
+      "slug": "chill-jam-14",
+      "title": "Blade in the Storm (Chill Jam 14) — Devlogs",
+      "excerpt": "12-day Unity action-platformer build (16 commits, 37 scripts) for Chill Jam 14 — ninja sword & shuriken combat, dynamic control remapping chaos, blindness shaders, Death Bringer spells, and bomb enemies.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-02-20",
+      "displayDate": "Feb 20, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/icons/bladeinthestorm.png",
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Game Jam",
+        "2D Action",
+        "Shaders"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Jam Kickoff & 2D Ninja Action Framework",
+          "date": "2026-02-09",
+          "displayDate": "February 9, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off Chill Jam 14 on February 9 with the concept for <em>Blade in the Storm</em> — a tight 2D ninja action-platformer where the storm itself messes with the player through sudden chaos modifiers.</p><h3>What changed</h3><ul><li>Initialized the Unity project, scene architecture, and core manager scripts (<code>GameManager.cs</code>, <code>MainMenuManager.cs</code>, <code>AudioManager.cs</code>).</li><li>Built crisp 2D horizontal movement and jump physics in <code>PlayerMovement.cs</code> paired with smooth tracking in <code>CameraFollow.cs</code>.</li><li>Defined clean folder separation for Player, Enemies, Chaos, UI, and World scripts so the 37-script codebase stayed navigable.</li></ul><h3>Problems I hit</h3><p>Early camera tracking felt stiff during rapid turnarounds; smoothing damping offsets inside <code>CameraFollow.cs</code> made platforming instantly easier to read.</p><h3>What I learned</h3><p>Starting an action-platformer with crisp movement and clean script folders makes layering complex combat and enemy AI later way smoother.</p><h3>Next devlog</h3><p>Hook up full ninja animations and sprite flipping.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Character Animation Pipeline & Sprite Flipping",
+          "date": "2026-02-10",
+          "displayDate": "February 10, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Dedicated February 10 to wiring up the ninja's full sprite animation state machine — idle, run, jump, fall, hurt, and attack transitions — alongside clean directional flipping.</p><h3>What changed</h3><ul><li>Built <code>PlayerAnimationController.cs</code> to sync Rigidbody velocity and combat triggers cleanly with Animator parameters.</li><li>Separated horizontal facing logic into <code>PlayerSpriteFlip.cs</code> so weapon hitboxes and shuriken spawn points flip reliably alongside the sprite.</li><li>Fixed animator exit-time delays that made jumping out of a run feel sluggish.</li></ul><h3>Problems I hit</h3><p>Flipping only <code>SpriteRenderer.flipX</code> left the child sword hitbox stuck on the right side — switching to clean transform/direction synchronization in <code>PlayerSpriteFlip.cs</code> fixed both visuals and hitboxes together.</p><h3>What I learned</h3><p>Zeroing out Unity Animator transition exit times on player actions is essential for crisp 2D combat responsiveness.</p><h3>Next devlog</h3><p>Implement melee sword swings, throwable shurikens, and player health.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Sword Combat, Shuriken Throws & Player Health",
+          "date": "2026-02-11",
+          "displayDate": "February 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>February 11 brought the combat loop online! Connected melee slashes, ranged shuriken throws with limited pickups, and the full player health and healing pipeline.</p><h3>What changed</h3><ul><li>Built melee slashing with <code>PlayerCombat.cs</code> and dedicated collision detection in <code>SwordHitbox.cs</code>.</li><li>Added ranged shurikens across <code>PlayerThrow.cs</code>, <code>Shuriken.cs</code>, <code>ShurikenPickable.cs</code>, and HUD ammo display in <code>ShurikenCountUI.cs</code>.</li><li>Implemented player HP, damage invulnerability, and pickups via <code>PlayerHealth.cs</code>, <code>HealthBar.cs</code>, and <code>HealPlayer.cs</code>.</li></ul><h3>Problems I hit</h3><p>Holding down the attack key originally re-triggered <code>SwordHitbox.cs</code> continuously without waiting for cooldown recovery; adding explicit attack cadence windows restored rhythmic slashing.</p><h3>What I learned</h3><p>Pairing unlimited melee slashes with scarce, pickable shurikens naturally creates fun risk-reward decisions during dense fights.</p><h3>Next devlog</h3><p>Introduce the signature \"Storm\" twist: live input remapping, chaos events, and a blindness shader.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Storm Chaos — Live Input Remapping & Blindness Shader",
+          "date": "2026-02-12",
+          "displayDate": "February 12, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Built the defining hook of <em>Blade in the Storm</em> on February 12: a chaos system that scrambles your controls on the fly, shakes the camera, and dims visibility with a custom blindness shader.</p><h3>What changed</h3><ul><li>Implemented dynamic key scrambling and live UI prompts via <code>ChaosManager.cs</code>, <code>Remapping.cs</code>, and <code>RemapUIManager.cs</code>.</li><li>Authored <code>BlindnessShader.shader</code> to tighten visibility around the ninja during intense storm surges.</li><li>Added combat juice and disorientation cues with <code>HitPause.cs</code>, <code>CameraShake.cs</code>, and <code>RandomCameraShake.cs</code>.</li></ul><h3>Problems I hit</h3><p>Scrambling movement keys silently felt unfair until <code>RemapUIManager.cs</code> clearly flashed the newly bound keys on screen before chaos locked in.</p><h3>What I learned</h3><p>Chaotic modifiers are hilarious and thrilling when clearly telegraphed — players love adapting to scrambled keys as long as the UI tells them what just happened.</p><h3>Next devlog</h3><p>Build the first major foe: the spell-casting Death Bringer.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Death Bringer Enemy & Dark Spell Attacks",
+          "date": "2026-02-13",
+          "displayDate": "February 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Introduced the centerpiece adversary on February 13: the Death Bringer, backed by a modular enemy foundation that tracks health, directional facing, and ranged spell summoning.</p><h3>What changed</h3><ul><li>Built the core enemy architecture in <code>EnemyController.cs</code>, <code>EnemyFlipper.cs</code>, <code>EnemyHealth.cs</code>, and overhead <code>EnemyHealthBar.cs</code>.</li><li>Implemented targeted spell casting in <code>DeathBringerSpell.cs</code> with clear windup animations before damage frames strike.</li><li>Verified sword and shuriken damage routing against enemy hitboxes.</li></ul><h3>Problems I hit</h3><p>Death Bringer spells initially spawned directly on the player with zero telegraph delay; adding a brief anticipation frame gave players a satisfying dash-or-jump escape window.</p><h3>What I learned</h3><p>Giving enemies readable health bars and spell windups turns fights into tense dances rather than trade-damage slugfests.</p><h3>Next devlog</h3><p>Polish enemy combat feel, add knockback physics, and build Enemy #2.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Enemy Polish, Knockback & Second Enemy Archetype",
+          "date": "2026-02-13",
+          "displayDate": "February 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Later on February 13 I ran a full enemy polish pass — adding punchy hit knockback, tuning contact damage, and rolling out a second enemy archetype to vary encounter pacing.</p><h3>What changed</h3><ul><li>Added directional recoil physics in <code>Knockback.cs</code> and unified contact hits inside <code>EnemyDamage.cs</code>.</li><li>Added Enemy #2 onto the shared <code>EnemyController.cs</code> and <code>EnemyHealth.cs</code> pipeline to force different spacing from the Death Bringer.</li><li>Paired sword impacts with <code>HitPause.cs</code> micro-freezes so every strike lands with weight.</li></ul><h3>Problems I hit</h3><p>Applying knockback directly while <code>PlayerMovement.cs</code> overwrote <code>velocity.x</code> each FixedUpdate instantly canceled the recoil — temporarily yielding horizontal movement control during knockback fixed the feel completely.</p><h3>What I learned</h3><p>Impact freeze plus crisp directional knockback transforms basic 2D box overlaps into deeply satisfying swordplay.</p><h3>Next devlog</h3><p>Add the volatile Bomb enemy and complete the Game Over & hazard loop.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Bomb Enemy, Instant Death & Game Over Flow",
+          "date": "2026-02-14",
+          "displayDate": "February 14, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Expanded the enemy roster on February 14 with a volatile Bomb enemy that forces aggressive spacing, then wired up pitfall instant deaths and a clean Game Over screen.</p><h3>What changed</h3><ul><li>Created the Bomb enemy using <code>BombController.cs</code> and <code>BombHealth.cs</code> for explosive proximity pressure.</li><li>Added environmental fall/hazard handling in <code>InstantDeath.cs</code> and full retry navigation via <code>GameOverUI.cs</code>.</li><li>Fixed small combat and respawn state bugs so restarting cleanly resets scrambled controls and HP.</li></ul><h3>Problems I hit</h3><p>Dying while a chaos control-remap modifier was active originally carried the scrambled keybinds over into the next run until <code>ChaosManager.cs</code> reset bindings on Game Over.</p><h3>What I learned</h3><p>Any global modifier like control remapping needs an airtight reset hook in both retry and main-menu transitions.</p><h3>Next devlog</h3><p>Construct the level geometry using Unity Tilemaps, portals, and finish triggers.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Building the Storm World with Unity Tilemaps",
+          "date": "2026-02-15",
+          "displayDate": "February 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Replaced the flat test floor on February 15 with full Unity Tilemaps, sculpting vertical platforms, combat arenas, portal shortcuts, and a proper stage finish.</p><h3>What changed</h3><ul><li>Laid out multi-tier platforming geometry using Unity Tilemaps and Composite Colliders for snag-free running.</li><li>Added stage traversal and completion hooks with <code>Portal.cs</code> and <code>Finish.cs</code>.</li><li>Placed <code>ShurikenPickable.cs</code> and <code>HealPlayer.cs</code> refills along rewarding risk-reward routes.</li></ul><h3>Problems I hit</h3><p>Standard per-tile BoxColliders occasionally caught the player's feet on flat ground seams; switching to a Tilemap Composite Collider 2D eliminated edge snags instantly.</p><h3>What I learned</h3><p>Verticality makes melee-plus-shuriken combat shine — platforms give players clever angles to dodge Death Bringer spells and bait bombs.</p><h3>Next devlog</h3><p>Populate the map with environmental props, finalize enemy spawners, and wrap up final polish.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Props, Enemy Spawners, Completed Map & Final Touches",
+          "date": "2026-02-20",
+          "displayDate": "February 20, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Across February 19–20 I dressed the entire map with atmospheric storm props, locked down wave spawning via <code>EnemySpawner.cs</code>, completed the full stage layout, and shipped final touches for Chill Jam 14.</p><h3>What changed</h3><ul><li>Placed foreground and background environmental props across the completed map to sell the storm-swept atmosphere.</li><li>Fixed spawn positioning and wave triggers in <code>EnemySpawner.cs</code> so enemies never materialize mid-air or inside walls.</li><li>Balanced chaos cadence, audio levels in <code>AudioManager.cs</code>, and menu flow in <code>MainMenuManager.cs</code> for final submission.</li></ul><h3>Problems I hit</h3><p>Testing full runs with <code>BlindnessShader.shader</code> active revealed a couple of platform gaps that were slightly too wide to read in low visibility — tightening jump arcs and placing subtle prop landmarks fixed them.</p><h3>What I learned</h3><p>Finishing 37 cleanly scoped scripts across 12 days gave me a reusable 2D action toolkit (combat, knockback, hit-pause, shaders) I kept building on in future jams.</p><h3>Next devlog</h3><p>Blade in the Storm is shipped! Try surviving the storm in the 3D World or on itch.io.</p>"
         }
       ]
     }
