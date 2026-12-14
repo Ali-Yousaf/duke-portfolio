@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:16:20.536Z",
+  "updatedAt": "2026-12-14T01:16:23.938Z",
   "categories": [
     {
       "id": "devlog",
@@ -227,6 +227,107 @@
           "displayDate": "December 13, 2026",
           "readTime": "4 min read",
           "html": "<h3>What I worked on</h3><p>Capped the December milestone by building a structured 3-star Level Mode across two brand-new maps, a full currency/upgrade/cosmetics Garage & Shop loop, and a tabbed Developer Panel that never steals gameplay clicks.</p><h3>What changed</h3><ul><li>Created 3-star campaign progression across <code>LevelManager.cs</code>, <code>LevelFactory.cs</code>, <code>LevelMaps.cs</code>, <code>LevelDefinition.cs</code>, <code>MapDefinition.cs</code>, <code>MapInfo.cs</code>, and <code>LevelsPage.cs</code> (with two new maps and three playable levels added to Build Settings).</li><li>Built persistent economy and truck upgrades using <code>Wallet.cs</code>, <code>CurrencyManager.cs</code>, <code>SaveManager.cs</code>, <code>ProgressionManager.cs</code>, <code>ShopManager.cs</code>, <code>Loadout.cs</code>, <code>VehicleUpgradeManager.cs</code>, <code>VehicleCustomizationManager.cs</code>, and <code>GaragePage.cs</code>.</li><li>Built a modular tabbed Developer Mode (<code>DevPanel.cs</code>, <code>DevPanel.Debug.cs</code>, <code>DevPanel.Economy.cs</code>, <code>DevPanel.Gameplay.cs</code>, <code>DevPanel.Multiplayer.cs</code>, <code>DevPanel.Vehicle.cs</code>) and isolated pointer events so clicking dev controls never fires world/menu actions behind it.</li><li>Merged the complete co-op, modes, levels, shop, and dev-mode branch into main with automated progress tests.</li></ul><h3>Problems I hit</h3><p>Mouse clicks on the floating <code>DevPanel</code> initially leaked through to menu cards and vehicle look controls behind the overlay; explicitly capturing pointer focus on the dev panel fixed testing ergonomics completely.</p><h3>What I learned</h3><p>Investing in a first-class <code>DevPanel</code> (instant cash, mode switches, vehicle tuning, multiplayer triggers) multiplies testing speed across a 120+ script Unity project.</p><h3>Next devlog</h3><p>Next up on the roadmap: testing internet Relay co-op sessions live and expanding the Level Mode map roster!</p>"
+        }
+      ]
+    },
+    {
+      "slug": "be-free",
+      "title": "Be Free — Devlogs",
+      "excerpt": "79 commits and 7 merged PRs building a two-act Unity story game — an office-grind Act I with a syntax-highlighted code fixer, wallet & shops, transitioning via a mysterious pamphlet into an Act II dungeon powered by UI Toolkit.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-11-01",
+      "displayDate": "Nov 1, 2026",
+      "author": "Duke",
+      "featured": true,
+      "coverImage": null,
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Narrative RPG",
+        "UI Toolkit",
+        "ScriptableObjects"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Project Kickoff, Core Modules & First PlayerController",
+          "date": "2026-07-22",
+          "displayDate": "July 22, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Laid the first stones of <em>Be Free</em> across July 21–22 — setting up the core Unity project structure, shared modules, and the initial playable <code>PlayerController.cs</code>.</p><h3>What changed</h3><ul><li>Initialized the repository and wired up baseline module folders so narrative, office, economy, and combat pillars stay decoupled.</li><li>Built the first movement loop inside <code>PlayerController.cs</code> to establish walk speed and world scale.</li><li>Scoped the core two-act premise: start trapped in a monotonous corporate coding grind before discovering a bizarre exit into a mysterious Act II dungeon.</li></ul><h3>Problems I hit</h3><p>Balancing a narrative life-sim feel with future action-dungeon movement meant keeping <code>PlayerController.cs</code> clean and modular instead of hardcoding office-only logic inside it.</p><h3>What I learned</h3><p>Starting a long-haul game with clear module boundaries makes returning months later with a full Game Design Document effortless.</p><h3>Next devlog</h3><p>Draft the full GDD and implementation plan, wire up camera follow, and build a reusable interaction system.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: GDD, Camera Follow & Interaction Foundation",
+          "date": "2026-10-13",
+          "displayDate": "October 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Came back full steam on October 13 with a complete Game Design Document and implementation roadmap — hammering out 11 commits in one day to lock in smooth camera tracking, TextMeshPro UI, and a rock-solid interaction system.</p><h3>What changed</h3><ul><li>Committed and refined the GDD and milestone implementation plan so Act I and Act II had crisp scope boundaries.</li><li>Built smooth tracking in <code>CameraFollow.cs</code> and converted <code>PlayerController.cs</code> cleanly into an accessible singleton while squashing movement glitches.</li><li>Architected the reusable interaction pipeline: <code>IInteractable.cs</code>, <code>Interactable.cs</code>, <code>PlayerInteract.cs</code>, and floating UI cues in <code>InteractionPrompt.cs</code>.</li></ul><h3>Problems I hit</h3><p>Multiple overlapping world objects caused <code>InteractionPrompt.cs</code> to stutter between labels; selecting the closest valid <code>IInteractable</code> inside <code>PlayerInteract.cs</code> stabilized prompts immediately.</p><h3>What I learned</h3><p>Spending a morning finalizing the GDD before writing a single feature branch kept the next 70 commits laser-focused.</p><h3>Next devlog</h3><p>Build the daily Home-to-Office work loop and wire up scene transitions via <code>LevelLoader.cs</code>.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Building the Home-to-Office Work Loop & Level Loader",
+          "date": "2026-10-14",
+          "displayDate": "October 14, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>October 14 brought Act I's core routine online: waking up at home, commuting into the office, sitting down at <code>OfficeComputer.cs</code> to grind a shift, and tracking daily progression through <code>DayFlow.cs</code>.</p><h3>What changed</h3><ul><li>Implemented day-cycle state tracking across <code>DayFlow.cs</code> and <code>DayState.cs</code> connecting Home and Office scenes cleanly.</li><li>Built the office shift workflow in <code>OfficeComputer.cs</code>, <code>WorkSession.cs</code>, and live status display in <code>WorkHud.cs</code>.</li><li>Created and wired up a reusable <code>LevelLoader.cs</code> prefab for smooth transitions between apartments, streets, and offices.</li><li>Tracked down and fixed a sneaky bug where <code>DayFlow.cs</code> accidentally incremented 2 days instead of 1 per shift cycle!</li></ul><h3>Problems I hit</h3><p>Scene reload hooks fired the day-advance callback both on leaving the office and on entering the bedroom, double-counting days until day progression moved into one explicit state transition inside <code>DayFlow.cs</code>.</p><h3>What I learned</h3><p>Lifecycle state machines like <code>DayState.cs</code> prevent subtle \"double increment\" bugs that are almost impossible to spot when transitions live across multiple scene triggers.</p><h3>Next devlog</h3><p>Add day-gated interactions, lock down the day loop, and merge PR #1 (<code>office-system</code>).</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Day-Gated Progression & Merging Office System (PR #1)",
+          "date": "2026-10-15",
+          "displayDate": "October 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Finished the foundational Act I milestone on October 15 by adding narrative gating — letting doors, desks, and story props unlock dynamically on specific days — then merging <strong>PR #1 (office-system)</strong>.</p><h3>What changed</h3><ul><li>Created <code>DayGatedInteractable.cs</code> so specific story triggers and rooms only unlock once <code>DayFlow.cs</code> reaches the right day or work state.</li><li>Fixed remaining edge cases in the full Home → Work → Sleep day loop so repeating days works seamlessly.</li><li>Merged <strong>PR #1 from Ali-Yousaf/office-system</strong> locking in the day loop, office workflow, camera follow, and level loader utilities.</li></ul><h3>Problems I hit</h3><p>Players could originally trigger the bed to skip straight to Day 2 without ever clocking in at the office; gating sleep behind <code>DayGatedInteractable.cs</code> closed the skip cleanly.</p><h3>What I learned</h3><p>Treating narrative gates as a reusable <code>DayGatedInteractable.cs</code> component avoids sprinkling fragile <code>if (day == 3)</code> checks across dozens of scripts.</p><h3>Next devlog</h3><p>Polish the office coding minigame UI and build a real-time C#-style syntax highlighter inside the game!</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Code Fix Minigame, Custom Syntax Highlighter & PR #2",
+          "date": "2026-10-19",
+          "displayDate": "October 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Across October 16–19 I went all-in on making the office job feel genuinely tactile and funny: rebuilt the coding workstation UI from top to bottom and wrote a live syntax highlighter right inside Unity for bug-fixing shifts.</p><h3>What changed</h3><ul><li>Rebuilt <code>CodeFixPanel.cs</code> with crisp typography, interactive fix buttons, top-bar status icons, and clean scroll layout across 11 focused commits.</li><li>Built <code>CodeHighlighter.cs</code> and data-driven <code>CodeSnippet.cs</code> assets to colorize keywords, strings, and bugs dynamically inside the in-game IDE window.</li><li>Fixed panel scaling, font alignment, and top-bar overlap issues, then merged <strong>PR #2 (office-system-ui-fixes)</strong> into main.</li></ul><h3>Problems I hit</h3><p>Injecting Unity rich-text <code>&lt;color&gt;</code> tags dynamically inside <code>CodeHighlighter.cs</code> initially corrupted words that partially matched keywords (like highlighting \"int\" inside \"print\") until regex word-boundary matching was enforced.</p><h3>What I learned</h3><p>Little craft touches — like real syntax highlighting in a simulated office computer — instantly elevate a story game's immersion.</p><h3>Next devlog</h3><p>Reward those coding shifts with a Payday system: Wallet, HUD counters, and interactable neighborhood shops (PR #3).</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Payday System — Wallet HUD, Shops & Merging PR #3",
+          "date": "2026-10-19",
+          "displayDate": "October 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Right after merging PR #2 on October 19, I opened the <code>payday-system</code> branch to make grinding shifts actually pay off — adding a persistent wallet, payday payouts wired into <code>DayFlow.cs</code>, and interactable shops.</p><h3>What changed</h3><ul><li>Implemented persistent currency management and live display across <code>Wallet.cs</code> and <code>WalletHud.cs</code>.</li><li>Connected completed <code>WorkSession.cs</code> shifts inside <code>DayFlow.cs</code> to trigger automatic payday earnings.</li><li>Built <code>ShopInteractable.cs</code> and <code>SceneLoadInteractable.cs</code> so the player can walk into local shops and spend hard-earned cash.</li><li>Cleaned up folder directories, updated the player prefab, and merged <strong>PR #3 (payday-system)</strong> into main.</li></ul><h3>Problems I hit</h3><p>Wallet balances briefly reset when loading between the Office scene and Street/Shop scenes until <code>Wallet.cs</code> persisted cleanly across scene transitions.</p><h3>What I learned</h3><p>Tying wages directly to the tedious coding panel builds the emotional hook of Act I: you feel the grind of earning just enough to scrape by before Act II flips everything upside down.</p><h3>Next devlog</h3><p>Build the Act II story twist: the mysterious Pamphlet invitation and the portal into the Dungeon.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Act II Twist — The Pamphlet Invitation & Dungeon Transition",
+          "date": "2026-10-20",
+          "displayDate": "October 20, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>October 20 marked the tonal pivot of <em>Be Free</em> — building the narrative bridge that yanks the protagonist out of corporate routine through a mysterious pamphlet and straight into the Act II dungeon.</p><h3>What changed</h3><ul><li>Created <code>PamphletInteract.cs</code> so picking up the mysterious invitation triggers the Act I → Act II narrative beat.</li><li>Implemented <code>DungeonTrigger.cs</code> to orchestrate the surreal transition sequence out of the everyday world.</li><li>Wired end-to-end scene loading and trigger handoffs until the full transition into the dungeon played reliably without hanging.</li></ul><h3>Problems I hit</h3><p>Early transition triggers collided with <code>DayFlow.cs</code>'s end-of-day fade, leaving the screen stuck black; isolating Act II transitions cleanly in <code>DungeonTrigger.cs</code> resolved the conflict.</p><h3>What I learned</h3><p>A dramatic tonal shift only lands if the transition itself feels seamless and eerie — zero jarring scene-cut pops.</p><h3>Next devlog</h3><p>Guide players cleanly across both acts with a ScriptableObject-driven Objective System, world markers, and a directional pointer.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: ScriptableObject Objective System, Markers & Waypoint Pointer",
+          "date": "2026-10-27",
+          "displayDate": "October 27, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>With multiple scenes, shops, office desks, and the pamphlet hook all in play, players needed crystal-clear direction. On October 27 I built a complete data-driven Objective System across 10 commits.</p><h3>What changed</h3><ul><li>Authored <code>ObjectiveData.cs</code> ScriptableObjects and a static registry in <code>Objectives.cs</code> to store every story objective cleanly.</li><li>Built trigger progression in <code>ObjectiveTrigger.cs</code> and hooked <code>PamphletInteract.cs</code> directly into the objective chain.</li><li>Created live guidance UI with <code>ObjectiveHud.cs</code>, world-space beacons in <code>ObjectiveMarker.cs</code>, and a directional compass arrow in <code>ObjectivePointer.cs</code>.</li><li>Fixed and ultimately trimmed a sluggish wakeup intro sequence so players drop straight into agency faster.</li></ul><h3>Problems I hit</h3><p>When an objective target lived off-screen, players still wandered before spotting the marker — adding <code>ObjectivePointer.cs</code> with live edge pointing immediately solved navigation friction.</p><h3>What I learned</h3><p>Cutting a slow intro sequence that sounded cool on paper (\"removed wakeup intro\") is hard, but it instantly made testing and playing the first 60 seconds feel ten times better.</p><h3>Next devlog</h3><p>Upgrade the entire HUD from legacy uGUI to modern Unity UI Toolkit and merge PR #6.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Migrating the Entire HUD to Unity UI Toolkit & PR #6",
+          "date": "2026-11-01",
+          "displayDate": "November 1, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Across October 30 – November 1 I executed a clean architectural upgrade: migrated <em>Be Free</em>'s HUD layouts, stylesheets, and runtime bindings to <strong>Unity UI Toolkit</strong> (UXML/USS + UIDocument), documented the setup in <code>UI_SETUP.md</code>, and merged <strong>PR #6</strong>.</p><h3>What changed</h3><ul><li>Created clean UI Toolkit UXML/USS HUD layouts, styles, and automated asset builders in <code>HudAssetCreator.cs</code> and <code>HudSceneSetup.cs</code>.</li><li>Converted <code>ObjectiveHud.cs</code>, <code>WalletHud.cs</code>, and <code>WorkHud.cs</code> to bind cleanly to UI Toolkit elements, adding live distance readouts to <code>ObjectivePointer.cs</code> and squashing objective-tracking bugs.</li><li>Wrote <code>UI_SETUP.md</code> and UI element schemas so wiring UIDocuments across scenes stays consistent.</li><li>Hooked up the live UI Document across gameplay scenes and merged <strong>PR #6 (objective-system)</strong> into main.</li></ul><h3>Problems I hit</h3><p>Missing PanelSettings references initially left UI Toolkit overlays invisible at runtime until <code>HudAssetCreator.cs</code> automated PanelSettings creation and assignment cleanly.</p><h3>What I learned</h3><p>UI Toolkit's flexbox-and-USS workflow feels way cleaner than wrestling nested uGUI RectTransforms once you invest in a proper setup script and schema doc.</p><h3>Next devlog</h3><p>Kick off Act II gameplay on the <code>dungeon-system</code> branch: Balaaj controller, player health, and generic health bars (PR #7).</p>"
+        },
+        {
+          "id": "devlog-10",
+          "title": "Devlog #10: Act II Dungeon System — Balaaj Controller, Health Bar & PR #7",
+          "date": "2026-11-01",
+          "displayDate": "November 1, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Opened November 1 with the first full combat and traversal foundations for Act II on the <code>dungeon-system</code> branch — restructuring folders cleanly, introducing <code>BalaajController.cs</code>, building a reusable health system, and merging <strong>PR #7</strong>.</p><h3>What changed</h3><ul><li>Restructured project folders cleanly to house Act II dungeon systems alongside Act I life-sim scripts.</li><li>Created <code>BalaajController.cs</code> to power dungeon-act character/entity behavior.</li><li>Implemented a generic, reusable <code>HealthBar.cs</code> paired with a singleton <code>PlayerHealth.cs</code> controller and quick keyboard damage-testing hooks for rapid combat iteration.</li><li>Merged <strong>PR #7 from Ali-Yousaf/dungeon-system</strong> into main, capping 79 commits of clean, PR-driven Unity development.</li></ul><h3>Problems I hit</h3><p>Making <code>HealthBar.cs</code> work cleanly for both the player HUD and future dungeon enemies meant decoupling it from <code>PlayerHealth.cs</code> via clean event/value updates instead of tight singleton polling.</p><h3>What I learned</h3><p>Seven cleanly merged PRs across 79 commits proved how far disciplined branching, ScriptableObjects, and UI Toolkit can scale a solo narrative Unity project.</p><h3>Next devlog</h3><p>Act II dungeon combat, enemy AI, and boss rooms are next on the roadmap for Be Free!</p>"
         }
       ]
     },
