@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:44:04.576Z",
+  "updatedAt": "2026-12-14T01:49:17.871Z",
   "categories": [
     {
       "id": "devlog",
@@ -138,6 +138,35 @@
       ]
     },
     {
+      "slug": "unity-object-pooling",
+      "title": "Zero-GC Object Pooling | Unity Tip",
+      "excerpt": "Stop frame hitches caused by Instantiate() and Destroy() spam in bullet-hell and arcade games using Unity built-in ObjectPool<T>.",
+      "category": "unity-tips",
+      "categoryLabel": "Unity Tip",
+      "date": "2026-12-14",
+      "displayDate": "Dec 14, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/devlog-cover-imgs/unity-tip-object-pooling.jpg",
+      "tags": [
+        "Unity",
+        "Performance",
+        "C#",
+        "Memory",
+        "Optimization"
+      ],
+      "devlogs": [
+        {
+          "id": "tip-3",
+          "title": "Unity Tip #3 | Zero-GC Object Pooling",
+          "date": "2026-12-14",
+          "displayDate": "December 14, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>The Problem</h3><p>In fast-paced 2D shooters like <em>Overdrive</em> or endless arcade games, calling <code>Instantiate()</code> and <code>Destroy()</code> dozens of times per second for bullets, particles, and coins creates steady garbage-collection spikes. On WebGL and mobile builds, those spikes feel like random micro-stutters right in the middle of combat.</p><h3>The Wrong Way</h3><pre><code>public void Fire()\n{\n    var bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);\n    Destroy(bullet, 2f);\n}</code></pre><p>Every shot allocates fresh memory and destroys an object a moment later, forcing Unity to churn through heap memory and invoke GC pauses.</p><h3>The Better Approach | Built-in ObjectPool&lt;T&gt;</h3><p>Since Unity 2021+, you do not even need to write a custom pool from scratch. The <code>UnityEngine.Pool</code> namespace ships with a fast, battle-tested generic <code>ObjectPool&lt;T&gt;</code>.</p><pre><code>using UnityEngine;\nusing UnityEngine.Pool;\n\npublic class BulletSpawner : MonoBehaviour\n{\n    [SerializeField] private Bullet bulletPrefab;\n    private ObjectPool&lt;Bullet&gt; pool;\n\n    private void Awake()\n    {\n        pool = new ObjectPool&lt;Bullet&gt;(\n            createFunc: () =&gt; Instantiate(bulletPrefab),\n            actionOnGet: b =&gt; b.gameObject.SetActive(true),\n            actionOnRelease: b =&gt; b.gameObject.SetActive(false),\n            actionOnDestroy: b =&gt; Destroy(b.gameObject),\n            collectionCheck: false,\n            defaultCapacity: 32,\n            maxSize: 128\n        );\n    }\n\n    public void Fire(Vector3 pos, Quaternion rot)\n    {\n        Bullet b = pool.Get();\n        b.transform.SetPositionAndRotation(pos, rot);\n        b.Init(() =&gt; pool.Release(b));\n    }\n}</code></pre><h3>Reset State Every Time You Pull</h3><p>The #1 pooling bug is forgetting to reset velocity, trails, or hit flags when reusing an object. Always clear runtime state inside your pooled item's <code>Init()</code> method.</p><pre><code>public void Init(System.Action onDone)\n{\n    releaseCallback = onDone;\n    rb.linearVelocity = Vector2.zero;\n    trail.Clear();\n    hasHit = false;\n}</code></pre><h3>Why It Matters</h3><ul><li>Eliminates runtime allocation spikes during heavy bullet waves and explosions.</li><li>Keeps WebGL and mobile frame pacing rock steady.</li><li>Caps worst-case memory with <code>maxSize</code> so runaway spawners cannot crash the game.</li><li>Requires only ~25 lines of clean, built-in C#.</li></ul><h3>When Is It Okay to Skip?</h3><p>You do not need pooling for one-off UI modals, boss rooms, or objects spawned once every few minutes. Save pooling for high-frequency spawns: bullets, damage numbers, coins, footsteps, and hit sparks.</p><h3>Takeaway</h3><p>Reuse what you spawn often. Unity's built-in <code>ObjectPool&lt;T&gt;</code> removes GC stutter while keeping your spawner scripts crisp and easy to maintain.</p>"
+        }
+      ]
+    },
+    {
       "slug": "delivery-chaos",
       "title": "Delivery Chaos | Devlogs",
       "excerpt": "Building a cartoon 3D 1-4 player co-op delivery driving game in Unity 6000.6 + URP | custom toon shaders, Blender asset pipelines, fragile glass delivery physics, 5 modes, AI drivers, garage shop, and Dev Mode.",
@@ -227,6 +256,35 @@
           "displayDate": "December 13, 2026",
           "readTime": "4 min read",
           "html": "<h3>What I worked on</h3><p>Capped the December milestone by building a structured 3-star Level Mode across two brand-new maps, a full currency/upgrade/cosmetics Garage & Shop loop, and a tabbed Developer Panel that never steals gameplay clicks.</p><h3>What changed</h3><ul><li>Created 3-star campaign progression across <code>LevelManager.cs</code>, <code>LevelFactory.cs</code>, <code>LevelMaps.cs</code>, <code>LevelDefinition.cs</code>, <code>MapDefinition.cs</code>, <code>MapInfo.cs</code>, and <code>LevelsPage.cs</code> (with two new maps and three playable levels added to Build Settings).</li><li>Built persistent economy and truck upgrades using <code>Wallet.cs</code>, <code>CurrencyManager.cs</code>, <code>SaveManager.cs</code>, <code>ProgressionManager.cs</code>, <code>ShopManager.cs</code>, <code>Loadout.cs</code>, <code>VehicleUpgradeManager.cs</code>, <code>VehicleCustomizationManager.cs</code>, and <code>GaragePage.cs</code>.</li><li>Built a modular tabbed Developer Mode (<code>DevPanel.cs</code>, <code>DevPanel.Debug.cs</code>, <code>DevPanel.Economy.cs</code>, <code>DevPanel.Gameplay.cs</code>, <code>DevPanel.Multiplayer.cs</code>, <code>DevPanel.Vehicle.cs</code>) and isolated pointer events so clicking dev controls never fires world/menu actions behind it.</li><li>Merged the complete co-op, modes, levels, shop, and dev-mode branch into main with automated progress tests.</li></ul><h3>Problems I hit</h3><p>Mouse clicks on the floating <code>DevPanel</code> initially leaked through to menu cards and vehicle look controls behind the overlay; explicitly capturing pointer focus on the dev panel fixed testing ergonomics completely.</p><h3>What I learned</h3><p>Investing in a first-class <code>DevPanel</code> (instant cash, mode switches, vehicle tuning, multiplayer triggers) multiplies testing speed across a 120+ script Unity project.</p><h3>Next devlog</h3><p>Next up on the roadmap: testing internet Relay co-op sessions live and expanding the Level Mode map roster!</p>"
+        }
+      ]
+    },
+    {
+      "slug": "unity-scriptableobject-events",
+      "title": "ScriptableObject Events | Unity Tip",
+      "excerpt": "Decouple player health, audio managers, quests, and HUD panels cleanly using lightweight ScriptableObject event channels instead of tangled singletons.",
+      "category": "unity-tips",
+      "categoryLabel": "Unity Tip",
+      "date": "2026-12-12",
+      "displayDate": "Dec 12, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/devlog-cover-imgs/unity-tip-so-events.jpg",
+      "tags": [
+        "Unity",
+        "Architecture",
+        "ScriptableObjects",
+        "C#",
+        "Clean Code"
+      ],
+      "devlogs": [
+        {
+          "id": "tip-4",
+          "title": "Unity Tip #4 | ScriptableObject Events",
+          "date": "2026-12-12",
+          "displayDate": "December 12, 2026",
+          "readTime": "5 min read",
+          "html": "<h3>The Problem</h3><p>As a Unity project grows past a weekend jam, scripts start grabbing every manager directly: <code>PlayerHealth</code> calls <code>HeartUI.Instance</code>, <code>AudioManager.Instance</code>, <code>CameraShake.Instance</code>, and <code>QuestManager.Instance</code>. Before long, testing a single scene breaks because five unrelated singletons are missing.</p><h3>The Tangled Way</h3><pre><code>public void TakeDamage(int amount)\n{\n    hp -= amount;\n    HeartUIManager.Instance.Refresh(hp);\n    AudioManager.Instance.PlayHurt();\n    CameraShake.Instance.Shake(0.2f);\n}</code></pre><p>Now <code>PlayerHealth</code> cannot run in a clean combat sandbox without dragging in UI, audio, and camera singletons.</p><h3>The Better Approach | ScriptableObject Event Channels</h3><p>Create a tiny <code>ScriptableObject</code> asset that acts as a typed radio channel. Publishers raise the event asset; any scene object (HUD, sound, VFX, achievements) subscribes independently.</p><pre><code>using System;\nusing UnityEngine;\n\n[CreateAssetMenu(menuName = \"Events/Int Event Channel\")]\npublic class IntEventChannelSO : ScriptableObject\n{\n    public event Action&lt;int&gt; OnRaised;\n\n    public void Raise(int value)\n    {\n        OnRaised?.Invoke(value);\n    }\n}</code></pre><h3>Publisher &amp; Listener Stay 100% Decoupled</h3><pre><code>// Publisher (PlayerHealth.cs)\n[SerializeField] private IntEventChannelSO onHealthChanged;\n\npublic void TakeDamage(int amount)\n{\n    hp = Mathf.Max(0, hp - amount);\n    onHealthChanged?.Raise(hp);\n}</code></pre><pre><code>// Listener (HealthBar.cs)\n[SerializeField] private IntEventChannelSO onHealthChanged;\n\nprivate void OnEnable() =&gt; onHealthChanged.OnRaised += UpdateBar;\nprivate void OnDisable() =&gt; onHealthChanged.OnRaised -= UpdateBar;\n\nprivate void UpdateBar(int currentHp) =&gt; fillImage.fillAmount = currentHp / 100f;</code></pre><h3>Why It Matters</h3><ul><li><strong>Zero cross-scene reference errors:</strong> Assets live in your Project folder, so UI scenes and gameplay scenes connect cleanly.</li><li><strong>Effortless testing:</strong> Test <code>PlayerHealth</code> in an empty scene with zero UI or audio managers present.</li><li><strong>Easy feature expansion:</strong> Want achievements or screen-flash on damage later? Subscribe a new listener without editing a single line of <code>PlayerHealth.cs</code>.</li><li><strong>Inspector-visible wiring:</strong> You can click an event asset and immediately understand your project's data flow.</li></ul><h3>Pro Tip | Always Unsubscribe</h3><p>Because ScriptableObject assets survive scene reloads, always pair <code>+=</code> in <code>OnEnable()</code> with <code>-=</code> in <code>OnDisable()</code> so destroyed scene listeners never leak.</p><h3>Takeaway</h3><p>Stop turning every gameplay script into a switchboard of singletons. A 12-line ScriptableObject event channel keeps UI, audio, and gameplay systems modular, testable, and jam-proof.</p>"
         }
       ]
     },
