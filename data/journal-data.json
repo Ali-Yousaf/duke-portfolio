@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:14:20.148Z",
+  "updatedAt": "2026-12-14T01:14:21.247Z",
   "categories": [
     {
       "id": "devlog",
@@ -44,6 +44,99 @@
     }
   ],
   "articles": [
+    {
+      "slug": "unity-indie-experiments",
+      "title": "Unity Mini-Jams & Prototypes (Box Collider 2D, Growing Virus & Ragebait) — Devlogs",
+      "excerpt": "Chronicle of my rapid Unity experiments & jam prototypes — Ragebait 3D physics trolling, Box Collider 2D (Mini Jam 187, 47 scripts), Growing Virus cellular spread, and fresh horror/jam seeds.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-12-14",
+      "displayDate": "Dec 14, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/icons/boxcollider2d.png",
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Mini Jam",
+        "Prototypes",
+        "Experiments"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Ragebait — 3D First/Third-Person Sandbox & RigidBody Push",
+          "date": "2025-12-12",
+          "displayDate": "December 12, 2025",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off a chaotic 3D comedy prototype called <em>Ragebait</em> on December 12, 2025 — setting up Unity's Starter Assets character controllers with URP triplanar shading and physical object pushing to see how funny troll physics could get.</p><h3>What changed</h3><ul><li>Initialized the 3D URP project with both <code>FirstPersonController.cs</code> and <code>ThirdPersonController.cs</code> alongside <code>StarterAssetsInputs.cs</code> and touch fallbacks (<code>TouchscreenInput.cs</code>, <code>VirtualInput.cs</code>).</li><li>Configured physical prop collisions with <code>BasicRigidBodyPush.cs</code> so running into props sends them tumbling realistically.</li><li>Leveraged <code>Triplanar.shader</code> and <code>ArmatureShader.shader</code> for clean prototype geometry readability without slow UV unwrapping.</li></ul><h3>Problems I hit</h3><p>Switching between desktop keyboard/mouse and virtual mobile input bindings required keeping <code>MobileDisableAutoSwitchControls.cs</code> wired properly so test scenes wouldn't swallow mouse look.</p><h3>What I learned</h3><p>Unity's Starter Assets + triplanar prototyping shaders let you test a wild 3D gameplay gag in under an hour.</p><h3>Next devlog</h3><p>Add throwable physics props to dial up the Ragebait chaos.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Ragebait — Physics Throwables & Troll Design",
+          "date": "2025-12-12",
+          "displayDate": "December 12, 2025",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Built the signature interaction of <em>Ragebait</em> in the second commit of the day: grabbing and chucking physics objects across the room using <code>PlayerThrow.cs</code>.</p><h3>What changed</h3><ul><li>Implemented forward impulse launching and throw trajectories inside <code>PlayerThrow.cs</code>.</li><li>Tuned object mass, drag, and knock-on chain reactions with <code>BasicRigidBodyPush.cs</code>.</li><li>Verified camera-aligned aim vectors so thrown props fly exactly where the crosshair points.</li></ul><h3>Problems I hit</h3><p>Spawning a throwable too close to the player's capsule collider caused immediate self-collision that ricocheted the prop backwards into your own face — offsetting the launch anchor cleanly forward solved it.</p><h3>What I learned</h3><p>Even tiny two-commit prototypes teach super transferable 3D physics tricks — I reused this exact camera-aligned throw math in later co-op Unity builds.</p><h3>Next devlog</h3><p>Jump into Mini Jam 187 to build a full 47-script 2D action platformer: Box Collider 2D!</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Box Collider 2D (Mini Jam 187) — \"Duality\" & Core Combat",
+          "date": "2026-01-13",
+          "displayDate": "January 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Built <em>Box Collider 2D</em> for <strong>Mini Jam 187</strong> (Theme: <em>\"Duality\"</em>, Limitation: <em>\"Everything at a cost\"</em>) — packing 47 C# scripts and a custom gradient shader into a tight 2D action platformer where every upgrade comes with a catch.</p><h3>What changed</h3><ul><li>Built tight platforming and laser combat across <code>PlayerController.cs</code>, <code>PlayerShoot.cs</code>, <code>PlayerHealth.cs</code>, and <code>Laser.cs</code>.</li><li>Added responsive juice with <code>CameraFollow.cs</code>, <code>CameraShake.cs</code>, <code>FlashColors.cs</code>, and <code>GradientBackgroundShader.shader</code>.</li><li>Guided first-time jam players smoothly using <code>ShowTutorialText.cs</code>, <code>TextManagerScript.cs</code>, and <code>TutorailEnd.cs</code>.</li></ul><h3>Problems I hit</h3><p>Communicating the \"Everything at a cost\" limitation cleanly without walls of tutorial text took several rewrites of <code>ShowTutorialText.cs</code> prompts.</p><h3>What I learned</h3><p>Jam limitations are secret superpowers — forcing every powerup to carry a trade-off immediately gives players meaningful tactical choices.</p><h3>Next devlog</h3><p>Break down the risk-reward powerup bars, buffs, and mobile controls inside Box Collider 2D.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Box Collider 2D — Risk-Reward Buffs, Bars & Mobile Controls",
+          "date": "2026-01-13",
+          "displayDate": "January 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Designed a modular powerup and resource-bar architecture for <em>Box Collider 2D</em> so players can push speed, jump height, strength, and health — while managing recharge trade-offs and optional touch controls.</p><h3>What changed</h3><ul><li>Created the base pickup pipeline in <code>PowerUp.cs</code>, <code>PowerupEffect.cs</code>, <code>PowerUpSpawner.cs</code>, <code>PickupItemAnim.cs</code>, and <code>PowerupUIManager.cs</code>.</li><li>Implemented four distinct stat modifiers: <code>HighJump.cs</code>, <code>SpeedUp.cs</code>, <code>Strength.cs</code>, and <code>HealthBuff.cs</code>.</li><li>Built asymmetric bar recharge timers with <code>SlowBarRefill.cs</code> and <code>SpeedBarRefill.cs</code> to embody the \"Duality\" cost mechanic.</li><li>Wired full touch buttons via <code>MobileButtonHandler.cs</code> alongside <code>PauseMenuManager.cs</code>, <code>VolumeSetting.cs</code>, and <code>GameAudioManager.cs</code>.</li></ul><h3>Problems I hit</h3><p>Supporting both keyboard and on-screen <code>MobileButtonHandler.cs</code> simultaneously required merging digital hold flags cleanly inside <code>PlayerController.cs</code> so releasing one didn't cancel the other.</p><h3>What I learned</h3><p>Separating <code>PowerupEffect.cs</code> from <code>PowerUpSpawner.cs</code> and UI bars made adding four distinct abilities fast even under Mini Jam pressure.</p><h3>Next devlog</h3><p>Dive into Box Collider 2D's enemies, disappearing platforms, portals, and secret collectibles.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Box Collider 2D — Flying Enemies, Portals & Secret Rooms",
+          "date": "2026-01-13",
+          "displayDate": "January 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Filled out <em>Box Collider 2D</em>'s stages with diverse enemies, dynamic platforming traps, portal warps, speedrun timers, and hidden collectibles so every level rewarded exploration and precision.</p><h3>What changed</h3><ul><li>Implemented patrolling, shooting, and aerial threats via <code>EnemyMove.cs</code>, <code>EnemyShoots.cs</code>, <code>FlyingEnemy.cs</code>, <code>EnemyHealth.cs</code>, <code>EnemyKillManager.cs</code>, and <code>WaveSpawner.cs</code>.</li><li>Built interactive level hazards: <code>ObjectDisappear.cs</code>, <code>ObjectMoveForward.cs</code>, <code>ObjectsFalling.cs</code>, <code>ObjectsTrigger.cs</code>, and <code>PortalController.cs</code>.</li><li>Added replayability through <code>Diamond.cs</code>, <code>SecretItemPickUp.cs</code>, <code>TimerHandler.cs</code>, <code>FinishLine.cs</code>, <code>LevelMenuManager.cs</code>, and <code>LevelCompletePanelHandler.cs</code>.</li></ul><h3>Problems I hit</h3><p><code>ObjectsFalling.cs</code> traps triggered early when enemies flew through their trigger boxes; restricting trigger detection strictly to the Player tag fixed false drops.</p><h3>What I learned</h3><p>Shipping a 47-script game for Mini Jam 187 gave me battle-tested managers for portals, wave spawners, and timers that carried directly into Overdrive and Gravity Falls.</p><h3>Next devlog</h3><p>Pivot to a totally different vibe in March: a cellular infection arcade prototype called Growing Virus.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Growing Virus — Cellular Infection Concept & Setup",
+          "date": "2026-03-13",
+          "displayDate": "March 13, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Started a tiny biological arcade experiment called <em>Growing Virus</em> on March 13 — imagine a minimalist Petri dish where you pilot a pathogen infecting drifting healthy cells while watching your swarm stats climb.</p><h3>What changed</h3><ul><li>Initialized the lean 2D Unity repo with a custom cellular atmosphere via <code>GradientBackgroundShader.shader</code>.</li><li>Created <code>Stats.cs</code> to track infection counts, spread progression, and live run metrics cleanly.</li><li>Scoped the entire prototype to a handful of laser-focused scripts so the infection chain reaction could shine immediately.</li></ul><h3>Problems I hit</h3><p>Keeping visual clarity when dozens of circular cells cluster together meant choosing bold color contrast between healthy red cells and newly infected hosts right from the start.</p><h3>What I learned</h3><p>Ultra-focused 7-script prototypes are awesome pallet cleansers between massive multi-week projects.</p><h3>Next devlog</h3><p>Build player movement, cellular infection chain reactions, idle jiggle, and burst particles.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Growing Virus — Infection Chain, Cell Shake & Particles",
+          "date": "2026-03-14",
+          "displayDate": "March 14, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Brought the Petri dish to life on March 14 across two rapid commits — wiring up responsive movement, viral transmission logic, organic cell micro-jiggle, and juicy infection particles.</p><h3>What changed</h3><ul><li>Built smooth 2D steering inside <code>PlayerController.cs</code> to weave between floating cells.</li><li>Implemented infection contact and viral propagation across <code>CellInfection.cs</code> and <code>VirusSpread.cs</code>.</li><li>Added organic microscopic life using <code>CellIdleShake.cs</code> and burst particle systems on every fresh infection.</li></ul><h3>Problems I hit</h3><p>Unchecked chain reactions in <code>VirusSpread.cs</code> could double-infect already-converted cells and spike particle bursts; adding a clean infected state guard kept the chain crisp and lag-free.</p><h3>What I learned</h3><p>Adding <code>CellIdleShake.cs</code> plus a tiny burst particle turns plain Unity circles into something that genuinely feels alive under a microscope.</p><h3>Next devlog</h3><p>Add a continuous red cell spawner so the ecosystem keeps growing.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Growing Virus — Dynamic Red Cell Spawner",
+          "date": "2026-03-15",
+          "displayDate": "March 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up the 3-day <em>Growing Virus</em> prototype on March 15 by adding a continuous <code>RedCellSpawner.cs</code> so fresh healthy cells continuously drift into the dish for sustained chain reactions.</p><h3>What changed</h3><ul><li>Implemented timed wave spawning and boundary placement inside <code>RedCellSpawner.cs</code>.</li><li>Hooked spawned cell infection counts cleanly into <code>Stats.cs</code> so growth scales continuously.</li><li>Tuned spawn rates to balance empty dead-zones against chaotic screen-filling outbreaks.</li></ul><h3>Problems I hit</h3><p>Spawning red cells right on top of the player caused instant free infections without steering; pushing spawn points outside a safe player clearance radius fixed the pacing immediately.</p><h3>What I learned</h3><p>Three days, four commits, seven scripts — and a genuinely hypnotic core mechanic ready whenever I decide to expand it into a full roguelite.</p><h3>Next devlog</h3><p>Log the newest horror and jam repository kickoffs waiting in the pipeline: Something Scary and JFTP Game Jam.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Fresh Jam Seeds — Something Scary & JFTP Game Jam Kickoffs",
+          "date": "2026-12-14",
+          "displayDate": "December 14, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Not every prototype explodes into 50 scripts overnight — some start as clean URP seeds waiting for their full jam sprint. Documenting two freshly initialized repos in my Unity lab: <em>Something Scary</em> (August 9) and <em>JFTP Game Jam</em> (December 14).</p><h3>What changed</h3><ul><li>Initialized <strong>something-scary</strong> on August 9, 2026 as a clean URP horror playground right alongside my summer multiplayer horror experiments.</li><li>Checked in <strong>JFTP-Game-Jam</strong> on December 14, 2026 with a fresh URP Unity setup ready for rapid prototyping.</li><li>Standardized clean project templates, gitignore hygiene, and Unity URP settings so jam hour #1 goes straight into gameplay instead of fighting package imports.</li></ul><h3>Problems I hit</h3><p>Forgetting Unity's Library/Temp gitignore rules on a fresh repo can accidentally commit gigabytes of cache — verifying clean initial check-ins up front keeps every jam repo lean.</p><h3>What I learned</h3><p>Keeping a sketchbook of experiments — from 47-script Mini Jam ships like Box Collider 2D down to 1-commit seeds — captures the honest messy creative energy of indie dev.</p><h3>Next devlog</h3><p>Play Box Collider 2D inside the 3D World, and stay tuned as JFTP Game Jam grows!</p>"
+        }
+      ]
+    },
     {
       "slug": "knights-forever",
       "title": "Knights Forever — Devlogs",
