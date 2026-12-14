@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:18:43.595Z",
+  "updatedAt": "2026-12-14T01:18:45.326Z",
   "categories": [
     {
       "id": "devlog",
@@ -1383,6 +1383,100 @@
           "displayDate": "February 20, 2026",
           "readTime": "3 min read",
           "html": "<h3>What I worked on</h3><p>Across February 19–20 I dressed the entire map with atmospheric storm props, locked down wave spawning via <code>EnemySpawner.cs</code>, completed the full stage layout, and shipped final touches for Chill Jam 14.</p><h3>What changed</h3><ul><li>Placed foreground and background environmental props across the completed map to sell the storm-swept atmosphere.</li><li>Fixed spawn positioning and wave triggers in <code>EnemySpawner.cs</code> so enemies never materialize mid-air or inside walls.</li><li>Balanced chaos cadence, audio levels in <code>AudioManager.cs</code>, and menu flow in <code>MainMenuManager.cs</code> for final submission.</li></ul><h3>Problems I hit</h3><p>Testing full runs with <code>BlindnessShader.shader</code> active revealed a couple of platform gaps that were slightly too wide to read in low visibility — tightening jump arcs and placing subtle prop landmarks fixed them.</p><h3>What I learned</h3><p>Finishing 37 cleanly scoped scripts across 12 days gave me a reusable 2D action toolkit (combat, knockback, hit-pause, shaders) I kept building on in future jams.</p><h3>Next devlog</h3><p>Blade in the Storm is shipped! Try surviving the storm in the 3D World or on itch.io.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "cpp-systems-and-ai-builds",
+      "title": "From SFML Match-3 & Chess to Rocket League Plugins & NEAT AI — Postmortems",
+      "excerpt": "Retrospective across my non-Unity game engineering projects (2024–2026) — C++ console games, Gem Odyssey (SFML), Chess (SFML), a native Rocket League ImGui plugin, and Python NEAT Flappy Bird AI.",
+      "category": "postmortem",
+      "categoryLabel": "Postmortem",
+      "date": "2026-02-06",
+      "displayDate": "Feb 6, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/flapbot.png",
+      "tags": [
+        "Postmortem",
+        "C++",
+        "SFML",
+        "ImGui",
+        "NEAT AI",
+        "Python"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Gem Odyssey (Semester 1) — Building an 8×8 Match-3 Engine in C++ & SFML",
+          "date": "2024-07-02",
+          "displayDate": "July 2, 2024",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Looking back at where my real graphical game programming began: <em>Gem Odyssey</em>, my first-semester C++ and <strong>SFML</strong> match-3 puzzle game shipped on July 2, 2024 inside <code>game.cpp</code>.</p><h3>What changed</h3><ul><li>Built a complete 8×8 puzzle grid supporting 6 distinct gem types, mouse-click adjacent swapping, and horizontal/vertical match-3 detection in <code>game.cpp</code>.</li><li>Implemented gravity refills so matched gaps collapse smoothly downward and fresh gems cascade in from the top.</li><li>Added a ticking countdown timer, score counter, and clean SFML menu navigation.</li></ul><h3>Problems I hit</h3><p>Detecting cascading chain reactions after gems dropped into newly cleared slots initially missed secondary matches until match evaluation ran in a clean settle loop until the board stabilized.</p><h3>What I learned</h3><p>Building your very first graphical game in raw C++ and SFML teaches you how sprites, textures, event polling, and grid algorithms actually work under the hood.</p><h3>Next devlog</h3><p>Break down Gem Odyssey's special destroyer gems, combo multipliers, and full documentation.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Gem Odyssey — Special Destroyer Gems, Combos & Technical Docs",
+          "date": "2024-07-02",
+          "displayDate": "July 2, 2024",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Didn't stop at basic 3-in-a-row matching — layered in special 4+ match destroyer mechanics, combo chains, and wrote full multi-section technical documentation in <code>README.md</code>.</p><h3>What changed</h3><ul><li>Implemented special gems formed by 4+ matches capable of blasting entire rows and columns as destroyer powerups.</li><li>Built a combo multiplier system rewarding cascading matches while racing against the countdown clock.</li><li>Authored a structured 10-section <code>README.md</code> covering compilation flags (<code>-lsfml-graphics -lsfml-window -lsfml-system</code>), architecture, and troubleshooting.</li></ul><h3>Problems I hit</h3><p>Triggering a row-destroyer gem that hit another special gem risked recursive clear bugs; marking pending clears cleanly in a pass array prevented double-counting and infinite loops.</p><h3>What I learned</h3><p>Documenting installation steps and code architecture right after finishing a semester project turns coursework into an actual portfolio piece.</p><h3>Next devlog</h3><p>Revisit the 3 pure C++ console games I built that exact same week.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Console C++ Classics — Guessing Game, Hangman & Tic-Tac-Toe",
+          "date": "2024-07-05",
+          "displayDate": "July 5, 2024",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Three days after uploading <em>Gem Odyssey</em>, I archived my earliest C++ terminal games together in the <code>Games</code> repository — pure standard-library logic without a single sprite or library.</p><h3>What changed</h3><ul><li>Published <code>Guessing Game.cpp</code> practicing random seeding, loop bounds, and hint logic.</li><li>Published <code>Hangman.cpp</code> practicing string state masking, guess history tracking, and ASCII life states.</li><li>Published two iterations of terminal Tic-Tac-Toe (<code>Tic Tac Toe.cpp</code> and <code>Tic Tac Toe 2.cpp</code>) refining win-condition checks and turn handling.</li></ul><h3>Problems I hit</h3><p>Handling invalid non-integer terminal inputs cleanly without trapping <code>std::cin</code> in an infinite error loop was a classic early C++ rite of passage.</p><h3>What I learned</h3><p>Comparing <code>Tic Tac Toe.cpp</code> from July 2024 against my networked Unity Relay Tic-Tac-Toe in January 2026 is a super motivating snapshot of growth.</p><h3>Next devlog</h3><p>Fast-forward a year to June 2025: merging my first outside contributor PR on Gem Odyssey.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Gem Odyssey — Merging an Open-Source Contributor Pull Request",
+          "date": "2025-06-10",
+          "displayDate": "June 10, 2025",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Nearly a full year after shipping <em>Gem Odyssey</em>, the repo received a real GitHub pull request (<strong>PR #1</strong> from <code>abdulahshoaib/documentation</code>) improving and refining the project documentation.</p><h3>What changed</h3><ul><li>Reviewed the incoming documentation fixes and formatting cleanup in <code>README.md</code>.</li><li>Merged <strong>PR #1</strong> cleanly into <code>Gem-Odyssey</code> main on June 10, 2025.</li><li>Verified build instructions and markdown links stayed accurate for Windows, macOS, and Linux SFML setups.</li></ul><h3>Problems I hit</h3><p>Realized how valuable clean repo structure and clear docs are when someone else clones your project a year later and wants to contribute.</p><h3>What I learned</h3><p>Good documentation invites collaboration — even on first-semester university projects.</p><h3>Next devlog</h3><p>Step up to Semester 2's biggest C++ + SFML challenge: building a complete Chess engine with legal move validation.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Chess in C++ & SFML — Board Representation & Legal Move Validation",
+          "date": "2026-01-23",
+          "displayDate": "January 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Published my Semester 2 end-of-term project on January 23, 2026: a fully playable graphical <strong>Chess</strong> game built in C++ and SFML across <code>chess.cpp</code> and <code>Umairproj.cpp</code>.</p><h3>What changed</h3><ul><li>Implemented full 8×8 board state, piece rendering, drag/click selection, and turn alternation in SFML.</li><li>Coded legal move validation for pawns, knights, bishops, rooks, queens, and kings — including ray-blocking checks so sliding pieces can't phase through other pieces.</li><li>Enforced check safety and end-of-game detection so players cannot leave their own king exposed.</li></ul><h3>Problems I hit</h3><p>Validating pins and check-escaping moves is deceptively tricky compared to basic piece vectors — simulating a candidate move on a temporary board state and verifying king safety afterward proved way cleaner than writing fragile special-case rules.</p><h3>What I learned</h3><p>Chess is an unbeatable exercise in state validation and edge-case thinking: if your move generator handles pins and checks cleanly, you can debug almost any tactical game system.</p><h3>Next devlog</h3><p>Jump into native C++ game modding: building a Rocket League AutoChat plugin with Dear ImGui and DirectX 11.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Rocket League AutoChat Plugin — Native C++ Modding & ImGui DX11 Setup",
+          "date": "2026-02-04",
+          "displayDate": "February 4, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Pivoted into real-time game modding on February 4, 2026 by starting <code>rocketleague-autochat-plugin</code> — a native C++ BakkesMod plugin with an in-game Dear ImGui overlay for customizable auto-chat triggers and live match telemetry.</p><h3>What changed</h3><ul><li>Set up the native C++ plugin harness across <code>AutoChat.h</code>, <code>AutoChat.cpp</code>, <code>pch.h/cpp</code>, <code>logging.h</code>, and <code>version.h</code>.</li><li>Integrated the complete Dear ImGui DirectX 11 + Win32 UI stack (<code>GuiBase.h/cpp</code>, <code>imgui_impl_dx11.cpp</code>, <code>imgui_impl_win32.cpp</code>, <code>imgui_stdlib.cpp</code>, custom widgets &amp; searchable combos).</li><li>Hooked Rocket League match events so chat automation responds cleanly without freezing the game thread.</li></ul><h3>Problems I hit</h3><p>Working inside a host game's live memory and DirectX 11 process means any null wrapper dereference crashes the entire game immediately — guarding every game-wrapper pointer before reading state became rule #1.</p><h3>What I learned</h3><p>Building a real ImGui + C++ plugin inside a AAA title gives you massive respect for defensive null-checking, ABI boundaries, and lightweight UI overlays.</p><h3>Next devlog</h3><p>Wire up live match statistics inside the AutoChat plugin.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Rocket League Plugin — Live Match Stats Tracking & Overlay Polish",
+          "date": "2026-02-06",
+          "displayDate": "February 6, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Across February 5–6 I extended <code>AutoChat.cpp</code> beyond simple macro triggers by hooking live Rocket League match statistics directly into the plugin's UI and chat formatting pipeline.</p><h3>What changed</h3><ul><li>Implemented live player/match stat extraction and verification inside <code>AutoChat.cpp</code> (\"stats working...\" on Feb 5).</li><li>Completed full stat integration and ImGui overlay configuration (\"stats added\" on Feb 6) inside <code>GuiBase.cpp</code>.</li><li>Added clean debug logging via <code>logging.h</code> to inspect live Rocket League hook events reliably during matches.</li></ul><h3>Problems I hit</h3><p>Match stats aren't always populated cleanly during freeplay, kickoffs, or post-match transitions — checking active match state before formatting stats prevented bogus zeroed outputs.</p><h3>What I learned</h3><p>Dear ImGui makes iterating on native C++ tools ridiculously fast — sliders, searchable combos, and live telemetry panels take minutes instead of hours.</p><h3>Next devlog</h3><p>Switch gears to Python and machine learning: rebuilding Flappy Bird to train an unbeatable AI with NEAT!</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: FlapBot AI — Rebuilding Flappy Bird in Pygame for Fast Simulation",
+          "date": "2026-02-06",
+          "displayDate": "February 6, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Later on February 6 I shifted to Python + <strong>Pygame</strong> to build <em>FlapBot</em> (<code>flappy-bird-AI/flappyBird.py</code>) — recreating Flappy Bird cleanly from scratch specifically so dozens of AI birds could fly simultaneously in one simulation loop.</p><h3>What changed</h3><ul><li>Built the complete Pygame game loop inside <code>flappyBird.py</code> with <code>Bird</code> physics (parabolic displacement, terminal velocity clamping, tilt rotation, and 3-frame wing flap animation).</li><li>Implemented scrolling base ground, randomized pipe gaps, and pixel-perfect sprite mask collisions.</li><li>Structured the loop to support tracking an entire population of simultaneous birds instead of a single human player.</li></ul><h3>Problems I hit</h3><p>Simple bounding-box collisions unfairly killed birds whose transparent sprite corners brushed a pipe edge; using Pygame pixel masks gave the neural network clean, honest collision signals.</p><h3>What I learned</h3><p>Writing an AI-ready game simulation means separating \"who decides to flap\" cleanly from bird physics — once <code>bird.jump()</code> is decoupled from keyboard input, plugging in neural networks is trivial.</p><h3>Next devlog</h3><p>Plug in the NEAT neuroevolution library and watch generations of birds learn to play Flappy Bird flawlessly.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: FlapBot AI — Training Unbeatable Birds with NEAT Neuroevolution",
+          "date": "2026-02-06",
+          "displayDate": "February 6, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Wired the <strong>NEAT</strong> (NeuroEvolution of Augmenting Topologies) Python library straight into <code>flappyBird.py</code>, fed each bird clean spatial inputs, sculpted a survival + pipe-clear fitness reward, and watched generation after generation evolve into an unbeatable Flappy Bird pilot!</p><h3>What changed</h3><ul><li>Connected <code>neat</code> genomes and feed-forward neural networks to every active <code>Bird</code> in each generation (<code>gen</code> counter displayed live on screen).</li><li>Fed each network three lean inputs — bird Y position, vertical distance to top pipe, and vertical distance to bottom pipe — outputting a single flap activation threshold.</li><li>Rewarded continuous survival every frame plus strong fitness bonuses per cleared pipe, with <code>pickle</code> support to save winning genomes.</li></ul><h3>Problems I hit</h3><p>Without punishing ceiling hugging or floor skimming, early generations evolved lazy \"stay near the top edge\" local optima; tightening bounds checks and pipe-pass fitness rewards quickly produced smooth center-gap fliers within just a handful of generations!</p><h3>What I learned</h3><p>Minimal, clean feature inputs beat noisy raw pixels every time for small games — watching NEAT converge from chaotic flapping in Gen 1 to effortless infinite flight by Gen 4 never gets old.</p><h3>Next devlog</h3><p>Postmortem complete — from 2024 C++ console apps and SFML Match-3 to 2026 ImGui modding, Raylib arcade games, and NEAT AI!</p>"
         }
       ]
     },
