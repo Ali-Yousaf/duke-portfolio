@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:44:04.576Z",
+  "updatedAt": "2026-12-14T01:49:16.889Z",
   "categories": [
     {
       "id": "devlog",
@@ -134,6 +134,35 @@
           "displayDate": "December 14, 2026",
           "readTime": "2 min read",
           "html": "<h3>What I worked on</h3><p>Not every prototype explodes into 50 scripts overnight: some start as clean URP seeds waiting for their full jam sprint. Documenting two freshly initialized repos in my Unity lab: <em>Something Scary</em> (August 9) and <em>JFTP Game Jam</em> (December 14).</p><h3>What changed</h3><ul><li>Initialized <strong>something-scary</strong> on August 9, 2026 as a clean URP horror playground right alongside my summer multiplayer horror experiments.</li><li>Checked in <strong>JFTP-Game-Jam</strong> on December 14, 2026 with a fresh URP Unity setup ready for rapid prototyping.</li><li>Standardized clean project templates, gitignore hygiene, and Unity URP settings so jam hour #1 goes straight into gameplay instead of fighting package imports.</li></ul><h3>Problems I hit</h3><p>Forgetting Unity's Library/Temp gitignore rules on a fresh repo can accidentally commit gigabytes of cache, verifying clean initial check-ins up front keeps every jam repo lean.</p><h3>What I learned</h3><p>Keeping a sketchbook of experiments, from 47-script Mini Jam ships like Box Collider 2D down to 1-commit seeds, captures the honest messy creative energy of indie dev.</p><h3>Next devlog</h3><p>Play Box Collider 2D inside the 3D World, and stay tuned as JFTP Game Jam grows!</p>"
+        }
+      ]
+    },
+    {
+      "slug": "unity-object-pooling",
+      "title": "Zero-GC Object Pooling | Unity Tip",
+      "excerpt": "Stop frame hitches caused by Instantiate() and Destroy() spam in bullet-hell and arcade games using Unity built-in ObjectPool<T>.",
+      "category": "unity-tips",
+      "categoryLabel": "Unity Tip",
+      "date": "2026-12-14",
+      "displayDate": "Dec 14, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/devlog-cover-imgs/unity-tip-object-pooling.jpg",
+      "tags": [
+        "Unity",
+        "Performance",
+        "C#",
+        "Memory",
+        "Optimization"
+      ],
+      "devlogs": [
+        {
+          "id": "tip-3",
+          "title": "Unity Tip #3 | Zero-GC Object Pooling",
+          "date": "2026-12-14",
+          "displayDate": "December 14, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>The Problem</h3><p>In fast-paced 2D shooters like <em>Overdrive</em> or endless arcade games, calling <code>Instantiate()</code> and <code>Destroy()</code> dozens of times per second for bullets, particles, and coins creates steady garbage-collection spikes. On WebGL and mobile builds, those spikes feel like random micro-stutters right in the middle of combat.</p><h3>The Wrong Way</h3><pre><code>public void Fire()\n{\n    var bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);\n    Destroy(bullet, 2f);\n}</code></pre><p>Every shot allocates fresh memory and destroys an object a moment later, forcing Unity to churn through heap memory and invoke GC pauses.</p><h3>The Better Approach | Built-in ObjectPool&lt;T&gt;</h3><p>Since Unity 2021+, you do not even need to write a custom pool from scratch. The <code>UnityEngine.Pool</code> namespace ships with a fast, battle-tested generic <code>ObjectPool&lt;T&gt;</code>.</p><pre><code>using UnityEngine;\nusing UnityEngine.Pool;\n\npublic class BulletSpawner : MonoBehaviour\n{\n    [SerializeField] private Bullet bulletPrefab;\n    private ObjectPool&lt;Bullet&gt; pool;\n\n    private void Awake()\n    {\n        pool = new ObjectPool&lt;Bullet&gt;(\n            createFunc: () =&gt; Instantiate(bulletPrefab),\n            actionOnGet: b =&gt; b.gameObject.SetActive(true),\n            actionOnRelease: b =&gt; b.gameObject.SetActive(false),\n            actionOnDestroy: b =&gt; Destroy(b.gameObject),\n            collectionCheck: false,\n            defaultCapacity: 32,\n            maxSize: 128\n        );\n    }\n\n    public void Fire(Vector3 pos, Quaternion rot)\n    {\n        Bullet b = pool.Get();\n        b.transform.SetPositionAndRotation(pos, rot);\n        b.Init(() =&gt; pool.Release(b));\n    }\n}</code></pre><h3>Reset State Every Time You Pull</h3><p>The #1 pooling bug is forgetting to reset velocity, trails, or hit flags when reusing an object. Always clear runtime state inside your pooled item's <code>Init()</code> method.</p><pre><code>public void Init(System.Action onDone)\n{\n    releaseCallback = onDone;\n    rb.linearVelocity = Vector2.zero;\n    trail.Clear();\n    hasHit = false;\n}</code></pre><h3>Why It Matters</h3><ul><li>Eliminates runtime allocation spikes during heavy bullet waves and explosions.</li><li>Keeps WebGL and mobile frame pacing rock steady.</li><li>Caps worst-case memory with <code>maxSize</code> so runaway spawners cannot crash the game.</li><li>Requires only ~25 lines of clean, built-in C#.</li></ul><h3>When Is It Okay to Skip?</h3><p>You do not need pooling for one-off UI modals, boss rooms, or objects spawned once every few minutes. Save pooling for high-frequency spawns: bullets, damage numbers, coins, footsteps, and hit sparks.</p><h3>Takeaway</h3><p>Reuse what you spawn often. Unity's built-in <code>ObjectPool&lt;T&gt;</code> removes GC stutter while keeping your spawner scripts crisp and easy to maintain.</p>"
         }
       ]
     },
