@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:09:44.990Z",
+  "updatedAt": "2026-12-14T01:12:16.779Z",
   "categories": [
     {
       "id": "devlog",
@@ -44,6 +44,99 @@
     }
   ],
   "articles": [
+    {
+      "slug": "knights-forever",
+      "title": "Knights Forever — Devlogs",
+      "excerpt": "Building a 2D action-adventure knight prototype in Unity (22 commits & 2 merged PRs) — fluid animation trees, DOTween health juice, melee combat, collectibles, and a 5-potion buff system.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-10-11",
+      "displayDate": "Oct 11, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": null,
+      "tags": [
+        "Devlog",
+        "Unity",
+        "2D Action",
+        "DOTween",
+        "RPG"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Project Setup & 2D Knight Movement",
+          "date": "2026-10-08",
+          "displayDate": "October 8, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off <em>Knights Forever</em> on October 8 with a disciplined branch-based Unity workflow, starting with the 2D scene foundation and crisp knight movement in <code>PlayerController.cs</code>.</p><h3>What changed</h3><ul><li>Initialized the Unity 2D repository and scene baseline (including the starter <code>Welcome2DScript.cs</code> setup).</li><li>Cut the <code>player</code> feature branch to build character systems cleanly in isolation.</li><li>Implemented responsive movement physics and facing control inside <code>PlayerController.cs</code>.</li></ul><h3>Problems I hit</h3><p>Tuning acceleration and stopping friction so a heavy armored knight still feels agile took a few rapid Inspector passes.</p><h3>What I learned</h3><p>Using dedicated feature branches (<code>player</code>, <code>collectibles</code>) right from day one makes refactoring Unity systems much less stressful.</p><h3>Next devlog</h3><p>Wire up the knight's Animator and animation trees.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Animation Trees & Knight Combat States",
+          "date": "2026-10-08",
+          "displayDate": "October 8, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Layered full sprite animations and Animator Blend Trees onto <code>PlayerController.cs</code> so running, idling, and directional transitions feel fluid instead of rigid.</p><h3>What changed</h3><ul><li>Configured Unity Animator states and Blend Trees for smooth movement transitions.</li><li>Connected movement speed and directional parameters directly from <code>PlayerController.cs</code>.</li><li>Cleaned up transition exit times so switching directions mid-stride reacts instantaneously.</li></ul><h3>Problems I hit</h3><p>Blend Tree thresholds briefly stalled on diagonal idle states until last-facing direction vectors were cached cleanly before velocity hit zero.</p><h3>What I learned</h3><p>Clean animation trees set up early make dropping in hurt frames and attack swings later almost plug-and-play.</p><h3>Next devlog</h3><p>Build the player health bar, import DOTween, and add punchy damage animations.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Health System, DOTween Juice & Hurt Feedback",
+          "date": "2026-10-08",
+          "displayDate": "October 8, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Built the core player health system, imported the DOTween package, and wired up animated health bar reactions alongside the knight's hurt animation.</p><h3>What changed</h3><ul><li>Implemented health tracking, damage intake, and hurt state hooks inside <code>PlayerHealth.cs</code>.</li><li>Created <code>HealthBar.cs</code> and imported DOTween to drive smooth bar fills, punch scales, and shake reactions on health pickups and hits.</li><li>Connected damage triggers to play the knight's hurt animation cleanly without locking movement permanently.</li></ul><h3>Problems I hit</h3><p>Taking rapid hits stacked multiple DOTween punch tweens on the health bar, slowly drifting its scale out of alignment until I added <code>DOComplete()</code> before starting each new hit tween.</p><h3>What I learned</h3><p>Five lines of DOTween on UI elements like <code>HealthBar.cs</code> give a prototype immediate studio-grade tactility.</p><h3>Next devlog</h3><p>Polish the test scene and merge PR #1 (<code>player</code>) cleanly into main.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Merging the Player Branch (PR #1) & Scene Setup",
+          "date": "2026-10-08",
+          "displayDate": "October 8, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up Day 1 by reviewing the entire player controller, animation tree, and DOTween health bar stack, merging <strong>PR #1 (player)</strong> into main, and tidying up the playground scene.</p><h3>What changed</h3><ul><li>Verified end-to-end movement, animation states, hurt reactions, and health bar tweening across repeated test runs.</li><li>Merged <strong>PR #1 from Ali-Yousaf/player</strong> locking in the complete knight character foundation.</li><li>Applied minor scene layout updates to prepare open room for testing items, combat, and potions.</li></ul><h3>Problems I hit</h3><p>Minor prefab override drift between the scene instance and the player prefab needed to be applied cleanly before merging so future branches inherit identical defaults.</p><h3>What I learned</h3><p>Merging small, verified milestones like the player foundation keeps Unity scenes clean and prevents painful YAML merge conflicts.</p><h3>Next devlog</h3><p>Start the collectibles system, beginning with pickupable coins.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: First Collectible — Coins & Pickup Architecture",
+          "date": "2026-10-09",
+          "displayDate": "October 9, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>On October 9 I kicked off the collectibles pillar by building a reusable pickup base class and implementing the game's first collectible: shiny gold coins.</p><h3>What changed</h3><ul><li>Created the shared <code>PickupItem.cs</code> base script handling trigger detection, collection audio/visual cues, and clean destruction.</li><li>Implemented <code>CoinItem.cs</code> extending the pickup flow for currency rewards.</li><li>Verified collision layers so only the player triggers pickups and items never interfere with combat hitboxes.</li></ul><h3>Problems I hit</h3><p>Trigger colliders on coins initially interacted with the player's attack zone; assigning collectibles to a dedicated layer kept trigger filtering crystal clear.</p><h3>What I learned</h3><p>A lightweight <code>PickupItem.cs</code> base class turns adding five different potion types later into a breeze.</p><h3>Next devlog</h3><p>Lay out the broader collectibles hierarchy and build <code>PlayerAttack.cs</code>.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Modular Collectibles Layout & PlayerAttack",
+          "date": "2026-10-11",
+          "displayDate": "October 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Opened October 11 on the <code>collectibles</code> branch by structuring the full collectible inheritance layout and implementing the knight's melee attack system in <code>PlayerAttack.cs</code>.</p><h3>What changed</h3><ul><li>Structured the collectibles hierarchy around <code>PickupItem.cs</code> so coins and timed potions share unified pickup behavior.</li><li>Implemented melee swing input, cooldown windows, and attack animation hooks in <code>PlayerAttack.cs</code>.</li><li>Updated scene prefabs and hit-layer configurations to test melee damage scaling cleanly.</li></ul><h3>Problems I hit</h3><p>Triggering an attack while taking damage briefly caused the attack animation and hurt animation to contend in the Animator; giving hurt priority while resetting attack flags cleaned it up.</p><h3>What I learned</h3><p>Keeping attack logic cleanly separated in <code>PlayerAttack.cs</code> makes adding Strength Potion damage multipliers dead simple.</p><h3>Next devlog</h3><p>Start crafting gameplay-changing potions, beginning with Shield and Speed potions.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Shield & Speed Potions",
+          "date": "2026-10-11",
+          "displayDate": "October 11, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Implemented the first two active combat potions — Shield and Speed — letting the knight soak incoming damage or zip across the arena on demand.</p><h3>What changed</h3><ul><li>Built <code>ShieldPotionItem.cs</code> to grant temporary damage mitigation upon pickup.</li><li>Built <code>SpeedPotionItem.cs</code> to temporarily boost movement speed inside <code>PlayerController.cs</code>.</li><li>Tested stacking pickups to make sure speed multipliers never drifted permanently away from base knight speed.</li></ul><h3>Problems I hit</h3><p>Picking up a second Speed Potion while the first was still active originally multiplied the already-boosted speed instead of refreshing the timer — a classic buff bug!</p><h3>What I learned</h3><p>Buffs should always calculate off a clean base stat and refresh duration cleanly rather than stacking raw multipliers blindly.</p><h3>Next devlog</h3><p>Complete the 5-potion alchemy roster with Health, Strength, and Invisibility potions.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Expanding the Potion Roster — Health, Strength & Invisibility",
+          "date": "2026-10-11",
+          "displayDate": "October 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Filled out the knight's full alchemy lineup by adding three more distinct potion pickups: instant healing, raw attack boosts, and stealth invisibility.</p><h3>What changed</h3><ul><li>Added <code>HealthPotionItem.cs</code> wired directly into <code>PlayerHealth.cs</code> and DOTween heal juice on <code>HealthBar.cs</code>.</li><li>Added <code>StrengthPotionItem.cs</code> to amplify melee damage output inside <code>PlayerAttack.cs</code>.</li><li>Added <code>InvisPotionItem.cs</code> to apply temporary stealth visual/detection states.</li></ul><h3>Problems I hit</h3><p>As five separate potion scripts each tried to manage their own coroutines and timers on destroyed pickup objects, coroutines died the instant the pickup GameObject was destroyed!</p><h3>What I learned</h3><p>Pickup objects should be pure triggers — never host timed buff coroutines on an object that destroys itself on collection.</p><h3>Next devlog</h3><p>Refactor all five potions onto a centralized <code>PlayerPotionManager.cs</code> and merge PR #2.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Centralizing PlayerPotionManager & Merging PR #2",
+          "date": "2026-10-11",
+          "displayDate": "October 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Executed a clean architectural refactor to solve pickup coroutine lifecycles: moved all timed buff tracking onto <code>PlayerPotionManager.cs</code> attached directly to the knight, then merged <strong>PR #2 (collectibles)</strong>.</p><h3>What changed</h3><ul><li>Created <code>PlayerPotionManager.cs</code> on the player GameObject to own active timers, refreshes, and clean teardown for Shield, Speed, Strength, Health, and Invisibility potions.</li><li>Rewired all five potion scripts (<code>ShieldPotionItem.cs</code>, <code>SpeedPotionItem.cs</code>, <code>StrengthPotionItem.cs</code>, <code>HealthPotionItem.cs</code>, <code>InvisPotionItem.cs</code>) to simply delegate effect activation to <code>PlayerPotionManager.cs</code>.</li><li>Refactored <code>PlayerAttack.cs</code>, applied scene updates, and merged <strong>PR #2 from Ali-Yousaf/collectibles</strong> into main.</li></ul><h3>Problems I hit</h3><p>Ensuring overlapping timers (like Speed + Strength + Invisibility active simultaneously) all expired independently required tracking individual coroutines/timers per buff type inside <code>PlayerPotionManager.cs</code>.</p><h3>What I learned</h3><p>Centralizing status effects on the player entity is one of the cleanest patterns in Unity RPG dev — pickups stay dumb and lightweight, while timers survive reliably forever.</p><h3>Next devlog</h3><p>Core knight combat and potion architecture complete and merged cleanly!</p>"
+        }
+      ]
+    },
     {
       "slug": "unity-centralized-update-system",
       "title": "Stop Putting Update() on Everything",
@@ -255,6 +348,99 @@
       ]
     },
     {
+      "slug": "didzis-game-jam-1",
+      "title": "Gravity Falls (Didzis Game Jam) — Devlogs",
+      "excerpt": "5-day Unity jam sprint (25 commits) building Gravity Falls — a gravity-flipping puzzle platformer with interactive doors, custom tilesets, portals, collectible stars, and a bonus endless mode.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-07-31",
+      "displayDate": "Jul 31, 2026",
+      "author": "Duke",
+      "featured": true,
+      "coverImage": "assets/icons/gravityfalls.png",
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Game Jam",
+        "2D Platformer",
+        "Gravity"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Jam Kickoff & Gravity-Flip Platformer Vision",
+          "date": "2026-07-27",
+          "displayDate": "July 27, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Started Didzis Game Jam #1 on July 27 with a clean, single-hook puzzle-platformer idea: instead of traditional jumping, the player flips gravity to fall between ceilings, floors, buttons, and hazards.</p><h3>What changed</h3><ul><li>Initialized the Unity 2D project structure, physics layers, and core game loop container in <code>GameManager.cs</code>.</li><li>Created a crisp stylized backdrop using <code>GradientBackgroundShader.shader</code> so silhouettes and platforms pop instantly.</li><li>Scoped the jam tightly around handcrafted puzzle rooms plus an arcade endless twist if time allowed.</li></ul><h3>Problems I hit</h3><p>Keeping physics crisp on a gravity-flipper means preventing mid-air flip spam from turning puzzles into flying — planning grounded checks upfront avoided major design rewrites.</p><h3>What I learned</h3><p>A single strong verb like gravity-flipping gives you an entire jam's worth of puzzle mechanics without bloating controls.</p><h3>Next devlog</h3><p>Implement <code>GravityController.cs</code> and make flipping feel weighty and responsive.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Building & Fixing GravityController.cs",
+          "date": "2026-07-28",
+          "displayDate": "July 28, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Spent the first half of Day 2 writing and tuning <code>GravityController.cs</code> — inverting Rigidbody2D gravity scale, flipping character orientation cleanly, and locking down edge cases when players slam into ceilings.</p><h3>What changed</h3><ul><li>Implemented core gravity inversion and ground/ceiling detection inside <code>GravityController.cs</code>.</li><li>Fixed orientation flip glitches and coyote/contact timing bugs in a follow-up patch commit.</li><li>Tuned fall acceleration so switching gravity feels snappy instead of sluggish.</li></ul><h3>Problems I hit</h3><p>The initial ground check only looked downward along world <code>Vector2.down</code>, which broke the moment gravity inverted; switching checks to align dynamically with current gravity direction solved it cleanly.</p><h3>What I learned</h3><p>Any mechanic that inverts world physics needs direction-relative raycasts everywhere — hardcoded down vectors will haunt you immediately.</p><h3>Next devlog</h3><p>Make levels dangerous with tile hazard deaths and wire up sound effects.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Tile Hazard Deaths & AudioManager",
+          "date": "2026-07-28",
+          "displayDate": "July 28, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>With movement feeling dialed in, I wired up instant hazard detection on spike/danger tilemaps and dropped in a centralized <code>AudioManager.cs</code> so flips, impacts, and restarts all carry real audio feedback.</p><h3>What changed</h3><ul><li>Built <code>DeathFromTiles.cs</code> to detect fatal Tilemap contacts and trigger clean fail/respawn handling through <code>GameManager.cs</code>.</li><li>Added <code>AudioManager.cs</code> to manage gravity-flip SFX, button clicks, death sounds, and background music cleanly.</li><li>Ran a quick tuning pass (\"wewewewe:\") adjusting respawn snappy-ness so dying never breaks rhythm.</li></ul><h3>Problems I hit</h3><p>Triggering a tilemap death on the exact physics frame as a gravity flip occasionally played the death sound twice before reload locked input.</p><h3>What I learned</h3><p>Fast respawns are non-negotiable in precision gravity games — guarding death state with a single boolean stops double triggers and keeps retries instant.</p><h3>Next devlog</h3><p>Add smooth screen fades, a level loader, and juicy camera effects.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Screen Fades, LevelLoader & Camera Juice",
+          "date": "2026-07-29",
+          "displayDate": "July 29, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Day 3 kicked off with presentation polish: smooth screen-fade transitions between scenes, a dedicated <code>LevelLoader.cs</code>, level finish gates, and reactive camera shakes on every heavy gravity slam.</p><h3>What changed</h3><ul><li>Implemented fade-in/fade-out transitions and async scene routing in <code>LevelLoader.cs</code> and <code>Finish.cs</code>.</li><li>Built <code>CameraEffects.cs</code> to add subtle impact shake and framing motion when flipping gravity or hitting hazards.</li><li>Wired smooth scene transition timing so retries and next-level loads feel effortless.</li></ul><h3>Problems I hit</h3><p>Loading the next scene immediately on trigger overlap cut off the finish sound effect; delaying load behind the screen fade solved both visual polish and audio cutoff.</p><h3>What I learned</h3><p>Building <code>LevelLoader.cs</code> and <code>CameraEffects.cs</code> mid-jam makes every new level you design afterward automatically feel twice as polished.</p><h3>Next devlog</h3><p>Introduce puzzle mechanics: pressure buttons, animated doors, and particle feedback.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Interactive Doors, Pressure Buttons & Particles",
+          "date": "2026-07-29",
+          "displayDate": "July 29, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Turned the platformer into a true puzzle game by adding ceiling- and floor-mounted pressure buttons that animate locked doors open with crisp particle bursts.</p><h3>What changed</h3><ul><li>Built <code>DoorButton.cs</code> to detect player triggers, play activation particles, and signal linked barriers.</li><li>Implemented <code>DoorOpen.cs</code> with dedicated door-opening animations and collider deactivation timing.</li><li>Layered activation sound effects and particle bursts so the player gets instant visual confirmation across the room.</li></ul><h3>Problems I hit</h3><p>Door colliders stayed active for half a second too long during the open animation, clipping fast-moving players who rushed straight through after pressing a button.</p><h3>What I learned</h3><p>In fast-paced platformers, erring generously on disabling door colliders early feels responsive and fair.</p><h3>Next devlog</h3><p>Add collectible stars for optional challenge and craft a custom tileset.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Collectible Stars & Custom Tileset",
+          "date": "2026-07-29",
+          "displayDate": "July 29, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Finished Day 3 by giving players an optional mastery goal in every room — floating collectible stars — and swapping placeholder blocks for a cohesive custom tileset.</p><h3>What changed</h3><ul><li>Implemented collectible tracking across <code>CollectibleStar.cs</code>, <code>StarsManager.cs</code>, and bobbing idle motion in <code>FloatAnimation.cs</code>.</li><li>Designed and sliced a custom tileset so walls, floors, ceilings, and hazard tiles read clearly at a glance.</li><li>Wired star counters into level persistence so players can chase 100% completion.</li></ul><h3>Problems I hit</h3><p>Standard Unity tile slicing initially left thin sub-pixel seams between adjacent tiles until I adjusted pixel-per-unit padding and sprite compression settings.</p><h3>What I learned</h3><p>Optional collectibles positioned in risky gravity-flip arcs naturally create two difficulty tiers inside the exact same level layout.</p><h3>Next devlog</h3><p>Design three full puzzle levels, build the settings panel, and finish the main menu.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Three Handcrafted Levels, Settings & Main Menu",
+          "date": "2026-07-30",
+          "displayDate": "July 30, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Day 4 was all about content and presentation: built three full puzzle stages, added player settings and menu navigation, and gave UI labels playful motion.</p><h3>What changed</h3><ul><li>Designed and playtested 3 handcrafted puzzle levels ramping up button, door, and spike-corridor challenges.</li><li>Built <code>MenuManager.cs</code> with level selection, audio/player settings, and bouncy typography via <code>UITextBounce.cs</code>.</li><li>Added extra tile variety and fixed level geometry snags caught during full playthroughs.</li></ul><h3>Problems I hit</h3><p>Level 2 had a blind gravity-flip drop where spikes sat right outside the camera view; nudging the tile layout and adding visual lead-in stars made the drop fair and readable.</p><h3>What I learned</h3><p>Playing your own levels cold after a short break immediately exposes blind jumps that felt obvious while editing the tilemap.</p><h3>Next devlog</h3><p>Add teleporting portals and build a surprise Endless Mode before the jam deadline.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: PortalController & Endless Gravity Mode",
+          "date": "2026-07-30",
+          "displayDate": "July 30, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>With the campaign levels solid, I added two huge replayability hooks on July 30: momentum-preserving portals via <code>PortalController.cs</code> and a full horizontal-scrolling Endless Mode combining gravity-flipping with pipe dodging and star pickups.</p><h3>What changed</h3><ul><li>Built <code>PortalController.cs</code> to warp the player cleanly between paired portal anchors without infinite teleport loops.</li><li>Created Endless Mode from scratch using <code>CameraFollowX.cs</code>, <code>BorderFollowX.cs</code>, <code>PipeSpawner.cs</code>, <code>StarSpawner.cs</code>, and cleanup in <code>DestroyPipe.cs</code>.</li><li>Wired Endless Mode directly into <code>MenuManager.cs</code> alongside the main puzzle levels.</li></ul><h3>Problems I hit</h3><p>Paired portals initially ping-ponged the player back and forth on entry until I added a brief exit cooldown flag inside <code>PortalController.cs</code>.</p><h3>What I learned</h3><p>Reusing your core movement script (<code>GravityController.cs</code>) inside a side-scrolling Endless Mode gives jam judges huge replay value in just a few focused scripts.</p><h3>Next devlog</h3><p>Final bug sweep, WebGL export checks, and shipping Gravity Falls.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Finalization & Shipping Gravity Falls",
+          "date": "2026-07-31",
+          "displayDate": "July 31, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Closed out Didzis Game Jam #1 on July 31 with a full end-to-end QA pass across all campaign levels, portals, settings persistence, and Endless Mode before packaging and shipping the final build.</p><h3>What changed</h3><ul><li>Completed final level collision checks, star counter resets, and audio mix balancing across menus and gameplay.</li><li>Verified Endless Mode pipe cleanup in <code>DestroyPipe.cs</code> so extended runs never leak off-screen GameObjects.</li><li>Tagged and shipped the finalized build (\"game is finalized and shipped\") for itch.io and WebGL play.</li></ul><h3>Problems I hit</h3><p>WebGL audio autoplay restrictions muted menu music until first user click, which required verifying that <code>AudioManager.cs</code> gracefully resumed on menu interaction.</p><h3>What I learned</h3><p>Shipping 25 tight commits across 5 days proved how much polish you can pack into a solo jam entry when core mechanics lock in by Day 2.</p><h3>Next devlog</h3><p>Gravity Falls is live — play it directly inside the 3D World or on itch.io!</p>"
+        }
+      ]
+    },
+    {
       "slug": "better-flappy-bird",
       "title": "Better Flappy Bird — Devlogs",
       "excerpt": "Developing a modern mobile take on Flappy Bird in Unity across 33 commits — modular powerups, magnet & coin upgrades, info panels, Unity Ads monetization, moving pipes, and a day-night cycle.",
@@ -344,6 +530,99 @@
           "displayDate": "July 22, 2026",
           "readTime": "3 min read",
           "html": "<h3>What I worked on</h3><p>For the final feature commit on July 22, I implemented a dynamic Day & Night background transition so extended arcade runs feel visually alive as your score climbs.</p><h3>What changed</h3><ul><li>Built smooth sky, lighting, and backdrop blending inside <code>BackgroundTransition.cs</code>.</li><li>Coordinated environmental layers with <code>Parallax.cs</code> so dusk, night, and dawn phases cycle seamlessly without hitching frame times.</li><li>Adjusted foreground pipe and coin contrast so pickups stay unmistakably readable even during the darkest night phase.</li></ul><h3>Problems I hit</h3><p>First pass nighttime palettes made dark pipe edges blend into the sky; nudging silhouette brightness and coin glow restored instant visual clarity.</p><h3>What I learned</h3><p>Visual progression tied to survival time rewards skilled players with a sense of journey — even in a single-button endless flyer.</p><h3>Next devlog</h3><p>Project feature-complete! Play Better Flappy Bird in the 3D World or on itch.io.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "gmc-winter-game-jam",
+      "title": "GMC Winter Game Jam (Cat Chaos) — Devlogs",
+      "excerpt": "6-day Unity jam build (18 commits) starring a chaotic pet cat — fetch & ball throwing, petting & feeding, dynamic cat emotions, owner countdown timers, and Chess, GeoGuess & Math minigames.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-07-18",
+      "displayDate": "Jul 18, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": null,
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Game Jam",
+        "Minigames",
+        "Simulation"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Jam Kickoff & Building the Cat Controller",
+          "date": "2026-07-13",
+          "displayDate": "July 13, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Started the GMC Winter Game Jam on July 13 with a cozy-chaotic pet sim premise: keep your moody cat entertained, fed, and happy while juggling quirky household tasks before the owner timer runs out.</p><h3>What changed</h3><ul><li>Initialized the Unity project and central state coordination in <code>GameManager.cs</code>.</li><li>Built the core movement, navigation, and interaction state machine in <code>CatController.cs</code>.</li><li>Added foundational cat sprites and Animator states so the cat felt expressive from hour one.</li></ul><h3>Problems I hit</h3><p>Making an autonomous cat feel mischievous without wandering permanently off-screen required bounding roam points inside the play area early.</p><h3>What I learned</h3><p>In a character-driven jam game, getting the star character moving and emoting on Day 1 gives the entire project immediate personality.</p><h3>Next devlog</h3><p>Add fetch mechanics, cat pickup carrying, and ball throwing.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Cat Animations, Fetch & Ball Throwing",
+          "date": "2026-07-13",
+          "displayDate": "July 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Turned the cat from a wandering sprite into an interactive playmate on Day 1 by wiring up animations, ball throwing, and pickup/fetch behavior.</p><h3>What changed</h3><ul><li>Implemented ball aiming and launch physics in <code>ThrowBall.cs</code>.</li><li>Built pickup, carry, and drop logic inside <code>CatPickup.cs</code> so the cat can chase down thrown toys and bring them back.</li><li>Connected fetch triggers directly into <code>CatController.cs</code> animation states.</li></ul><h3>Problems I hit</h3><p>When the cat grabbed the ball mid-bounce, physics impulses occasionally launched the cat sideways until I disabled ball Rigidbody simulation while parented to the cat's mouth.</p><h3>What I learned</h3><p>Kinematic-while-carried is a lifesaver pattern for any Unity pickup and throw system.</p><h3>Next devlog</h3><p>Layer in petting, feeding, and eating loops to round out core cat care.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Petting, Feeding & Core Care Interactions",
+          "date": "2026-07-14",
+          "displayDate": "July 14, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Spent Day 2 (July 14) fleshing out the tactile pet-care verbs — petting the cat, pouring food bowls, and watching the cat trot over to eat.</p><h3>What changed</h3><ul><li>Implemented tactile petting interactions in <code>PetCat.cs</code> with playful feedback.</li><li>Built the feeding pipeline across <code>GiveFood.cs</code> and <code>CatEat.cs</code> so dropping food immediately attracts a hungry cat.</li><li>Tuned interaction ranges and animation blending so transitions from fetch to eating feel natural.</li></ul><h3>Problems I hit</h3><p>Spamming food bowls while the cat was already mid-meal caused <code>CatEat.cs</code> to restart its eating coroutine repeatedly until I guarded active meal states.</p><h3>What I learned</h3><p>Small, distinct scripts (<code>PetCat.cs</code>, <code>GiveFood.cs</code>, <code>CatEat.cs</code>) make it super fast to iterate on pet behaviors without breaking <code>CatController.cs</code>.</p><h3>Next devlog</h3><p>Give the cat real personality with dynamic emotions and stat tracking.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Cat Emotions & Stat Management",
+          "date": "2026-07-15",
+          "displayDate": "July 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>On July 15 I brought the cat's mood system to life — tracking hunger, happiness, and energy inside <code>CatStats.cs</code> and driving visible emotion controllers that change how the cat behaves.</p><h3>What changed</h3><ul><li>Implemented live stat decay and restoration inside <code>CatStats.cs</code> tied to petting, feeding, and fetch sessions.</li><li>Added dedicated cat emotion states and visual emotion controllers so players can read the cat's mood at a glance.</li><li>Hooked emotion thresholds into <code>CatController.cs</code> so a grumpy or hungry cat acts differently than a happy one.</li></ul><h3>Problems I hit</h3><p>Rapidly crossing an emotion threshold back and forth caused visual mood icons to flicker rapidly; adding hysteresis thresholds smoothed mood shifts cleanly.</p><h3>What I learned</h3><p>Visible emotional feedback turns raw float meters into an endearing creature the player genuinely wants to keep happy.</p><h3>Next devlog</h3><p>Squash ball-throw physics glitches and polish interaction edge cases.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Fixing Ball Throw Physics & Interaction Glitches",
+          "date": "2026-07-15",
+          "displayDate": "July 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Dedicated the second half of July 15 to a thorough bug-fix sweep (\"fixed some shi\" and \"fixed ball throw\") targeting throw arcs, pickup handoffs, and emotion-state edge cases.</p><h3>What changed</h3><ul><li>Fixed erratic release velocities and aim vectors in <code>ThrowBall.cs</code> so throws feel predictable and fun.</li><li>Cleaned up pickup/release collisions in <code>CatPickup.cs</code> so the ball never clips out of bounds.</li><li>Patched interaction conflicts when clicking to pet the cat while holding the ball.</li></ul><h3>Problems I hit</h3><p>Cursor raycasts hit both the cat collider and the held ball collider on the same click, accidentally triggering a pet animation mid-throw.</p><h3>What I learned</h3><p>Prioritizing cursor interaction states (holding toy vs empty hand) prevents frustrating misclicks in point-and-click pet sims.</p><h3>Next devlog</h3><p>Add a dialogue system for story/owner beats and build a clean level loader.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Dialogue Manager & Level Transitions",
+          "date": "2026-07-16",
+          "displayDate": "July 16, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>On July 16 I built the narrative glue around the sandbox — a reusable <code>DialogManager.cs</code> for owner banter and tutorial prompts, plus <code>LevelLoader.cs</code> to tie scenes together cleanly.</p><h3>What changed</h3><ul><li>Implemented queued dialogue lines and typewriter-style prompts in <code>DialogManager.cs</code>.</li><li>Created <code>LevelLoader.cs</code> to manage transitions between menus, main playroom scenes, and endings.</li><li>Connected introductory dialogue cues so first-time jam players immediately understand their goals.</li></ul><h3>Problems I hit</h3><p>Clicking rapidly to advance dialogue accidentally registered as world clicks behind the dialogue box until UI raycast blocking was enforced while dialogue is open.</p><h3>What I learned</h3><p>Blocking gameplay raycasts cleanly during dialogue boxes is a tiny detail that immediately stops jarring unintended actions.</p><h3>Next devlog</h3><p>Build a chaotic trio of embedded minigames: Chess, GeoGuess, and Math!</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Building the Minigame Suite — Chess, GeoGuess & Math",
+          "date": "2026-07-17",
+          "displayDate": "July 17, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>July 17 was peak jam ambition: built a full multi-genre minigame orchestrator with three wildly different bite-sized challenges players have to complete while keeping their cat under control.</p><h3>What changed</h3><ul><li>Built <code>MinigameManager.cs</code> to launch, pause, score, and return cleanly from embedded challenges.</li><li>Implemented three distinct minigames: puzzle moves in <code>ChessMinigame.cs</code>, location spotting in <code>GeoGuessMinigame.cs</code>, and quick arithmetic in <code>MathMinigame.cs</code>.</li><li>Connected minigame completions directly into player progression rewards.</li></ul><h3>Problems I hit</h3><p>Switching focus between an active minigame panel and the live cat room initially let background hotkeys fire accidentally inside minigame prompts.</p><h3>What I learned</h3><p>Having a single <code>MinigameManager.cs</code> own modal open/close state makes adding wildly varied jam minigames clean and modular.</p><h3>Next devlog</h3><p>Tie minigames and cat chores together with a Mission Manager and Owner Countdown Timer.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Mission Indicators & Owner Countdown Pressure",
+          "date": "2026-07-17",
+          "displayDate": "July 17, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>With minigames and cat care both working independently, I connected them into a cohesive loop using missions, directional indicators, and a ticking owner timer.</p><h3>What changed</h3><ul><li>Built <code>MissionManager.cs</code> to sequence active objectives across cat care and minigames.</li><li>Added clear visual signposting via <code>MissionIndicator.cs</code> so players always know which chore or minigame needs attention next.</li><li>Implemented <code>OwnerTimerManager.cs</code> to create rising deadline tension as the clock counts down.</li></ul><h3>Problems I hit</h3><p>Without <code>MissionIndicator.cs</code>, playtesters spent too long hunting for the next active station — adding a crisp indicator immediately tightened the pace.</p><h3>What I learned</h3><p>Multitasking jam games live or die by visual signposting: players should feel pressured by the clock, never confused about what to click.</p><h3>Next devlog</h3><p>Add the visual progress bar, wire up win/loss Game Over logic, and wrap the jam build.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Progress Bar, Game Over Logic & Jam Submission",
+          "date": "2026-07-18",
+          "displayDate": "July 18, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Closed out the GMC Winter Game Jam on July 18 by wiring up full Game Over conditions, adding an unmistakable HUD progress bar, and running final playtests across all systems.</p><h3>What changed</h3><ul><li>Implemented clear completion tracking in <code>ProgressBar.cs</code> tied to <code>MissionManager.cs</code>.</li><li>Built fail and win state transitions in <code>GameManager.cs</code> triggered by <code>OwnerTimerManager.cs</code> and <code>CatStats.cs</code> extremes.</li><li>Completed end-to-end jam verification from opening dialogue through minigames to win/loss screens.</li></ul><h3>Problems I hit</h3><p>Finishing the final mission on the exact second the owner timer expired triggered both win and lose overlays briefly — locking terminal game state in <code>GameManager.cs</code> solved the race condition.</p><h3>What I learned</h3><p>Packing a pet AI, emotion system, dialogue manager, and three distinct minigames into 6 days taught me how powerful modular manager scripts are under jam deadlines.</p><h3>Next devlog</h3><p>GMC Winter Game Jam build complete!</p>"
         }
       ]
     },
@@ -538,6 +817,99 @@
           "displayDate": "April 10, 2026",
           "readTime": "3 min read",
           "html": "<h3>What I worked on</h3><p>Wrapped up the dungeon crawler build on April 10 by fixing the remaining shield behavior bugs and connecting the full finale — rescuing the Princess, playing the ending cutscene, and stabilizing save/game-over flows.</p><h3>What changed</h3><ul><li>Fixed shield durability and mitigation edge cases across <code>ShieldItem.cs</code> and <code>ShieldUIManager.cs</code>.</li><li>Implemented the rescue finale with <code>PrincessMovement.cs</code>, <code>EndingSequence.cs</code>, and <code>EndSceneText.cs</code>.</li><li>Hardened fail/restart transitions and shared data helpers in <code>GameOver.cs</code>, <code>DatabaseManager.cs</code>, and <code>GlobalHelper.cs</code>.</li></ul><h3>Problems I hit</h3><p>Triggering the shield right as a trap or enemy strike connected could leave the shield visual stuck active after its charges depleted — fixed by enforcing cleanup inside the damage resolution callback.</p><h3>What I learned</h3><p>Finishing a game all the way to a playable ending sequence — even a compact one — forces every system (health, keys, traps, quests, UI) to actually work together cleanly.</p><h3>Next devlog</h3><p>Play Dungeon Crawler directly in the 3D World or on itch.io!</p>"
+        }
+      ]
+    },
+    {
+      "slug": "chill-jam-14",
+      "title": "Blade in the Storm (Chill Jam 14) — Devlogs",
+      "excerpt": "12-day Unity action-platformer build (16 commits, 37 scripts) for Chill Jam 14 — ninja sword & shuriken combat, dynamic control remapping chaos, blindness shaders, Death Bringer spells, and bomb enemies.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-02-20",
+      "displayDate": "Feb 20, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/icons/bladeinthestorm.png",
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Game Jam",
+        "2D Action",
+        "Shaders"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Jam Kickoff & 2D Ninja Action Framework",
+          "date": "2026-02-09",
+          "displayDate": "February 9, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off Chill Jam 14 on February 9 with the concept for <em>Blade in the Storm</em> — a tight 2D ninja action-platformer where the storm itself messes with the player through sudden chaos modifiers.</p><h3>What changed</h3><ul><li>Initialized the Unity project, scene architecture, and core manager scripts (<code>GameManager.cs</code>, <code>MainMenuManager.cs</code>, <code>AudioManager.cs</code>).</li><li>Built crisp 2D horizontal movement and jump physics in <code>PlayerMovement.cs</code> paired with smooth tracking in <code>CameraFollow.cs</code>.</li><li>Defined clean folder separation for Player, Enemies, Chaos, UI, and World scripts so the 37-script codebase stayed navigable.</li></ul><h3>Problems I hit</h3><p>Early camera tracking felt stiff during rapid turnarounds; smoothing damping offsets inside <code>CameraFollow.cs</code> made platforming instantly easier to read.</p><h3>What I learned</h3><p>Starting an action-platformer with crisp movement and clean script folders makes layering complex combat and enemy AI later way smoother.</p><h3>Next devlog</h3><p>Hook up full ninja animations and sprite flipping.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Character Animation Pipeline & Sprite Flipping",
+          "date": "2026-02-10",
+          "displayDate": "February 10, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Dedicated February 10 to wiring up the ninja's full sprite animation state machine — idle, run, jump, fall, hurt, and attack transitions — alongside clean directional flipping.</p><h3>What changed</h3><ul><li>Built <code>PlayerAnimationController.cs</code> to sync Rigidbody velocity and combat triggers cleanly with Animator parameters.</li><li>Separated horizontal facing logic into <code>PlayerSpriteFlip.cs</code> so weapon hitboxes and shuriken spawn points flip reliably alongside the sprite.</li><li>Fixed animator exit-time delays that made jumping out of a run feel sluggish.</li></ul><h3>Problems I hit</h3><p>Flipping only <code>SpriteRenderer.flipX</code> left the child sword hitbox stuck on the right side — switching to clean transform/direction synchronization in <code>PlayerSpriteFlip.cs</code> fixed both visuals and hitboxes together.</p><h3>What I learned</h3><p>Zeroing out Unity Animator transition exit times on player actions is essential for crisp 2D combat responsiveness.</p><h3>Next devlog</h3><p>Implement melee sword swings, throwable shurikens, and player health.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Sword Combat, Shuriken Throws & Player Health",
+          "date": "2026-02-11",
+          "displayDate": "February 11, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>February 11 brought the combat loop online! Connected melee slashes, ranged shuriken throws with limited pickups, and the full player health and healing pipeline.</p><h3>What changed</h3><ul><li>Built melee slashing with <code>PlayerCombat.cs</code> and dedicated collision detection in <code>SwordHitbox.cs</code>.</li><li>Added ranged shurikens across <code>PlayerThrow.cs</code>, <code>Shuriken.cs</code>, <code>ShurikenPickable.cs</code>, and HUD ammo display in <code>ShurikenCountUI.cs</code>.</li><li>Implemented player HP, damage invulnerability, and pickups via <code>PlayerHealth.cs</code>, <code>HealthBar.cs</code>, and <code>HealPlayer.cs</code>.</li></ul><h3>Problems I hit</h3><p>Holding down the attack key originally re-triggered <code>SwordHitbox.cs</code> continuously without waiting for cooldown recovery; adding explicit attack cadence windows restored rhythmic slashing.</p><h3>What I learned</h3><p>Pairing unlimited melee slashes with scarce, pickable shurikens naturally creates fun risk-reward decisions during dense fights.</p><h3>Next devlog</h3><p>Introduce the signature \"Storm\" twist: live input remapping, chaos events, and a blindness shader.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Storm Chaos — Live Input Remapping & Blindness Shader",
+          "date": "2026-02-12",
+          "displayDate": "February 12, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Built the defining hook of <em>Blade in the Storm</em> on February 12: a chaos system that scrambles your controls on the fly, shakes the camera, and dims visibility with a custom blindness shader.</p><h3>What changed</h3><ul><li>Implemented dynamic key scrambling and live UI prompts via <code>ChaosManager.cs</code>, <code>Remapping.cs</code>, and <code>RemapUIManager.cs</code>.</li><li>Authored <code>BlindnessShader.shader</code> to tighten visibility around the ninja during intense storm surges.</li><li>Added combat juice and disorientation cues with <code>HitPause.cs</code>, <code>CameraShake.cs</code>, and <code>RandomCameraShake.cs</code>.</li></ul><h3>Problems I hit</h3><p>Scrambling movement keys silently felt unfair until <code>RemapUIManager.cs</code> clearly flashed the newly bound keys on screen before chaos locked in.</p><h3>What I learned</h3><p>Chaotic modifiers are hilarious and thrilling when clearly telegraphed — players love adapting to scrambled keys as long as the UI tells them what just happened.</p><h3>Next devlog</h3><p>Build the first major foe: the spell-casting Death Bringer.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Death Bringer Enemy & Dark Spell Attacks",
+          "date": "2026-02-13",
+          "displayDate": "February 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Introduced the centerpiece adversary on February 13: the Death Bringer, backed by a modular enemy foundation that tracks health, directional facing, and ranged spell summoning.</p><h3>What changed</h3><ul><li>Built the core enemy architecture in <code>EnemyController.cs</code>, <code>EnemyFlipper.cs</code>, <code>EnemyHealth.cs</code>, and overhead <code>EnemyHealthBar.cs</code>.</li><li>Implemented targeted spell casting in <code>DeathBringerSpell.cs</code> with clear windup animations before damage frames strike.</li><li>Verified sword and shuriken damage routing against enemy hitboxes.</li></ul><h3>Problems I hit</h3><p>Death Bringer spells initially spawned directly on the player with zero telegraph delay; adding a brief anticipation frame gave players a satisfying dash-or-jump escape window.</p><h3>What I learned</h3><p>Giving enemies readable health bars and spell windups turns fights into tense dances rather than trade-damage slugfests.</p><h3>Next devlog</h3><p>Polish enemy combat feel, add knockback physics, and build Enemy #2.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Enemy Polish, Knockback & Second Enemy Archetype",
+          "date": "2026-02-13",
+          "displayDate": "February 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Later on February 13 I ran a full enemy polish pass — adding punchy hit knockback, tuning contact damage, and rolling out a second enemy archetype to vary encounter pacing.</p><h3>What changed</h3><ul><li>Added directional recoil physics in <code>Knockback.cs</code> and unified contact hits inside <code>EnemyDamage.cs</code>.</li><li>Added Enemy #2 onto the shared <code>EnemyController.cs</code> and <code>EnemyHealth.cs</code> pipeline to force different spacing from the Death Bringer.</li><li>Paired sword impacts with <code>HitPause.cs</code> micro-freezes so every strike lands with weight.</li></ul><h3>Problems I hit</h3><p>Applying knockback directly while <code>PlayerMovement.cs</code> overwrote <code>velocity.x</code> each FixedUpdate instantly canceled the recoil — temporarily yielding horizontal movement control during knockback fixed the feel completely.</p><h3>What I learned</h3><p>Impact freeze plus crisp directional knockback transforms basic 2D box overlaps into deeply satisfying swordplay.</p><h3>Next devlog</h3><p>Add the volatile Bomb enemy and complete the Game Over & hazard loop.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Bomb Enemy, Instant Death & Game Over Flow",
+          "date": "2026-02-14",
+          "displayDate": "February 14, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Expanded the enemy roster on February 14 with a volatile Bomb enemy that forces aggressive spacing, then wired up pitfall instant deaths and a clean Game Over screen.</p><h3>What changed</h3><ul><li>Created the Bomb enemy using <code>BombController.cs</code> and <code>BombHealth.cs</code> for explosive proximity pressure.</li><li>Added environmental fall/hazard handling in <code>InstantDeath.cs</code> and full retry navigation via <code>GameOverUI.cs</code>.</li><li>Fixed small combat and respawn state bugs so restarting cleanly resets scrambled controls and HP.</li></ul><h3>Problems I hit</h3><p>Dying while a chaos control-remap modifier was active originally carried the scrambled keybinds over into the next run until <code>ChaosManager.cs</code> reset bindings on Game Over.</p><h3>What I learned</h3><p>Any global modifier like control remapping needs an airtight reset hook in both retry and main-menu transitions.</p><h3>Next devlog</h3><p>Construct the level geometry using Unity Tilemaps, portals, and finish triggers.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Building the Storm World with Unity Tilemaps",
+          "date": "2026-02-15",
+          "displayDate": "February 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Replaced the flat test floor on February 15 with full Unity Tilemaps, sculpting vertical platforms, combat arenas, portal shortcuts, and a proper stage finish.</p><h3>What changed</h3><ul><li>Laid out multi-tier platforming geometry using Unity Tilemaps and Composite Colliders for snag-free running.</li><li>Added stage traversal and completion hooks with <code>Portal.cs</code> and <code>Finish.cs</code>.</li><li>Placed <code>ShurikenPickable.cs</code> and <code>HealPlayer.cs</code> refills along rewarding risk-reward routes.</li></ul><h3>Problems I hit</h3><p>Standard per-tile BoxColliders occasionally caught the player's feet on flat ground seams; switching to a Tilemap Composite Collider 2D eliminated edge snags instantly.</p><h3>What I learned</h3><p>Verticality makes melee-plus-shuriken combat shine — platforms give players clever angles to dodge Death Bringer spells and bait bombs.</p><h3>Next devlog</h3><p>Populate the map with environmental props, finalize enemy spawners, and wrap up final polish.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Props, Enemy Spawners, Completed Map & Final Touches",
+          "date": "2026-02-20",
+          "displayDate": "February 20, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Across February 19–20 I dressed the entire map with atmospheric storm props, locked down wave spawning via <code>EnemySpawner.cs</code>, completed the full stage layout, and shipped final touches for Chill Jam 14.</p><h3>What changed</h3><ul><li>Placed foreground and background environmental props across the completed map to sell the storm-swept atmosphere.</li><li>Fixed spawn positioning and wave triggers in <code>EnemySpawner.cs</code> so enemies never materialize mid-air or inside walls.</li><li>Balanced chaos cadence, audio levels in <code>AudioManager.cs</code>, and menu flow in <code>MainMenuManager.cs</code> for final submission.</li></ul><h3>Problems I hit</h3><p>Testing full runs with <code>BlindnessShader.shader</code> active revealed a couple of platform gaps that were slightly too wide to read in low visibility — tightening jump arcs and placing subtle prop landmarks fixed them.</p><h3>What I learned</h3><p>Finishing 37 cleanly scoped scripts across 12 days gave me a reusable 2D action toolkit (combat, knockback, hit-pause, shaders) I kept building on in future jams.</p><h3>Next devlog</h3><p>Blade in the Storm is shipped! Try surviving the storm in the 3D World or on itch.io.</p>"
         }
       ]
     }
