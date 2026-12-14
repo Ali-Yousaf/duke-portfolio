@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:12:16.779Z",
+  "updatedAt": "2026-12-14T01:14:21.247Z",
   "categories": [
     {
       "id": "devlog",
@@ -44,6 +44,99 @@
     }
   ],
   "articles": [
+    {
+      "slug": "unity-indie-experiments",
+      "title": "Unity Mini-Jams & Prototypes (Box Collider 2D, Growing Virus & Ragebait) — Devlogs",
+      "excerpt": "Chronicle of my rapid Unity experiments & jam prototypes — Ragebait 3D physics trolling, Box Collider 2D (Mini Jam 187, 47 scripts), Growing Virus cellular spread, and fresh horror/jam seeds.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-12-14",
+      "displayDate": "Dec 14, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/icons/boxcollider2d.png",
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Mini Jam",
+        "Prototypes",
+        "Experiments"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Ragebait — 3D First/Third-Person Sandbox & RigidBody Push",
+          "date": "2025-12-12",
+          "displayDate": "December 12, 2025",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off a chaotic 3D comedy prototype called <em>Ragebait</em> on December 12, 2025 — setting up Unity's Starter Assets character controllers with URP triplanar shading and physical object pushing to see how funny troll physics could get.</p><h3>What changed</h3><ul><li>Initialized the 3D URP project with both <code>FirstPersonController.cs</code> and <code>ThirdPersonController.cs</code> alongside <code>StarterAssetsInputs.cs</code> and touch fallbacks (<code>TouchscreenInput.cs</code>, <code>VirtualInput.cs</code>).</li><li>Configured physical prop collisions with <code>BasicRigidBodyPush.cs</code> so running into props sends them tumbling realistically.</li><li>Leveraged <code>Triplanar.shader</code> and <code>ArmatureShader.shader</code> for clean prototype geometry readability without slow UV unwrapping.</li></ul><h3>Problems I hit</h3><p>Switching between desktop keyboard/mouse and virtual mobile input bindings required keeping <code>MobileDisableAutoSwitchControls.cs</code> wired properly so test scenes wouldn't swallow mouse look.</p><h3>What I learned</h3><p>Unity's Starter Assets + triplanar prototyping shaders let you test a wild 3D gameplay gag in under an hour.</p><h3>Next devlog</h3><p>Add throwable physics props to dial up the Ragebait chaos.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Ragebait — Physics Throwables & Troll Design",
+          "date": "2025-12-12",
+          "displayDate": "December 12, 2025",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Built the signature interaction of <em>Ragebait</em> in the second commit of the day: grabbing and chucking physics objects across the room using <code>PlayerThrow.cs</code>.</p><h3>What changed</h3><ul><li>Implemented forward impulse launching and throw trajectories inside <code>PlayerThrow.cs</code>.</li><li>Tuned object mass, drag, and knock-on chain reactions with <code>BasicRigidBodyPush.cs</code>.</li><li>Verified camera-aligned aim vectors so thrown props fly exactly where the crosshair points.</li></ul><h3>Problems I hit</h3><p>Spawning a throwable too close to the player's capsule collider caused immediate self-collision that ricocheted the prop backwards into your own face — offsetting the launch anchor cleanly forward solved it.</p><h3>What I learned</h3><p>Even tiny two-commit prototypes teach super transferable 3D physics tricks — I reused this exact camera-aligned throw math in later co-op Unity builds.</p><h3>Next devlog</h3><p>Jump into Mini Jam 187 to build a full 47-script 2D action platformer: Box Collider 2D!</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Box Collider 2D (Mini Jam 187) — \"Duality\" & Core Combat",
+          "date": "2026-01-13",
+          "displayDate": "January 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Built <em>Box Collider 2D</em> for <strong>Mini Jam 187</strong> (Theme: <em>\"Duality\"</em>, Limitation: <em>\"Everything at a cost\"</em>) — packing 47 C# scripts and a custom gradient shader into a tight 2D action platformer where every upgrade comes with a catch.</p><h3>What changed</h3><ul><li>Built tight platforming and laser combat across <code>PlayerController.cs</code>, <code>PlayerShoot.cs</code>, <code>PlayerHealth.cs</code>, and <code>Laser.cs</code>.</li><li>Added responsive juice with <code>CameraFollow.cs</code>, <code>CameraShake.cs</code>, <code>FlashColors.cs</code>, and <code>GradientBackgroundShader.shader</code>.</li><li>Guided first-time jam players smoothly using <code>ShowTutorialText.cs</code>, <code>TextManagerScript.cs</code>, and <code>TutorailEnd.cs</code>.</li></ul><h3>Problems I hit</h3><p>Communicating the \"Everything at a cost\" limitation cleanly without walls of tutorial text took several rewrites of <code>ShowTutorialText.cs</code> prompts.</p><h3>What I learned</h3><p>Jam limitations are secret superpowers — forcing every powerup to carry a trade-off immediately gives players meaningful tactical choices.</p><h3>Next devlog</h3><p>Break down the risk-reward powerup bars, buffs, and mobile controls inside Box Collider 2D.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Box Collider 2D — Risk-Reward Buffs, Bars & Mobile Controls",
+          "date": "2026-01-13",
+          "displayDate": "January 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Designed a modular powerup and resource-bar architecture for <em>Box Collider 2D</em> so players can push speed, jump height, strength, and health — while managing recharge trade-offs and optional touch controls.</p><h3>What changed</h3><ul><li>Created the base pickup pipeline in <code>PowerUp.cs</code>, <code>PowerupEffect.cs</code>, <code>PowerUpSpawner.cs</code>, <code>PickupItemAnim.cs</code>, and <code>PowerupUIManager.cs</code>.</li><li>Implemented four distinct stat modifiers: <code>HighJump.cs</code>, <code>SpeedUp.cs</code>, <code>Strength.cs</code>, and <code>HealthBuff.cs</code>.</li><li>Built asymmetric bar recharge timers with <code>SlowBarRefill.cs</code> and <code>SpeedBarRefill.cs</code> to embody the \"Duality\" cost mechanic.</li><li>Wired full touch buttons via <code>MobileButtonHandler.cs</code> alongside <code>PauseMenuManager.cs</code>, <code>VolumeSetting.cs</code>, and <code>GameAudioManager.cs</code>.</li></ul><h3>Problems I hit</h3><p>Supporting both keyboard and on-screen <code>MobileButtonHandler.cs</code> simultaneously required merging digital hold flags cleanly inside <code>PlayerController.cs</code> so releasing one didn't cancel the other.</p><h3>What I learned</h3><p>Separating <code>PowerupEffect.cs</code> from <code>PowerUpSpawner.cs</code> and UI bars made adding four distinct abilities fast even under Mini Jam pressure.</p><h3>Next devlog</h3><p>Dive into Box Collider 2D's enemies, disappearing platforms, portals, and secret collectibles.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Box Collider 2D — Flying Enemies, Portals & Secret Rooms",
+          "date": "2026-01-13",
+          "displayDate": "January 13, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Filled out <em>Box Collider 2D</em>'s stages with diverse enemies, dynamic platforming traps, portal warps, speedrun timers, and hidden collectibles so every level rewarded exploration and precision.</p><h3>What changed</h3><ul><li>Implemented patrolling, shooting, and aerial threats via <code>EnemyMove.cs</code>, <code>EnemyShoots.cs</code>, <code>FlyingEnemy.cs</code>, <code>EnemyHealth.cs</code>, <code>EnemyKillManager.cs</code>, and <code>WaveSpawner.cs</code>.</li><li>Built interactive level hazards: <code>ObjectDisappear.cs</code>, <code>ObjectMoveForward.cs</code>, <code>ObjectsFalling.cs</code>, <code>ObjectsTrigger.cs</code>, and <code>PortalController.cs</code>.</li><li>Added replayability through <code>Diamond.cs</code>, <code>SecretItemPickUp.cs</code>, <code>TimerHandler.cs</code>, <code>FinishLine.cs</code>, <code>LevelMenuManager.cs</code>, and <code>LevelCompletePanelHandler.cs</code>.</li></ul><h3>Problems I hit</h3><p><code>ObjectsFalling.cs</code> traps triggered early when enemies flew through their trigger boxes; restricting trigger detection strictly to the Player tag fixed false drops.</p><h3>What I learned</h3><p>Shipping a 47-script game for Mini Jam 187 gave me battle-tested managers for portals, wave spawners, and timers that carried directly into Overdrive and Gravity Falls.</p><h3>Next devlog</h3><p>Pivot to a totally different vibe in March: a cellular infection arcade prototype called Growing Virus.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Growing Virus — Cellular Infection Concept & Setup",
+          "date": "2026-03-13",
+          "displayDate": "March 13, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Started a tiny biological arcade experiment called <em>Growing Virus</em> on March 13 — imagine a minimalist Petri dish where you pilot a pathogen infecting drifting healthy cells while watching your swarm stats climb.</p><h3>What changed</h3><ul><li>Initialized the lean 2D Unity repo with a custom cellular atmosphere via <code>GradientBackgroundShader.shader</code>.</li><li>Created <code>Stats.cs</code> to track infection counts, spread progression, and live run metrics cleanly.</li><li>Scoped the entire prototype to a handful of laser-focused scripts so the infection chain reaction could shine immediately.</li></ul><h3>Problems I hit</h3><p>Keeping visual clarity when dozens of circular cells cluster together meant choosing bold color contrast between healthy red cells and newly infected hosts right from the start.</p><h3>What I learned</h3><p>Ultra-focused 7-script prototypes are awesome pallet cleansers between massive multi-week projects.</p><h3>Next devlog</h3><p>Build player movement, cellular infection chain reactions, idle jiggle, and burst particles.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Growing Virus — Infection Chain, Cell Shake & Particles",
+          "date": "2026-03-14",
+          "displayDate": "March 14, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Brought the Petri dish to life on March 14 across two rapid commits — wiring up responsive movement, viral transmission logic, organic cell micro-jiggle, and juicy infection particles.</p><h3>What changed</h3><ul><li>Built smooth 2D steering inside <code>PlayerController.cs</code> to weave between floating cells.</li><li>Implemented infection contact and viral propagation across <code>CellInfection.cs</code> and <code>VirusSpread.cs</code>.</li><li>Added organic microscopic life using <code>CellIdleShake.cs</code> and burst particle systems on every fresh infection.</li></ul><h3>Problems I hit</h3><p>Unchecked chain reactions in <code>VirusSpread.cs</code> could double-infect already-converted cells and spike particle bursts; adding a clean infected state guard kept the chain crisp and lag-free.</p><h3>What I learned</h3><p>Adding <code>CellIdleShake.cs</code> plus a tiny burst particle turns plain Unity circles into something that genuinely feels alive under a microscope.</p><h3>Next devlog</h3><p>Add a continuous red cell spawner so the ecosystem keeps growing.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Growing Virus — Dynamic Red Cell Spawner",
+          "date": "2026-03-15",
+          "displayDate": "March 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up the 3-day <em>Growing Virus</em> prototype on March 15 by adding a continuous <code>RedCellSpawner.cs</code> so fresh healthy cells continuously drift into the dish for sustained chain reactions.</p><h3>What changed</h3><ul><li>Implemented timed wave spawning and boundary placement inside <code>RedCellSpawner.cs</code>.</li><li>Hooked spawned cell infection counts cleanly into <code>Stats.cs</code> so growth scales continuously.</li><li>Tuned spawn rates to balance empty dead-zones against chaotic screen-filling outbreaks.</li></ul><h3>Problems I hit</h3><p>Spawning red cells right on top of the player caused instant free infections without steering; pushing spawn points outside a safe player clearance radius fixed the pacing immediately.</p><h3>What I learned</h3><p>Three days, four commits, seven scripts — and a genuinely hypnotic core mechanic ready whenever I decide to expand it into a full roguelite.</p><h3>Next devlog</h3><p>Log the newest horror and jam repository kickoffs waiting in the pipeline: Something Scary and JFTP Game Jam.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Fresh Jam Seeds — Something Scary & JFTP Game Jam Kickoffs",
+          "date": "2026-12-14",
+          "displayDate": "December 14, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Not every prototype explodes into 50 scripts overnight — some start as clean URP seeds waiting for their full jam sprint. Documenting two freshly initialized repos in my Unity lab: <em>Something Scary</em> (August 9) and <em>JFTP Game Jam</em> (December 14).</p><h3>What changed</h3><ul><li>Initialized <strong>something-scary</strong> on August 9, 2026 as a clean URP horror playground right alongside my summer multiplayer horror experiments.</li><li>Checked in <strong>JFTP-Game-Jam</strong> on December 14, 2026 with a fresh URP Unity setup ready for rapid prototyping.</li><li>Standardized clean project templates, gitignore hygiene, and Unity URP settings so jam hour #1 goes straight into gameplay instead of fighting package imports.</li></ul><h3>Problems I hit</h3><p>Forgetting Unity's Library/Temp gitignore rules on a fresh repo can accidentally commit gigabytes of cache — verifying clean initial check-ins up front keeps every jam repo lean.</p><h3>What I learned</h3><p>Keeping a sketchbook of experiments — from 47-script Mini Jam ships like Box Collider 2D down to 1-commit seeds — captures the honest messy creative energy of indie dev.</p><h3>Next devlog</h3><p>Play Box Collider 2D inside the 3D World, and stay tuned as JFTP Game Jam grows!</p>"
+        }
+      ]
+    },
     {
       "slug": "knights-forever",
       "title": "Knights Forever — Devlogs",
@@ -627,6 +720,99 @@
       ]
     },
     {
+      "slug": "success-probability-0",
+      "title": "Success Probability: 0% — Devlogs",
+      "excerpt": "Building a comedy minigame anthology in Unity (12 commits, Mar–Jul 2026) where every coin flip, lucky draw, number guess, and target shot is playfully stacked against you.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-07-12",
+      "displayDate": "Jul 12, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/icons/sucessprobability0.png",
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Comedy",
+        "Minigames",
+        "UI"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Concept & Menu Setup — A Game Designed Against You",
+          "date": "2026-03-14",
+          "displayDate": "March 14, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off <em>Success Probability: 0%</em> on March 14 with a pure comedy premise: a slick hub of familiar luck and skill minigames where every mechanic is cheekily engineered to crush the player's optimism.</p><h3>What changed</h3><ul><li>Initialized the Unity project and built the main menu hub in <code>MenuManager.cs</code> alongside seamless scene returns in <code>BackToMenu.cs</code>.</li><li>Established a clean shared scene template so each standalone minigame loads fast and drops cleanly back to the hub.</li><li>Mapped out the first wave of \"unwinnable\" minigames so each delivers a distinct punchline.</li></ul><h3>Problems I hit</h3><p>Keeping comedy games snappy means zero bloated loading screens — structuring each minigame as a lightweight, self-contained scene kept iteration fast.</p><h3>What I learned</h3><p>A ridiculous high-concept title instantly guides every design decision: if a mechanic feels fair, it doesn't belong here.</p><h3>Next devlog</h3><p>Build Minigame #1: the rigged Coin Flip.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: Minigame #1 — Rigged Heads-or-Tails Coin Flip",
+          "date": "2026-03-15",
+          "displayDate": "March 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Implemented the first playable minigame on March 15: a deceptively clean Heads-or-Tails coin flip that looks 50/50 until you realize the odds are suspiciously never in your favor.</p><h3>What changed</h3><ul><li>Built the flip physics, spin animations, and rigged outcome resolution in <code>CoinFlip.cs</code> and <code>CoinGameManager.cs</code>.</li><li>Added clean scene initialization and intro pacing via <code>HT_SceneStart.cs</code>.</li><li>Tuned anticipation pause right before the coin lands so every rigged result hits with maximum comedic timing.</li></ul><h3>Problems I hit</h3><p>Making the flip feel physically genuine right up until the reveal required tuning angular spin speed and bounce timing rather than snapping straight to the losing face.</p><h3>What I learned</h3><p>Comedic game feel relies on anticipation — the more convinced the player is that they're about to win, the funnier the twist lands.</p><h3>Next devlog</h3><p>Add two more impossible minigames: Number Guessing and Lucky Draw.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Minigames #2 & #3 — Number Guess & Lucky Draw",
+          "date": "2026-03-15",
+          "displayDate": "March 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Kept the momentum rolling on March 15 by shipping two brand-new minigames back-to-back, expanding the hub from a single joke into an actual anthology.</p><h3>What changed</h3><ul><li>Built <code>NumberGuessManager.cs</code> — an impossible number-guessing duel where your guess always falls hilariously short of the hidden target.</li><li>Implemented <code>LuckyDrawManager.cs</code> — a rigged prize raffle that teases jackpot excitement before pulling the rug out.</li><li>Linked both new scenes cleanly into <code>MenuManager.cs</code> and <code>BackToMenu.cs</code>.</li></ul><h3>Problems I hit</h3><p>Input validation in <code>NumberGuessManager.cs</code> broke when players typed empty strings or non-numeric characters rapidly; guarding input parsing made trolling inputs gracefully handled.</p><h3>What I learned</h3><p>Varying pacing across minigames (quick flip vs deliberate guess vs spinning draw) keeps the anthology funny across repeated clicks.</p><h3>Next devlog</h3><p>Polish visual hierarchy, transitions, and button reactivity across all three minigames.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: First Polish Pass — Timing, Tension & Comedy Beats",
+          "date": "2026-03-17",
+          "displayDate": "March 17, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Returned on March 17 to slow down and audit how each minigame actually feels in a player's hands — tightening result delays, reset flows, and visual clarity.</p><h3>What changed</h3><ul><li>Refined reveal delays and retry resets across <code>CoinGameManager.cs</code>, <code>NumberGuessManager.cs</code>, and <code>LuckyDrawManager.cs</code>.</li><li>Eliminated awkward dead-click windows where buttons could fire twice mid-animation.</li><li>Balanced spacing and contrast so result banners read cleanly at a glance.</li></ul><h3>Problems I hit</h3><p>Spam-clicking retry in <code>CoinGameManager.cs</code> triggered overlapping coroutines that flipped the coin mid-air twice; locking input during active animations cleaned it right up.</p><h3>What I learned</h3><p>Even tiny joke games deserve airtight input locking — accidental coroutine overlap ruins the comedic beat immediately.</p><h3>Next devlog</h3><p>Give buttons and menu navigation proper UI juice.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Button Micro-Interactions & UI Readability",
+          "date": "2026-03-17",
+          "displayDate": "March 17, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Followed the first polish pass with a dedicated UI/UX upgrade focused purely on buttons, hover states, typography alignment, and menu navigation comfort.</p><h3>What changed</h3><ul><li>Polished button states, scale/hover response, and click crispness across <code>MenuManager.cs</code> and every minigame HUD.</li><li>Standardized the return flow in <code>BackToMenu.cs</code> so bouncing between challenges takes a single reliable click.</li><li>Aligned Canvas Scaler anchors so menus look sharp in WebGL iframes as well as full desktop windows.</li></ul><h3>Problems I hit</h3><p>Embedding the build inside narrower WebGL aspect ratios cropped edge buttons on the Lucky Draw screen until anchors and safe margins were unified.</p><h3>What I learned</h3><p>Crisp UI buttons trick the player's brain into taking the rigged challenges seriously — which makes the inevitable 0% outcome even funnier.</p><h3>Next devlog</h3><p>Do a full gameplay polish pass and add music and sound effects.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: Full Gameplay Polish Pass",
+          "date": "2026-03-23",
+          "displayDate": "March 23, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Came back on March 23 to run a complete top-to-bottom gameplay polish sweep before introducing audio — testing every failure state, edge input, and scene reload.</p><h3>What changed</h3><ul><li>Audited state resets across all minigames so returning from the hub never carries stale labels or locked buttons.</li><li>Tightened animation curves on coin flips and draw ticks so every round feels deliberately crafted.</li><li>Cleaned up scene references and unused inspector fields across all manager scripts.</li></ul><h3>Problems I hit</h3><p>Returning to the Coin Flip scene a second time skipped the intro framing inside <code>HT_SceneStart.cs</code> unless initial UI opacities were explicitly reset in <code>Start()</code>.</p><h3>What I learned</h3><p>Playtesting repeated scene-switching loops catches state persistence bugs that single-scene editor runs completely hide.</p><h3>Next devlog</h3><p>Build <code>MusicManager.cs</code> and layer in upbeat music and punchy sound effects.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Soundtrack & Comedic SFX Integration",
+          "date": "2026-03-23",
+          "displayDate": "March 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Added the missing ingredient that sells comedy games more than anything else: persistent upbeat music and deadpan sound effects via <code>MusicManager.cs</code>.</p><h3>What changed</h3><ul><li>Created a persistent <code>MusicManager.cs</code> singleton using <code>DontDestroyOnLoad</code> so background tracks glide uninterrupted across menu and minigame scene loads.</li><li>Hooked up tactile SFX for coin tosses, number guesses, button taps, and dramatic fail reveals.</li><li>Guarded singleton initialization so returning to the title scene never spawns duplicate stacked audio tracks.</li></ul><h3>Problems I hit</h3><p>Navigating back to the main menu originally instantiated a second <code>MusicManager.cs</code>, layering two copies of the soundtrack slightly out of phase until duplicate instance destruction was added in <code>Awake()</code>.</p><h3>What I learned</h3><p>Audio transforms a dry UI gag into genuine laugh-out-loud game feel — a single sad trombone or sharp buzzer carries the whole punchline.</p><h3>Next devlog</h3><p>Return later in the summer to expand the anthology with an action-timing minigame.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Summer Return — Building the Target Hit Minigame",
+          "date": "2026-07-10",
+          "displayDate": "July 10, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Reopened the project in July to expand <em>Success Probability: 0%</em> beyond pure luck games by adding a skill-based illusion: a precision Target Hit minigame powered by <code>TargetHitManager.cs</code>.</p><h3>What changed</h3><ul><li>Designed and coded <code>TargetHitManager.cs</code> featuring a tempting moving target that makes victory look one clean tap away.</li><li>Engineered subtle timing/evasion twists so players swear they almost nailed it — keeping the 0% guarantee intact.</li><li>Wired the new challenge into the menu hub alongside Coin Flip, Number Guess, and Lucky Draw.</li></ul><h3>Problems I hit</h3><p>Early target dodging snapped away so abruptly that players instantly spotted the trick; smoothing evasion reactions right at the last split-second made it hilarious instead of broken.</p><h3>What I learned</h3><p>Adding a pseudo-skill minigame alongside luck minigames makes players double down (\"okay THIS one I can beat\") before realizing the joke.</p><h3>Next devlog</h3><p>Hook up final hub integration, test WebGL export, and finalize the release.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: Final Minigame Integration & Shipping 0% Odds",
+          "date": "2026-07-12",
+          "displayDate": "July 12, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up the July update across two final commits on July 12 — hooking the newest minigame seamlessly into the hub, verifying audio persistence, and shipping the finalized WebGL build.</p><h3>What changed</h3><ul><li>Completed final hub wiring in <code>MenuManager.cs</code> and verified <code>BackToMenu.cs</code> round-trips from every challenge.</li><li>Tested audio levels, Canvas scaling, and retry resets across all 4 minigames (<code>CoinGameManager.cs</code>, <code>NumberGuessManager.cs</code>, <code>LuckyDrawManager.cs</code>, <code>TargetHitManager.cs</code>).</li><li>Shipped the final WebGL build (\"final\") ready for browser play.</li></ul><h3>Problems I hit</h3><p>Verifying Unity Build Settings scene indices caught one misaligned scene order before export — quick catch before publishing!</p><h3>What I learned</h3><p>Compact anthology projects are awesome sandboxes for experimenting with UI juice, audio persistence, and comedic timing without drowning in scope.</p><h3>Next devlog</h3><p>Test your luck — play Success Probability: 0% inside the 3D World or on itch.io!</p>"
+        }
+      ]
+    },
+    {
       "slug": "minimalist-game-jam",
       "title": "Minimalist Game Jam (Overdrive) — Devlogs",
       "excerpt": "Building Overdrive, a top-down minimalist survival shooter in Unity — 87 commits spanning enemy variety, shields, explosive bullets, tank bosses, unlock sequences, and a dark URP maze finale.",
@@ -910,6 +1096,99 @@
           "displayDate": "February 20, 2026",
           "readTime": "3 min read",
           "html": "<h3>What I worked on</h3><p>Across February 19–20 I dressed the entire map with atmospheric storm props, locked down wave spawning via <code>EnemySpawner.cs</code>, completed the full stage layout, and shipped final touches for Chill Jam 14.</p><h3>What changed</h3><ul><li>Placed foreground and background environmental props across the completed map to sell the storm-swept atmosphere.</li><li>Fixed spawn positioning and wave triggers in <code>EnemySpawner.cs</code> so enemies never materialize mid-air or inside walls.</li><li>Balanced chaos cadence, audio levels in <code>AudioManager.cs</code>, and menu flow in <code>MainMenuManager.cs</code> for final submission.</li></ul><h3>Problems I hit</h3><p>Testing full runs with <code>BlindnessShader.shader</code> active revealed a couple of platform gaps that were slightly too wide to read in low visibility — tightening jump arcs and placing subtle prop landmarks fixed them.</p><h3>What I learned</h3><p>Finishing 37 cleanly scoped scripts across 12 days gave me a reusable 2D action toolkit (combat, knockback, hit-pause, shaders) I kept building on in future jams.</p><h3>Next devlog</h3><p>Blade in the Storm is shipped! Try surviving the storm in the 3D World or on itch.io.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "tic-tac-toe-online",
+      "title": "Multiplayer Tic-Tac-Toe (Netcode + Relay) — Devlogs",
+      "excerpt": "Learning online multiplayer architecture in Unity across 11 commits — Netcode for GameObjects, Server/Client RPCs, synchronized turns, animated UI, rematches, and Unity Lobby + Relay.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-01-23",
+      "displayDate": "Jan 23, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/icons/tictactoe.png",
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Multiplayer",
+        "Netcode",
+        "Relay"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1: Netcode for GameObjects Setup & Learning Goals",
+          "date": "2026-01-15",
+          "displayDate": "January 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Started a dedicated multiplayer learning project on January 15: building online Tic-Tac-Toe from scratch using Unity Netcode for GameObjects (NGO) so I could master server authority, RPCs, lobbies, and Relay without drowning in complex 3D physics.</p><h3>What changed</h3><ul><li>Initialized the Unity project with Netcode for GameObjects packages and clean board scene layout.</li><li>Mapped out the 3x3 grid coordinates via <code>GridPosition.cs</code> so board clicks translate cleanly into network-friendly integer indices.</li><li>Set up dual local testing builds (Host + Client) to iterate rapidly on real network synchronization.</li></ul><h3>Problems I hit</h3><p>Before writing a single RPC, deciding whether clients or the host own game state is critical — committing early to full server authority inside <code>GameManager.cs</code> prevented desync chaos.</p><h3>What I learned</h3><p>Tic-Tac-Toe is the ultimate multiplayer lab: tiny ruleset, zero physics noise, and it still forces you to solve every core networking problem cleanly.</p><h3>Next devlog</h3><p>Get my first networked X/O spawns firing over RPCs.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2: First ServerRPC & ClientRPC Symbol Spawning",
+          "date": "2026-01-15",
+          "displayDate": "January 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Got my very first networked visual spawns working across Host and Client! Clicking any tile in <code>GridPosition.cs</code> sends a request to the server, which spawns the synchronized X or O prefab via <code>GameVisualManager.cs</code>.</p><h3>What changed</h3><ul><li>Implemented click-to-grid coordinate reporting in <code>GridPosition.cs</code>.</li><li>Built networked symbol spawning inside <code>GameVisualManager.cs</code> using NGO <code>Rpc</code> calls and registered network prefabs.</li><li>Verified that symbols spawned on the host appear immediately at identical grid slots on connected clients.</li></ul><h3>Problems I hit</h3><p>Early spawn attempts failed silently on the client because the X and O prefabs had a <code>NetworkObject</code> component but hadn't been registered inside the Default NetworkPrefabs list yet.</p><h3>What I learned</h3><p>Always verify NetworkPrefab registration and server ownership first whenever a networked object shows up on Host but vanishes on Client.</p><h3>Next devlog</h3><p>Implement the core turn-based rules and player roles.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3: Designing the Turn-Based Board Architecture",
+          "date": "2026-01-15",
+          "displayDate": "January 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Built the turn system inside <code>GameManager.cs</code> alongside player identity indicators in <code>PlayerUI.cs</code>, assigning Cross vs Circle roles as players join the match.</p><h3>What changed</h3><ul><li>Added <code>PlayerType</code> assignment (Cross for Host, Circle for Client) and 3x3 board state array tracking inside <code>GameManager.cs</code>.</li><li>Prevented players from placing marks on already-occupied cells or acting out of turn.</li><li>Created <code>PlayerUI.cs</code> to display active turn arrows and score readouts for both competitors.</li></ul><h3>Problems I hit</h3><p>Local client state originally tried to guess whose turn was next independently instead of letting the server remain the single source of truth.</p><h3>What I learned</h3><p>In turn-based networking, clients should only ask \"may I click tile (x, y)?\" — the server alone decides if the move is legal and flips the turn.</p><h3>Next devlog</h3><p>Build out the animated UI canvas for clean menus, overlays, and modals.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4: Building the Animated UI Canvas",
+          "date": "2026-01-15",
+          "displayDate": "January 15, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up Day 1 by assembling a polished UI Canvas backed by modular UI animation components so lobby modals, game-over screens, and HUD transitions slide smoothly instead of snapping.</p><h3>What changed</h3><ul><li>Set up the main UI Canvas hierarchy alongside custom animation helpers (<code>AnimatedElement.cs</code>, <code>AnimatedElementsGroup.cs</code>, <code>AnimationPositions.cs</code>, <code>Anchors.cs</code>).</li><li>Wired responsive close controls via <code>CloseButton.cs</code>, <code>EscCloseButton.cs</code>, and <code>UICloseButton.cs</code>.</li><li>Positioned player cards, score counters, and turn indicators cleanly around the 3x3 arena.</li></ul><h3>Problems I hit</h3><p>Raycasting through full-screen UI panels accidentally blocked clicks on the 2D/3D board tiles underneath until transparent containers disabled <code>Raycast Target</code>.</p><h3>What I learned</h3><p>Treating UI polish as part of Day 1 keeps multiplayer testing way more enjoyable because you can clearly see who's Host, who's Client, and whose turn is active.</p><h3>Next devlog</h3><p>Synchronize turn variables, win-line detection, and tie states cleanly across the network.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5: Synchronizing Turns & Win Detection Across Clients",
+          "date": "2026-01-16",
+          "displayDate": "January 16, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Day 2 started with rock-solid synchronization: converted turn tracking and scores into Unity <code>NetworkVariable</code> state and implemented server-side win/draw evaluation with animated winning lines.</p><h3>What changed</h3><ul><li>Synced current active player turn and Cross/Circle scores using NGO <code>NetworkVariable</code> callbacks inside <code>GameManager.cs</code>.</li><li>Added full row, column, and diagonal win detection plus draw detection on the server after every move.</li><li>Hooked <code>GameVisualManager.cs</code> and <code>GameOverUI.cs</code> to draw the winning strike line and pop the victory/defeat/tie banner simultaneously on both machines.</li></ul><h3>Problems I hit</h3><p>When Player 2 joined late, their UI missed the initial turn banner because they weren't subscribed before the first state write — firing an explicit UI refresh inside <code>OnNetworkSpawn()</code> fixed late-join state completely.</p><h3>What I learned</h3><p><code>NetworkVariable.OnValueChanged</code> paired with an initial read in <code>OnNetworkSpawn()</code> guarantees every client renders identical state regardless of join timing.</p><h3>Next devlog</h3><p>Build <code>NetworkManagerUI.cs</code> for effortless Host/Client testing.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6: NetworkManagerUI & Host/Client Connection Flow",
+          "date": "2026-01-16",
+          "displayDate": "January 16, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Added a clean connection interface in <code>NetworkManagerUI.cs</code> so starting a Host session or connecting a Client takes a single click without touching Inspector buttons.</p><h3>What changed</h3><ul><li>Created <code>NetworkManagerUI.cs</code> wiring Host and Client start buttons directly to <code>NetworkManager.Singleton</code>.</li><li>Auto-hid connection controls once a session establishes and surfaced live waiting-for-opponent status in <code>PlayerUI.cs</code>.</li><li>Verified graceful startup ordering so gameplay only begins once two players are connected.</li></ul><h3>Problems I hit</h3><p>Starting a game on Host before Client finished spawning allowed Host to place marks while Client's board wasn't ready; gating game start on <code>OnClientConnectedCallback</code> with 2 connected clients eliminated the race.</p><h3>What I learned</h3><p>Explicitly gating match start on player-count callbacks avoids an entire class of startup desync bugs.</p><h3>Next devlog</h3><p>Implement a complete networked Rematch system and polish match flow.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7: Rematch System, Board Reset & First Polish",
+          "date": "2026-01-16",
+          "displayDate": "January 16, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Completed the full match loop on January 16 by adding a synchronized Rematch button that clears every spawned X/O and winning line on both clients while keeping persistent session scores intact.</p><h3>What changed</h3><ul><li>Wired the Rematch trigger in <code>GameOverUI.cs</code> to send a reset RPC to <code>GameManager.cs</code>.</li><li>Despawned all tracked networked symbol instances and cleared the 3x3 state grid cleanly on the server before launching the next round.</li><li>Ran a full polish pass (\"final polish\") smoothing UI transitions, turn highlights, and alternating starting turns.</li></ul><h3>Problems I hit</h3><p>Calling standard <code>Destroy()</code> on spawned X/O prefabs caused NGO warnings on clients; properly calling <code>NetworkObject.Despawn()</code> on the server cleaned both Host and Client cleanly.</p><h3>What I learned</h3><p>Tracking spawned visual NetworkObjects in a server list makes multi-round rematches clean, leak-free, and rock solid.</p><h3>Next devlog</h3><p>Break free of localhost by integrating Unity Gaming Services Lobby & Relay!</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8: Integrating Unity Lobby & Relay Services",
+          "date": "2026-01-17",
+          "displayDate": "January 17, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Localhost multiplayer is cool, but real internet play without port forwarding is the real milestone. On January 17 I integrated Unity Gaming Services — Authentication, Lobby, and Relay — inside <code>LobbyManager.cs</code>.</p><h3>What changed</h3><ul><li>Built <code>LobbyManager.cs</code> to authenticate players anonymously, create public/code-based lobbies, and allocate Unity Relay servers automatically.</li><li>Connected Relay join codes directly into Unity Transport so friends on completely different networks can join a match seamlessly.</li><li>Polished lobby creation/joining status messages and error feedback (\"final polish... complete\").</li></ul><h3>Problems I hit</h3><p>Forgetting to call Relay host allocation before calling <code>NetworkManager.Singleton.StartHost()</code> left Unity Transport still pointing at <code>127.0.0.1</code> — chaining async Relay setup strictly before <code>StartHost()</code> / <code>StartClient()</code> fixed internet play.</p><h3>What I learned</h3><p>Unity Lobby + Relay removes the nightmare of NAT traversal and router port forwarding, turning a localhost prototype into a playable online game in one afternoon.</p><h3>Next devlog</h3><p>Verify cross-machine online matches and wrap the final build.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9: End-to-End Online Multiplayer Verification & Ship",
+          "date": "2026-01-23",
+          "displayDate": "January 23, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Ran final cross-network playtests on January 23 to confirm online Lobby discovery, Relay handshakes, turn swaps, win lines, and multi-round rematches all hold up over real internet latency.</p><h3>What changed</h3><ul><li>Tested real remote Host + Client sessions end-to-end and fixed remaining transport/lobby edge cases (\"multiplayer working\").</li><li>Verified score syncing, rematch resets, and clean UI transitions across consecutive matches.</li><li>Packaged the finished learning build for portfolio showcase.</li></ul><h3>Problems I hit</h3><p>Real-world latency made rapid double-clicks on an empty square possible before the server RPC round-trip returned; guarding duplicate clicks locally while keeping server validation authoritative kept responsiveness sharp and bug-free.</p><h3>What I learned</h3><p>This 11-commit project unlocked online networking for me — every pattern I learned here (server authority, NetworkVariables, RPCs, Relay) fed directly into my bigger co-op Unity games later in 2026!</p><h3>Next devlog</h3><p>Multiplayer Tic-Tac-Toe complete and verified online!</p>"
         }
       ]
     }
