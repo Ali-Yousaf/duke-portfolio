@@ -33,7 +33,7 @@
     var kicker = catObj && catObj.kicker ? catObj.kicker : (String(article.categoryLabel || 'DEVLOG').toUpperCase() + ' // NOTES');
     var textColor = isLightColor(accent) ? '#16111F' : '#FFF4E4';
 
-    var shortTitle = String(article.title || 'Dev Journal').replace(/\s*[—–-]\s*Devlogs?$/i, '');
+    var shortTitle = String(article.title || 'Dev Journal').replace(/\s*[\|\-]\s*(Devlogs?|Shaders|Postmortems|Unity Tip)$/i, '');
     return (
       '<div class="poster-cover" style="background:' + escapeHtml(accent) + '; color:' + textColor + ';">' +
       '  <span class="poster-cover-kicker">' + escapeHtml(kicker) + '</span>' +

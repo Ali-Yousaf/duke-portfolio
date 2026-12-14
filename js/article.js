@@ -35,7 +35,7 @@
       var cat = store.getCategoryById ? store.getCategoryById(article.category) : null;
       var accent = (cat && cat.accent) || '#2447E5';
       var kicker = (cat && cat.kicker) || (String(article.categoryLabel || 'DEVLOG').toUpperCase() + ' // NOTES');
-      var shortTitle = String(article.title || 'Dev Journal').replace(/\s*[—–-]\s*Devlogs?$/i, '');
+      var shortTitle = String(article.title || 'Dev Journal').replace(/\s*[\|\-]\s*(Devlogs?|Shaders|Postmortems|Unity Tip)$/i, '');
       el.innerHTML =
         '<div class="thumb">' +
         '<div class="poster-cover" style="background:' + escapeHtml(accent) + '; color:#FFF4E4;">' +
@@ -47,7 +47,7 @@
   }
 
   function renderHeader(article) {
-    document.getElementById('doc-title').textContent = article.title + ' — Dukeelabs';
+    document.getElementById('doc-title').textContent = article.title + ' | Dukeelabs';
     var descEl = document.getElementById('meta-description');
     var ogTitle = document.getElementById('meta-og-title');
     var ogDesc = document.getElementById('meta-og-description');
