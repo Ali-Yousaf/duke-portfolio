@@ -82,6 +82,8 @@
   .brand-rule,
   .brand-motto,
   .nav-links,
+  .nav-actions,
+  .nav-cv-btn,
   .nav-cta {
     display: none;
   }
