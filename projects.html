@@ -131,7 +131,51 @@
 
       <div class="grid grid-4">
 
-        <!-- 1. Gravity Falls -->
+        <!-- 1. The Red Chair (Horror-Game) -->
+        <article class="card reveal" data-category="games">
+          <div class="thumb">
+            <img src="assets/devlog-cover-imgs/the-red-chair.jpg" alt="The Red Chair psychological horror cover art" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-badge-row">
+              <span class="cat-pill">Games</span>
+              <span class="status-pill">v0.2.0</span>
+            </div>
+            <h3>The Red Chair</h3>
+            <p>Retro PSX first-person liminal horror in Unity 6 URP. No monsters or chases: rooms quietly shift unseen around one vivid red chair.</p>
+            <div class="card-tags">
+              <span class="tag">Unity 6</span><span class="tag">PSX Horror</span><span class="tag">URP</span>
+            </div>
+            <div class="card-actions">
+              <a href="article.html?slug=the-red-chair" class="btn btn-sm btn-primary">Devlogs (18)</a>
+              <button type="button" class="btn btn-sm btn-outline" data-modal-open="tpl-the-red-chair">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Delivery Chaos -->
+        <article class="card reveal" data-category="games">
+          <div class="thumb">
+            <img src="assets/devlog-cover-imgs/delivery-chaos.jpg" alt="Delivery Chaos cartoon 3D driving cover art" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-badge-row">
+              <span class="cat-pill">Games</span>
+              <span class="status-pill">In Progress</span>
+            </div>
+            <h3>Delivery Chaos</h3>
+            <p>1-4 player cartoon 3D co-op driving in Unity 6: 30 levels, Harbour City, Moon &amp; Toyland worlds, HLSL toon shaders, and stunt toys.</p>
+            <div class="card-tags">
+              <span class="tag">Unity 6</span><span class="tag">Co-op 3D</span><span class="tag">HLSL</span>
+            </div>
+            <div class="card-actions">
+              <a href="article.html?slug=delivery-chaos" class="btn btn-sm btn-primary">Devlogs (21)</a>
+              <button type="button" class="btn btn-sm btn-outline" data-modal-open="tpl-delivery-chaos">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Gravity Falls -->
         <article class="card reveal" data-category="games">
           <div class="thumb">
             <img src="assets/icons/gravityfalls.png" alt="Gravity Falls cover art" loading="lazy">
@@ -560,6 +604,22 @@
 </div>
 
 <!-- Modal Templates (real images & action buttons auto-injected by main.js) -->
+<template id="tpl-the-red-chair">
+  <div class="thumb"></div>
+  <h3>The Red Chair (Horror-Game)</h3>
+  <p>A 10 to 15 minute first-person psychological horror game built in Unity 6000.6 and URP 17.6 Render Graph across 300+ commits and 28 PRs. Zero monsters and zero cheap chases: dread comes from a retro PS1/PS2 signal pipeline, a restraint-tuned Liminal Horror Director, unseen prop shifts, searchable drawers, a wing-splitting breaker box, a subterranean Hall of Chairs, and a haunting multi-shot waking sequence.</p>
+  <p><strong>Devlogs:</strong> Read all 18 dated entries in the <a href="article.html?slug=the-red-chair" style="text-decoration:underline; font-weight:700;">Dev Journal</a>.</p>
+  <div class="card-tags"><span class="tag tag-accent">Unity 6</span><span class="tag tag-accent">URP Render Graph</span><span class="tag tag-accent">PSX Horror</span><span class="tag tag-accent">Audio</span></div>
+</template>
+
+<template id="tpl-delivery-chaos">
+  <div class="thumb"></div>
+  <h3>Delivery Chaos</h3>
+  <p>A cartoon 3D 1-4 player co-op delivery driving game built in Unity 6 and URP (79 commits, 250 scripts). Features 30 structured levels across 11 archetypes, Harbour City (580x500m island), Moon &amp; Toyland worlds, 5 game modes, 3 dedicated race circuits, fragile cargo physics (impact, tilt, handling, spoil), breakable props, stunt combos, custom HLSL toon shaders, Blender Python generators, Diamonds shop, and 60 FPS Android optimization (120 LODs + baked occlusion + OpenGL ES 3).</p>
+  <p><strong>Devlogs:</strong> Follow the full 21-part engineering series in the <a href="article.html?slug=delivery-chaos" style="text-decoration:underline; font-weight:700;">Dev Journal</a>.</p>
+  <div class="card-tags"><span class="tag tag-accent">Unity 6</span><span class="tag tag-accent">Co-op</span><span class="tag tag-accent">HLSL Toon</span><span class="tag tag-accent">Blender</span></div>
+</template>
+
 <template id="tpl-gravity-falls">
   <div class="thumb"></div>
   <h3>Gravity Falls</h3>
