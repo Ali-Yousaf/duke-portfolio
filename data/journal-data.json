@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T03:22:14.791Z",
+  "updatedAt": "2026-12-27T03:22:15.281Z",
   "categories": [
     {
       "id": "devlog",
@@ -834,11 +834,11 @@
     {
       "slug": "be-free",
       "title": "Be Free | Devlogs",
-      "excerpt": "79 commits and 7 merged PRs building a two-act Unity story game | an office-grind Act I with a syntax-highlighted code fixer, wallet & shops, transitioning via a mysterious pamphlet into an Act II dungeon powered by UI Toolkit.",
+      "excerpt": "Two-act Unity story & survival game | Act I coding office & wallet transitioning into a 5-Hall pixel-art dungeon with Balaaj stealth AI, 7 task types, Duchess Altar, and UI Toolkit 9-slice frames.",
       "category": "devlog",
       "categoryLabel": "Devlog",
-      "date": "2026-11-01",
-      "displayDate": "Nov 1, 2026",
+      "date": "2026-11-19",
+      "displayDate": "Nov 19, 2026",
       "author": "Duke",
       "featured": true,
       "coverImage": "assets/devlog-cover-imgs/be-free.jpg",
@@ -929,6 +929,54 @@
           "displayDate": "November 1, 2026",
           "readTime": "3 min read",
           "html": "<h3>What I worked on</h3><p>Opened November 1 with the first full combat and traversal foundations for Act II on the <code>dungeon-system</code> branch; restructuring folders cleanly, introducing <code>BalaajController.cs</code>, building a reusable health system, and merging <strong>PR #7</strong>.</p><h3>What changed</h3><ul><li>Restructured project folders cleanly to house Act II dungeon systems alongside Act I life-sim scripts.</li><li>Created <code>BalaajController.cs</code> to power dungeon-act character/entity behavior.</li><li>Implemented a generic, reusable <code>HealthBar.cs</code> paired with a singleton <code>PlayerHealth.cs</code> controller and quick keyboard damage-testing hooks for rapid combat iteration.</li><li>Merged <strong>PR #7 from Ali-Yousaf/dungeon-system</strong> into main, capping 79 commits of clean, PR-driven Unity development.</li></ul><h3>Problems I hit</h3><p>Making <code>HealthBar.cs</code> work cleanly for both the player HUD and future dungeon enemies meant decoupling it from <code>PlayerHealth.cs</code> via clean event/value updates instead of tight singleton polling.</p><h3>What I learned</h3><p>Seven cleanly merged PRs across 79 commits proved how far disciplined branching, ScriptableObjects, and UI Toolkit can scale a solo narrative Unity project.</p><h3>Next devlog</h3><p>Act II dungeon combat, enemy AI, and boss rooms are next on the roadmap for Be Free!</p>"
+        },
+        {
+          "id": "devlog-11",
+          "title": "Devlog #11 | Dungeon Core: Events, Noise & Saves",
+          "date": "2026-11-19",
+          "displayDate": "November 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Opened the massive Act II <code>enemy-system</code> milestone on November 19 by architecting the decoupled dungeon core: centralized game events, sound-propagation noise emitters, persistent dungeon saves, and ScriptableObject configs.</p><h3>What changed</h3><ul><li>Built core Act II infrastructure: <code>GameEvents</code>, <code>SaveSystem</code>, <code>NoiseEmitter</code>, and <code>AudioManager</code> backed by clean ScriptableObject data definitions.</li><li>Wired spatial noise emission so footsteps, dropped objects, and failed tasks broadcast audible radii that dungeon threats can actually hear.</li><li>Structured Act II data assets cleanly so level rules, dialogues, and threat stats tune without recompiling C#.</li></ul><h3>Problems I hit</h3><p>Direct references between dungeon traps, enemies, and HUD elements quickly tangled across Act II prototypes; routing alerts cleanly through <code>GameEvents</code> kept every system independent.</p><h3>What I learned</h3><p>Building a shared <code>NoiseEmitter</code> early turns stealth tension into a systemic rule rather than scripted triggers.</p><h3>Next devlog</h3><p>Implement player survival tools (stamina, hiding spots, pickups), the Haze system, and Balaaj AI.</p>"
+        },
+        {
+          "id": "devlog-12",
+          "title": "Devlog #12 | Survival Tools, Haze & Balaaj State AI",
+          "date": "2026-11-19",
+          "displayDate": "November 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Turned the Act II dungeon into a tense cat-and-mouse survival arena by giving the player stamina, inventory pickups, and hiding spots while bringing the dungeon's stalker, <strong>Balaaj</strong>, to life with a full state machine and encroaching Haze system.</p><h3>What changed</h3><ul><li>Implemented player survival tools: sprint stamina drain/regen, carry inventory, world pickups, and enterable <code>HidingSpot</code> refuges.</li><li>Built the <strong>Balaaj</strong> enemy state machine reacting to sightlines and <code>NoiseEmitter</code> pings across patrol, investigate, and hunt phases.</li><li>Implemented the creeping <strong>Haze</strong> atmospheric pressure system raising tension when players linger too long.</li></ul><h3>Problems I hit</h3><p>Entering a hiding spot right as Balaaj spotted the player initially caused Balaaj to freeze awkwardly outside the locker; adding an explicit \"saw you hide\" check made stealth smart and fair.</p><h3>What I learned</h3><p>Pairing stamina management with audible noise emitters creates thrilling risk-reward choices: sprint to beat the Haze, or walk quietly to stay off Balaaj's radar.</p><h3>Next devlog</h3><p>Build the 7-type Dungeon Task System and 5-Hall Dungeon World Bootstrap.</p>"
+        },
+        {
+          "id": "devlog-13",
+          "title": "Devlog #13 | 7-Type Task System & 5-Hall Bootstrap",
+          "date": "2026-11-19",
+          "displayDate": "November 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Built the gameplay engine driving progression through Act II's five interconnected dungeon halls: a modular <code>TaskManager</code> supporting seven distinct task mechanics plus automated 5-Hall scene setup tooling.</p><h3>What changed</h3><ul><li>Implemented seven modular task archetypes inside <code>TaskManager</code>: Interact, Carry, Sequence, Reach, Rhythm, Quiz, and Composite tasks.</li><li>Built <code>DungeonWorldBootstrap</code> and <code>DungeonSceneSetup</code> Editor automation to construct and wire all five dungeon halls cleanly.</li><li>Persisted <strong>34 ScriptableObject data assets</strong> (<code>LevelData</code>, <code>TaskData</code>, <code>BalaajConfigs</code>, Tributes, Whim, Dialogue, and VolumeProfiles) and resolved Unity 6.6 API warnings across <code>Dungeon.unity</code>.</li></ul><h3>Problems I hit</h3><p>Hand-wiring 34 ScriptableObject assets and five hall hierarchies inside one Unity scene was brittle; automating hall assembly in <code>DungeonSceneSetup</code> kept references 100% consistent.</p><h3>What I learned</h3><p>Composing complex objectives from seven small task primitives (including Rhythm and Composite tasks) keeps Act II fresh from Hall 1 through Hall 5.</p><h3>Next devlog</h3><p>Wire up Favor, the Duchess Altar, Whim Manager, UI Toolkit Dungeon HUD, and a Cheat Console.</p>"
+        },
+        {
+          "id": "devlog-14",
+          "title": "Devlog #14 | Favor, Duchess Altar & Cheat Console",
+          "date": "2026-11-19",
+          "displayDate": "November 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Layered high-stakes dungeon mechanics on top of the five halls: Favor tributes at the Duchess Altar, unpredictable Whim modifiers, Lights-Out blackout sequences, safe checkpoints, a UI Toolkit Dungeon HUD, and an F1-F7 Cheat Console.</p><h3>What changed</h3><ul><li>Implemented <code>FavorSystem</code>, <code>SafeZoneCheckpoint</code>, <code>CheckpointManager</code>, <code>DuchessAltar</code>, <code>WhimManager</code>, <code>LightsOutSequence</code>, <code>ExitDoor</code>, <code>DungeonHall</code>, and <code>DungeonManager</code>.</li><li>Built the dedicated UI Toolkit dungeon overlay (<code>DungeonHud.uxml</code>, <code>DungeonHud.uss</code>, <code>DungeonHudController</code>).</li><li>Added a developer <code>CheatConsole</code> (F1-F7) to jump halls, spawn whims, test blackouts, and toggle god-mode instantly, and wired full scene handoffs across <code>Home.unity</code>, <code>Office.unity</code>, and <code>Dungeon.unity</code>.</li></ul><h3>Problems I hit</h3><p>Testing Hall 5 blackouts and ExitDoor unlocks after playing straight through Halls 1-4 took over ten minutes per tweak until the F1-F7 <code>CheatConsole</code> cut iteration time down to seconds.</p><h3>What I learned</h3><p>Never ship a multi-hall dungeon without a built-in debug console: testing Lights-Out sequences on demand makes tuning lighting and audio ten times faster.</p><h3>Next devlog</h3><p>Kick off the complete pixel-art and dark-fantasy UI visual overhaul!</p>"
+        },
+        {
+          "id": "devlog-15",
+          "title": "Devlog #15 | PixelArtGenerator & Dark Fantasy 9-Slice",
+          "date": "2026-11-19",
+          "displayDate": "November 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Cut branch <code>feature/art-ui-overhaul</code> to replace every greybox placeholder in <em>Be Free</em> with bespoke pixel art and gothic dark-fantasy UI, starting with programmatic sprite generators and crisp 9-slice USS stylesheets.</p><h3>What changed</h3><ul><li>Built <code>PixelArtAssetGenerator</code>, <code>CharacterSpriteAnimator</code>, and <code>CharacterAnimationBuilder</code> to generate character sheets, environment tilesets, props, and 9-slice UI graphics cleanly.</li><li>Redesigned UI Toolkit stylesheets with dark-fantasy 9-slice Stone, Crimson, Wood, and Button frames, plus a custom Wax Seal, Crown Icon, and Duchess portrait.</li><li>Configured zero-warning USS 9-slice rules so HUD panels scale razor-sharp at every resolution without stretched corners.</li></ul><h3>Problems I hit</h3><p>UI Toolkit threw USS slicing warnings whenever border-width values fell out of sync with texture pixel padding; standardizing exact 9-slice inset metrics eliminated every console warning.</p><h3>What I learned</h3><p>Swapping plain flat rectangles for pixel-art stone, wood, and wax-seal 9-slice frames instantly gives a UI Toolkit HUD real indie RPG soul.</p><h3>Next devlog</h3><p>Ship animated spritesheets for Arlo, Balaaj, and Duchess Maelisande across full Home, Office, and Dungeon Tilemaps.</p>"
+        },
+        {
+          "id": "devlog-16",
+          "title": "Devlog #16 | Arlo, Balaaj & Duchess Full Tilemaps",
+          "date": "2026-11-19",
+          "displayDate": "November 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Completed the visual overhaul across all three worlds of <em>Be Free</em>: generated animated character rigs for Arlo, Balaaj, and Duchess Maelisande, sliced 24 modular Tile assets, and rebuilt Home, Office, and all five Dungeon Halls on crisp pixel-art Tilemaps!</p><h3>What changed</h3><ul><li>Generated pixel-art spritesheets, portraits, <code>AnimationClips</code>, and <code>AnimatorControllers</code> for <strong>Player (Arlo)</strong>, <strong>Balaaj</strong>, and <strong>Duchess Maelisande</strong>, integrated cleanly via <code>EnvironmentAndCharacterIntegrator</code>.</li><li>Sliced pixel-art environment tilesets (Home, Office, Dungeon) into 24 Tile assets and modular prop atlases.</li><li>Rebuilt <code>Home.unity</code> (city landmark buildings &amp; ground Tilemaps), <code>Office.unity</code> (corporate floorplan, room zones &amp; cubicle pods), and <code>Dungeon.unity</code> (all 5 halls, animated Balaaj sprites, ExitDoor gates, and Duchess Maelisande NPC).</li></ul><h3>Problems I hit</h3><p>Aligning animated sprite pivot points consistently across Home, Office, and Dungeon Tilemap layers was tricky until <code>EnvironmentAndCharacterIntegrator</code> standardized bottom-center sorting pivots across every character rig.</p><h3>What I learned</h3><p>Seeing Home, Office, and the 5-Hall Dungeon jump from greyboxes to unified pixel-art maps with animated Arlo, Balaaj, and Duchess sprites makes the entire two-act vision click visually.</p><h3>Next devlog</h3><p>Next step: merging <code>enemy-system</code> and <code>feature/art-ui-overhaul</code> into main and running full Act I to Act II playtests!</p>"
         }
       ]
     },
