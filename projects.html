@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects — Dukeelabs</title>
+  <title>Projects | Dukeelabs</title>
   <meta name="description" content="Unity games, 3D models, AI experiments, and tools built by Duke — searchable and filterable with playable demos and source code.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects — Dukeelabs">
@@ -83,7 +83,7 @@
       <span class="eyebrow">Selected Work</span>
       <h1 class="extrude-brand">Projects</h1>
       <p class="page-lead">
-        Games, 3D pipelines, tools, AI bots, and low-level builds — Unity prototypes, Blender assets, C++ SFML coursework, and jam winners. Search or filter below.
+        Games, 3D pipelines, tools, AI bots, and low-level builds | Unity 6 games, retro PSX horror, Blender pipelines, C++ compilers, and jam winners. Search or filter below.
       </p>
     </div>
   </section>
@@ -115,12 +115,12 @@
             </button>
           </div>
           <div class="search-meta-count" id="search-counter">
-            Showing <strong>18</strong> projects
+            Showing <strong>22</strong> projects
           </div>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter projects by category">
-          <button type="button" class="filter-chip is-active" data-filter="all">All (18)</button>
+          <button type="button" class="filter-chip is-active" data-filter="all">All (22)</button>
           <button type="button" class="filter-chip" data-filter="games">Games</button>
           <button type="button" class="filter-chip" data-filter="art-3d">3D &amp; Art</button>
           <button type="button" class="filter-chip" data-filter="assets-tools">Assets &amp; Tools</button>
@@ -131,7 +131,96 @@
 
       <div class="grid grid-4">
 
-        <!-- 1. Gravity Falls -->
+        <!-- 1. The Red Chair (Horror-Game) -->
+        <article class="card reveal" data-category="games">
+          <div class="thumb">
+            <img src="assets/devlog-cover-imgs/the-red-chair.jpg" alt="The Red Chair psychological horror cover art" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-badge-row">
+              <span class="cat-pill">Games</span>
+              <span class="status-pill">v0.2.0</span>
+            </div>
+            <h3>The Red Chair</h3>
+            <p>Retro PSX first-person liminal horror in Unity 6 URP. No monsters or chases: rooms quietly shift unseen around one vivid red chair.</p>
+            <div class="card-tags">
+              <span class="tag">Unity 6</span><span class="tag">PSX Horror</span><span class="tag">URP</span>
+            </div>
+            <div class="card-actions">
+              <a href="article.html?slug=the-red-chair" class="btn btn-sm btn-primary">Devlogs (18)</a>
+              <button type="button" class="btn btn-sm btn-outline" data-modal-open="tpl-the-red-chair">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Delivery Chaos -->
+        <article class="card reveal" data-category="games">
+          <div class="thumb">
+            <img src="assets/devlog-cover-imgs/delivery-chaos.jpg" alt="Delivery Chaos cartoon 3D driving cover art" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-badge-row">
+              <span class="cat-pill">Games</span>
+              <span class="status-pill">In Progress</span>
+            </div>
+            <h3>Delivery Chaos</h3>
+            <p>1-4 player cartoon 3D co-op driving in Unity 6: 30 levels, Harbour City, Moon &amp; Toyland worlds, HLSL toon shaders, and stunt toys.</p>
+            <div class="card-tags">
+              <span class="tag">Unity 6</span><span class="tag">Co-op 3D</span><span class="tag">HLSL</span>
+            </div>
+            <div class="card-actions">
+              <a href="article.html?slug=delivery-chaos" class="btn btn-sm btn-primary">Devlogs (21)</a>
+              <button type="button" class="btn btn-sm btn-outline" data-modal-open="tpl-delivery-chaos">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. The Last 60 Seconds -->
+        <article class="card reveal" data-category="games">
+          <div class="thumb">
+            <img src="assets/devlog-cover-imgs/the-last-60-seconds.jpg" alt="The Last 60 Seconds narrative game cover art" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-badge-row">
+              <span class="cat-pill">Games</span>
+              <span class="status-pill">v1.0.0</span>
+            </div>
+            <h3>The Last 60 Seconds</h3>
+            <p>Painterly first-person story game for Jam for the Planet: trade minutes, make lasting sacrifices, complete 7 town jobs, and reach 3 endings.</p>
+            <div class="card-tags">
+              <span class="tag">Unity 6</span><span class="tag">Narrative</span><span class="tag">Game Jam</span>
+            </div>
+            <div class="card-actions">
+              <a href="article.html?slug=the-last-60-seconds" class="btn btn-sm btn-primary">Devlogs (12)</a>
+              <button type="button" class="btn btn-sm btn-outline" data-modal-open="tpl-last-60">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Duke++ Compiler & VM -->
+        <article class="card reveal" data-category="extra">
+          <div class="thumb">
+            <img src="assets/devlog-cover-imgs/duke-plus-plus.jpg" alt="Duke++ 4-phase compiler and virtual machine cover art" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-badge-row">
+              <span class="cat-pill">Systems</span>
+              <span class="status-pill">Live</span>
+            </div>
+            <h3>Duke++ Compiler &amp; VM</h3>
+            <p>Custom toy programming language powered by a 4-phase C++ compiler, byte-addressed VM, and zero-build interactive browser playground.</p>
+            <div class="card-tags">
+              <span class="tag">C++</span><span class="tag">Compiler</span><span class="tag">VM</span>
+            </div>
+            <div class="card-actions">
+              <a href="https://dukeplusplus.vercel.app" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Try Live</a>
+              <a href="https://github.com/Ali-Yousaf/dukelang" target="_blank" rel="noopener" class="btn btn-sm btn-ink">GitHub</a>
+              <button type="button" class="btn btn-sm btn-outline" data-modal-open="tpl-duke-plus-plus">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Gravity Falls -->
         <article class="card reveal" data-category="games">
           <div class="thumb">
             <img src="assets/icons/gravityfalls.png" alt="Gravity Falls cover art" loading="lazy">
@@ -560,6 +649,38 @@
 </div>
 
 <!-- Modal Templates (real images & action buttons auto-injected by main.js) -->
+<template id="tpl-the-red-chair">
+  <div class="thumb"></div>
+  <h3>The Red Chair (Horror-Game)</h3>
+  <p>A 10 to 15 minute first-person psychological horror game built in Unity 6000.6 and URP 17.6 Render Graph across 300+ commits and 28 PRs. Zero monsters and zero cheap chases: dread comes from a retro PS1/PS2 signal pipeline, a restraint-tuned Liminal Horror Director, unseen prop shifts, searchable drawers, a wing-splitting breaker box, a subterranean Hall of Chairs, and a haunting multi-shot waking sequence.</p>
+  <p><strong>Devlogs:</strong> Read all 18 dated entries in the <a href="article.html?slug=the-red-chair" style="text-decoration:underline; font-weight:700;">Dev Journal</a>.</p>
+  <div class="card-tags"><span class="tag tag-accent">Unity 6</span><span class="tag tag-accent">URP Render Graph</span><span class="tag tag-accent">PSX Horror</span><span class="tag tag-accent">Audio</span></div>
+</template>
+
+<template id="tpl-delivery-chaos">
+  <div class="thumb"></div>
+  <h3>Delivery Chaos</h3>
+  <p>A cartoon 3D 1-4 player co-op delivery driving game built in Unity 6 and URP (79 commits, 250 scripts). Features 30 structured levels across 11 archetypes, Harbour City (580x500m island), Moon &amp; Toyland worlds, 5 game modes, 3 dedicated race circuits, fragile cargo physics (impact, tilt, handling, spoil), breakable props, stunt combos, custom HLSL toon shaders, Blender Python generators, Diamonds shop, and 60 FPS Android optimization (120 LODs + baked occlusion + OpenGL ES 3).</p>
+  <p><strong>Devlogs:</strong> Follow the full 21-part engineering series in the <a href="article.html?slug=delivery-chaos" style="text-decoration:underline; font-weight:700;">Dev Journal</a>.</p>
+  <div class="card-tags"><span class="tag tag-accent">Unity 6</span><span class="tag tag-accent">Co-op</span><span class="tag tag-accent">HLSL Toon</span><span class="tag tag-accent">Blender</span></div>
+</template>
+
+<template id="tpl-last-60">
+  <div class="thumb"></div>
+  <h3>The Last 60 Seconds</h3>
+  <p>A 25-minute first-person painterly story game shipped v1.0.0 across 77 commits for Jam for the Planet ("Everything Has a Cost!"). Features five coastal town districts, six original residents, seven paid jobs, tactile clock and gauge puzzles, escalating sacrifice costs that muffle sound and alter the town, a hand-drawn map journal, automated placement &amp; dialogue checkers, and three distinct endings.</p>
+  <p><strong>Devlogs:</strong> Read the 12-part build log in the <a href="article.html?slug=the-last-60-seconds" style="text-decoration:underline; font-weight:700;">Dev Journal</a>.</p>
+  <div class="card-tags"><span class="tag tag-accent">Unity 6</span><span class="tag tag-accent">Narrative</span><span class="tag tag-accent">Painterly Shaders</span><span class="tag tag-accent">Game Jam</span></div>
+</template>
+
+<template id="tpl-duke-plus-plus">
+  <div class="thumb"></div>
+  <h3>Duke++ Compiler &amp; VM</h3>
+  <p>A custom programming language featuring a complete 4-phase C++ compiler pipeline (lexer, recursive-descent parser, three-address bytecode generator, and byte-addressed Virtual Machine) paired with a live, dependency-free browser playground featuring syntax highlighting, smart indentation, a built-in formatter, and chunked async VM execution with an infinite-loop Stop guard.</p>
+  <p><strong>Devlogs:</strong> Follow the 9-part compiler journal in the <a href="article.html?slug=duke-plus-plus" style="text-decoration:underline; font-weight:700;">Dev Journal</a>.</p>
+  <div class="card-tags"><span class="tag tag-accent">C++</span><span class="tag tag-accent">Compiler</span><span class="tag tag-accent">Bytecode VM</span><span class="tag tag-accent">Web Playground</span></div>
+</template>
+
 <template id="tpl-gravity-falls">
   <div class="thumb"></div>
   <h3>Gravity Falls</h3>
@@ -572,7 +693,7 @@
   <div class="thumb"></div>
   <h3>Overdrive</h3>
   <p>A high-tempo minimalist survival arena built for the Minimalist Game Jam where a lone circle survives endless geometric waves with responsive dash movement, shield pickups, escalating enemy types, and a multi-phase Tank Boss.</p>
-  <p><strong>Devlogs:</strong> Documented across an 8-part build series in the <a href="article.html?slug=minimalist-game-jam" style="text-decoration:underline; font-weight:700;">Dev Journal</a>.</p>
+  <p><strong>Devlogs:</strong> Documented across a 10-part build series in the <a href="article.html?slug=minimalist-game-jam" style="text-decoration:underline; font-weight:700;">Dev Journal</a>.</p>
   <div class="card-tags"><span class="tag tag-accent">Unity</span><span class="tag tag-accent">C#</span><span class="tag tag-accent">Survival Arcade</span></div>
 </template>
 
@@ -586,8 +707,8 @@
 <template id="tpl-flappy">
   <div class="thumb"></div>
   <h3>Better Flappy Bird</h3>
-  <p>A reimagined endless flyer with collectible coins, strategic power-ups, progression upgrades, advertisement hooks, and a smooth dynamic day-and-night cycle.</p>
-  <p><strong>Devlogs:</strong> Read the 6-part progression series in the <a href="article.html?slug=better-flappy-bird" style="text-decoration:underline; font-weight:700;">Dev Journal</a>.</p>
+  <p>A reimagined endless flyer (rebranded <em>Wingit!</em>) with 6 themed zones, near-miss combos, daily &amp; weekly missions, Bubble Shield &amp; Rocket Dash, Unity IAP 5.6.2, zero-GC pooling, and a dynamic day-and-night cycle.</p>
+  <p><strong>Devlogs:</strong> Read the 18-part progression series in the <a href="article.html?slug=better-flappy-bird" style="text-decoration:underline; font-weight:700;">Dev Journal</a>.</p>
   <div class="card-tags"><span class="tag tag-accent">Unity</span><span class="tag tag-accent">Mobile</span><span class="tag tag-accent">Arcade</span></div>
 </template>
 
@@ -609,7 +730,7 @@
 <template id="tpl-box-collider">
   <div class="thumb"></div>
   <h3>Box Collider 2D</h3>
-  <p>A 3-day Mini Jam #54 ("Duality") entry focused on tight 2D movement, wave pressure, and power-ups where every advantage carries a deliberate trade-off.</p>
+  <p>A 3-day Mini Jam 187 ("Duality" | "Everything at a cost") entry focused on tight 2D movement, wave pressure, and power-ups where every advantage carries a deliberate trade-off.</p>
   <div class="card-tags"><span class="tag tag-accent">Unity</span><span class="tag tag-accent">2D</span><span class="tag tag-accent">Mini Jam</span></div>
 </template>
 
