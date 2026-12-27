@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T02:23:21.790Z",
+  "updatedAt": "2026-12-27T03:19:42.306Z",
   "categories": [
     {
       "id": "devlog",
@@ -44,6 +44,171 @@
     }
   ],
   "articles": [
+    {
+      "slug": "the-red-chair",
+      "title": "The Red Chair | Devlogs",
+      "excerpt": "300+ commits and 28 PRs building a retro PSX liminal horror game in Unity 6 URP | no monsters, no chases, just rooms that subtly shift when you look away and one impossibly bright red chair.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-12-26",
+      "displayDate": "Dec 26, 2026",
+      "author": "Duke",
+      "featured": true,
+      "coverImage": "assets/devlog-cover-imgs/the-red-chair.jpg",
+      "tags": [
+        "Unity 6",
+        "URP",
+        "PSX Horror",
+        "Liminal",
+        "Audio"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1 | Project Setup & Horror Design Pillars",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off <em>The Red Chair</em> (<code>Horror-Game</code>) on December 22 in Unity 6000.6.0f1 with URP 17.6 Render Graph and Git LFS. Before placing a single wall, I locked down five strict design pillars in <code>README.md</code> and <code>docs/ROADMAP.md</code> so the project would never drift into generic jumpscare territory.</p><h3>What changed</h3><ul><li>Merged <strong>PR #1</strong> establishing repo hygiene, Git LFS tracking for textures, audio, and models, clean folder separation, and milestone docs.</li><li>Committed to five core rules: the environment is the threat (no monsters, no chases), events happen heard before seen, silence carries tension, one wrong colour pierces a grey world, and modern silhouettes pass through PS1/PS2 signal grit.</li><li>Configured Unity Input System 1.20 so keyboard, mouse, and accessibility settings scale cleanly from commit one.</li></ul><h3>Problems I hit</h3><p>Keeping large binary textures, WAV stems, and 3D meshes out of regular Git history takes discipline early; wiring Git LFS before importing any art saved painful history rewrites.</p><h3>What I learned</h3><p>Writing down what a horror game explicitly refuses to do (zero monsters, zero cheap chases) makes every technical decision sharper.</p><h3>Next devlog</h3><p>Build the custom retro PSX rendering pipeline on URP 17.6 Render Graph.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2 | Retro PSX Pipeline on URP Render Graph",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Built the visual signature of <em>The Red Chair</em> in <strong>PR #2</strong>: a custom retro PS1/PS2 rendering pipeline running cleanly on Unity 6 URP 17.6 Render Graph, giving detailed modern silhouettes that unmistakable late-90s low-res analog signal.</p><h3>What changed</h3><ul><li>Implemented downsampled low-resolution output, ordered dithering, color depth reduction, and subtle CRT signal grit inside a URP Render Graph feature.</li><li>Tuned desaturated concrete and office palettes so almost the entire world reads in cold, oppressive greys while preserving sharp silhouettes.</li><li>Exposed clean pipeline controls so future menus and settings can swap visual profiles cleanly.</li></ul><h3>Problems I hit</h3><p>URP 17.6 Render Graph changed how custom full-screen passes register and copy camera color buffers compared to older URP <code>Execute()</code> hooks, requiring careful Render Graph pass setup to avoid black frames or double-blits.</p><h3>What I learned</h3><p>Detailed 3D geometry seen through low-res dithering looks ten times creepier than crude boxy meshes because your brain constantly fills in shadows that may not really be there.</p><h3>Next devlog</h3><p>Implement the first-person movement controller, subtle focus zoom, and flashlight.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3 | FPS Controller, Focus & Flashlight",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Shipped <strong>PR #3</strong> to make walking through empty rooms feel grounded and deliberate: built the first-person controller with measured walk/sprint speeds, head bob, a hold-to-focus camera zoom for inspecting suspicious details, and a flashlight.</p><h3>What changed</h3><ul><li>Implemented responsive Input System 1.20 look and movement mechanics tuned for slow, tense indoor exploration.</li><li>Added a smooth focus zoom that subtly narrows FOV when the player stops to stare down a corridor.</li><li>Wired up the player flashlight with realistic falloff and toggle feedback tuned for grey concrete walls.</li></ul><h3>Problems I hit</h3><p>Default Unity FPS camera sensitivity and snappy acceleration feel too arcadey for liminal horror; adding slight inertia and restrained head-bob amplitude immediately made walking feel heavier and more cautious.</p><h3>What I learned</h3><p>A dedicated focus-zoom button secretly trains players to stare closely at empty corners, which sets up unseen peripheral changes later.</p><h3>Next devlog</h3><p>Build the interaction framework: doors, light switches, and close-up prop inspection.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4 | Interactions, Doors & Prop Inspection",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Closed out Day 1 with <strong>PR #4</strong>, turning static test rooms into tactile spaces you can touch: opening hinged doors, flipping physical light switches, and picking up props to inspect them closely.</p><h3>What changed</h3><ul><li>Built the raycast-driven interaction system with minimal, non-intrusive reticle prompts.</li><li>Implemented physical doors with smooth hinge swings and light switches tied directly to room fixtures.</li><li>Added prop inspection so players can study objects up close before setting them back down.</li></ul><h3>Problems I hit</h3><p>Allowing camera rotation while holding a prop close to the lens caused awkward clipping through walls; locking world movement cleanly during inspection kept close-ups readable.</p><h3>What I learned</h3><p>Every everyday interaction (a light switch click, a slow door hinge) doubles as a baseline of normality that the horror director can subtly betray later.</p><h3>Next devlog</h3><p>Build surface-aware footsteps, oppressive room tone, and realistic acoustic warmth.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5 | Surface Footsteps & Room Tone Audio",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Opened Day 2 (139 commits in a single marathon day!) with <strong>PR #5</strong> and <strong>PR #6</strong>, building the game's audio backbone: surface-tagged footsteps, subtle indoor room tone, and realistic step cadence.</p><h3>What changed</h3><ul><li>Implemented surface-detecting footsteps so tile, concrete, carpet, and wood each trigger distinct audio sets.</li><li>Layered continuous low-level room tone and distant building hum so silence itself feels heavy and alive.</li><li>Followed up immediately in <strong>PR #6</strong> to fix robotic footstep cadence, replacing harsh transient clips with warmer recordings synced to actual stride distance.</li></ul><h3>Problems I hit</h3><p>Timer-based footsteps drifted out of sync whenever the player tapped W briefly or brushed a corner; driving steps off accumulated horizontal travel distance fixed step feel completely.</p><h3>What I learned</h3><p>In a monster-free horror game, room tone and warm, believable footsteps carry 70% of the dread before a single scripted event ever fires.</p><h3>Next devlog</h3><p>Introduce phantom running sounds, distant voices, and the core horror director.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6 | Phantom Footsteps & Director Core",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Shipped <strong>PR #7</strong> to deliver Pillar #2 (\"Heard before seen\"): built the core Horror Director and wired its first unnerving world cues: phantom running steps behind walls and barely audible distant voices.</p><h3>What changed</h3><ul><li>Architected the central Liminal Horror Director to track player room presence, view frustum, and tension timing.</li><li>Added spatialized phantom footsteps that sprint across adjacent hallways out of sight and stop the moment you reach the doorway.</li><li>Layered faint, ambiguous distant voice cues placed strictly beyond visual reach.</li></ul><h3>Problems I hit</h3><p>Playing distant voices too loudly sounded comical and fake; dropping volume near the threshold of hearing and filtering through room acoustics made players genuinely question if they imagined it.</p><h3>What I learned</h3><p>Ambiguity is scarier than clarity. If the player wonders \"Wait, did someone just walk past that door?\", the director already won.</p><h3>Next devlog</h3><p>Expand the test floor into a sprawling liminal map of long corridors, corners, and side rooms.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7 | Bigger Map: Corridors & Side Rooms",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>With sound and movement working, the tiny prototype room felt too cramped to hide off-screen shifts. In <strong>PR #8</strong> I rebuilt the play space into a much larger interconnected floor full of long corridors, blind corners, and quiet side offices.</p><h3>What changed</h3><ul><li>Expanded the architectural footprint with looping corridors, recessed alcoves, blind 90-degree turns, and branching side rooms.</li><li>Designed sightlines deliberately so entering one room hides the corridor you just walked through, giving the director clean off-camera staging zones.</li><li>Tuned lighting pools along long hallways to create natural pools of shadow between flickering overhead tubes.</li></ul><h3>Problems I hit</h3><p>Long identical grey corridors can easily disorient players into boring loops; subtle architectural landmarks (a crooked door frame, a stained alcove, distinct side rooms) kept navigation readable while still feeling uncanny.</p><h3>What I learned</h3><p>Liminal level design is all about blind corners: every turn gives your unseen systems permission to rewrite the room behind you.</p><h3>Next devlog</h3><p>Add six absurd objects that quietly change state whenever nobody is looking.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8 | Six Absurd Objects That Shift Unseen",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Shipped <strong>PR #9</strong> (<code>feat/absurd-props</code>) introducing six surreal out-of-place props engineered to mutate, relocate, or swap poses strictly when outside the player's line of sight.</p><h3>What changed</h3><ul><li>Built visibility and occlusion checks so props never pop awkwardly while the player is staring at them.</li><li>Added six distinct absurd props with multiple subtle state variants that trigger between room visits.</li><li>Verified camera frustum plus raycast obstruction checks so peeking around a corner never breaks the illusion.</li></ul><h3>Problems I hit</h3><p>Checking only camera frustum bounds wasn't enough, because props behind a thin wall could still fall inside the frustum and refuse to shift; adding line-of-sight occlusion checks let unseen rooms transform reliably.</p><h3>What I learned</h3><p>Nothing chills a player faster than walking back into a quiet room and noticing an object has quietly turned to face the doorway.</p><h3>Next devlog</h3><p>Upgrade the Liminal Horror Director with cooldown budgets, quiet lulls, and stare triggers.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9 | Director Pacing: Limits, Lulls & Stares",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Shipped <strong>PR #10</strong> (<code>feat/liminal-horror-director</code>) to enforce Pillar #3 (\"Restraint\"). A horror director that spams scares every ten seconds becomes white noise, so I gave it event budgets, mandatory silence lulls, and contextual triggers.</p><h3>What changed</h3><ul><li>Added per-category event caps so no single disturbance type repeats until it wears out its welcome.</li><li>Implemented mandatory disturbance gaps and quiet lulls so silence stretches long enough for players to let their guard down.</li><li>Wired contextual triggers for specific locations, prolonged staring (catching the player gazing down an empty hall), and scripted calls.</li></ul><h3>Problems I hit</h3><p>Triggering an event immediately upon entering a trigger volume felt mechanical; adding randomized reaction delays and stare-duration thresholds made the building feel genuinely watchful.</p><h3>What I learned</h3><p>Pacing math is the secret engine of psychological horror: two minutes of tense silence makes one quiet knock hit ten times harder.</p><h3>Next devlog</h3><p>Build physics disturbances (objects falling out of view) alongside failing lights and knocking walls.</p>"
+        },
+        {
+          "id": "devlog-10",
+          "title": "Devlog #10 | Physics Disturbances, Lights & Knocks",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Shipped <strong>PR #11</strong> (<code>feat/physics-disturbances</code>) and <strong>PR #12</strong> (<code>feat/lights-doors-noises</code>), expanding the director's bag of tricks with physical clutter drops, failing fixtures, restless doors, and wall knocking.</p><h3>What changed</h3><ul><li>Added worn wood, dark glass, and clutter materials plus a corridor photograph prop alongside real impact sound sets.</li><li>Built \"fall and return\" physics disturbance profiles so clutter tumbles off shelves just around a corner and sometimes returns neatly where it started.</li><li>Implemented restless door profiles, flickering/failing overhead lights, room-specific moments, knocking sounds inside walls, and debug test keys for rapid tuning.</li></ul><h3>Problems I hit</h3><p>Letting Rigidbody clutter roll endlessly across concrete floors kept re-triggering impact SFX; clamping minimum impact velocity and audio cooldowns kept physics drops crisp and chilling.</p><h3>What I learned</h3><p>Having test hotkeys on the director prefab lets you audition every light failure and wall knock in seconds without wandering the map waiting for timers.</p><h3>Next devlog</h3><p>Tune subtle ordinary changes over simulated sessions and stage the centerpiece: The Red Chair.</p>"
+        },
+        {
+          "id": "devlog-11",
+          "title": "Devlog #11 | Pacing Sims & The Red Chair Centerpiece",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Shipped <strong>PR #13</strong> and <strong>PR #14</strong> (Milestone 6: Absurd Focal Object), adding subtle \"ordinary changes\" tuned via simulated session runs and crafting the visual punch of the game's namesake: one impossibly vivid Red Chair.</p><h3>What changed</h3><ul><li>Added ordinary-change director profiles (tiny everyday shifts that erode certainty) and tuned event curves across simulated multi-minute sessions.</li><li>Built the custom rendering look of a \"lost room\" where every wall, tile, and shadow drains into stark grey concrete.</li><li>Staged the impossibly saturated Red Chair dead-center as Pillar #4 (\"One wrong colour\"), creating an unmistakable focal silhouette the moment the door opens.</li></ul><h3>Problems I hit</h3><p>Retro PSX color quantization initially dulled the red chair slightly toward muddy brick; tuning its material albedo and light response specifically against the LUT/dither pass made the crimson glow surreal without looking cartoonish.</p><h3>What I learned</h3><p>Simulating director pacing programmatically exposes dead zones and cluster spikes way faster than manual playthroughs alone.</p><h3>Next devlog</h3><p>Add the power lever, fuse box, pause/end UI, and ship Milestone 7's playable vertical slice.</p>"
+        },
+        {
+          "id": "devlog-12",
+          "title": "Devlog #12 | Power Lever, Fuse Box & Vertical Slice",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Capped the massive December 23 sprint with <strong>PR #15</strong> (Milestone 7: Playable Vertical Slice), tying exploration, audio cues, tactile power switching, UI, and an ending into a complete start-to-finish loop.</p><h3>What changed</h3><ul><li>Built the interactive power lever and fuse box prefab paired with heavy knife-switch audio and winding-down power-loss cues.</li><li>Implemented smooth screen fades, subtle control hints, a clean pause menu, and an end card.</li><li>Connected story cues across scenery, doors, and power restoration, then rebuilt the complete vertical slice scene.</li></ul><h3>Problems I hit</h3><p>Cutting building power abruptly felt jarring until I layered a multi-second winding-down hum with staggered fixture shutoffs down the corridor.</p><h3>What I learned</h3><p>Shipping a complete playable vertical slice on Day 2 gave the rest of the project a solid spine for menus, keys, sub-levels, and the opening narrative.</p><h3>Next devlog</h3><p>Build a textureless pixel font, nervous camera, and an unsettling Main Menu for The Red Chair.</p>"
+        },
+        {
+          "id": "devlog-13",
+          "title": "Devlog #13 | Pixel Font & The Red Chair Main Menu",
+          "date": "2026-12-24",
+          "displayDate": "December 24, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Spent December 24 crafting a haunting first impression across <strong>PR #16</strong> and <strong>PR #17</strong>: locked camera look while the screen opens from black, built a custom pixel font drawn without textures, and created a living Main Menu that gets uneasy if you linger.</p><h3>What changed</h3><ul><li>Fixed view drift while faded to black (<strong>PR #16</strong>) so players never accidentally spin around before the first frame appears.</li><li>Built a sharp textureless pixel font, three selectable visual render profiles, and full settings controls.</li><li>Created <strong>The Red Chair Main Menu</strong> (<strong>PR #17</strong>) featuring a flickering lamp that fails more often when left alone, a nervous camera that slowly leans in, menu rows that slip like worn VHS tape, and eerie noises for players who linger too long.</li></ul><h3>Problems I hit</h3><p>Menu rows slipping like bad tape needed subtle horizontal jitter offsets that stayed readable during hover so style never harmed usability.</p><h3>What I learned</h3><p>A living 3D main menu that reacts to how long you hesitate sets the exact psychological tone before the player ever clicks Play.</p><h3>Next devlog</h3><p>Bump to v0.2.0 and build the inventory pockets and four-key lock system.</p>"
+        },
+        {
+          "id": "devlog-14",
+          "title": "Devlog #14 | Release v0.2.0, Pockets & Four Keys",
+          "date": "2026-12-25",
+          "displayDate": "December 25, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off Christmas Day (130 commits!) by tagging <strong>v0.2.0</strong> in <strong>PR #18</strong> and building a clean, tactile inventory and key progression framework in <strong>PR #19</strong>.</p><h3>What changed</h3><ul><li>Raised project version to <strong>0.2.0</strong> locking in the vertical slice and living main menu milestone.</li><li>Built item definitions, player pockets, and subtle pickup notices without cluttering the screen with bulky RPG grids.</li><li>Created four distinct keys with custom icons and world prefabs hooked directly into locked door progression.</li></ul><h3>Problems I hit</h3><p>Showing heavy inventory chrome broke the stark PSX immersion; keeping pocket notices minimal and diegetic preserved the bleak atmosphere while still making key pickups unmistakable.</p><h3>What I learned</h3><p>Minimalist horror interfaces work best when they whisper information rather than shouting with glowing HUD boxes.</p><h3>Next devlog</h3><p>Fill the building with searchable drawers, a wing-splitting breaker box, readable notes, and cassette tapes.</p>"
+        },
+        {
+          "id": "devlog-15",
+          "title": "Devlog #15 | Searchable Props, Breakers & Tapes",
+          "date": "2026-12-25",
+          "displayDate": "December 25, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Shipped <strong>PR #20</strong> (<code>feat/searchable-props</code>), transforming empty corridors into tactile, searchable rooms packed with drawers, cabinets, lockers, handwritten notes, tape recorders, telephones, televisions, and a wing-switching breaker puzzle.</p><h3>What changed</h3><ul><li>Modeled desks, cabinets, lockers, and a breaker box with steel, cloth, tile, paper, and wire-mesh materials plus custom synthesized audio for drawers, tapes, phone lines, and wet footsteps.</li><li>Built sliding drawers and swinging/locking doors alongside a breaker box that routes power to one wing while plunging the other into darkness.</li><li>Added hold-up multi-line paper notes, a tape recorder with an eerie voice on the tape, liftable phone handsets, manually switchable TVs, and director hooks that can trigger disturbances right while you inspect an item!</li></ul><h3>Problems I hit</h3><p>Letting disturbances fire while the player held a note up to their face had to stay subtle (a distant click or shifting shadow behind the page) so it felt chilling without yanking control away.</p><h3>What I learned</h3><p>Routing limited power between wings via a physical breaker box creates natural horror backtracking without needing a single enemy patrol.</p><h3>Next devlog</h3><p>Build the Sub-Level underneath the building: boiler room, puddles, and a hall of chairs.</p>"
+        },
+        {
+          "id": "devlog-16",
+          "title": "Devlog #16 | The Sub-Level & Hall of Chairs",
+          "date": "2026-12-25",
+          "displayDate": "December 25, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Shipped <strong>PR #21</strong> (<code>feat/sublevel-map</code>) and <strong>PR #22</strong> (<code>feat/level-transition</code>), constructing the unsettling subterranean level hidden beneath the grey building and wiring up the stairwell transition linking both floors.</p><h3>What changed</h3><ul><li>Built the complete sub-level featuring office ruins, a boiler room, cage furniture, puddle/pool water materials, restarting fluorescent tubes, and a complete-darkness render profile.</li><li>Optimized the spindle chair into a single merged mesh so the climactic Hall of Chairs (complete with a giant Red Chair, duck, cake, slide, and floating anomalies) holds crisp frame rates.</li><li>Wired the full finale sequence and connected the first level to the sub-level via a searchable descending stairwell (<strong>PR #22</strong>).</li></ul><h3>Problems I hit</h3><p>Rendering dozens of individual multi-part spindle chairs in the Hall of Chairs spiked draw calls under PSX rendering; combining the spindle chair into a single clean mesh cut overhead dramatically.</p><h3>What I learned</h3><p>Descending from fluorescent hallways into wet puddles, boiler steam, and total darkness escalates tension purely through architecture and sound.</p><h3>Next devlog</h3><p>Build Duke's bright normal house, subtitled dialogue, and the full opening act.</p>"
+        },
+        {
+          "id": "devlog-17",
+          "title": "Devlog #17 | Duke's House, Dialogue & Opening Act",
+          "date": "2026-12-25",
+          "displayDate": "December 25, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Horror hits hardest when you remember what normal felt like. Across <strong>PR #23</strong>, <strong>PR #24</strong>, and <strong>PR #25</strong>, I built a warm, ordinary home for Duke, added a clean subtitled dialogue system, and staged the full opening from waking up in Duke's bedroom straight to the title drop.</p><h3>What changed</h3><ul><li>Built domestic home props and cozy bedroom furnishings (<strong>PR #23</strong>) contrasting starkly against the desaturated building to come.</li><li>Implemented the dialogue system with readable subtitles and placeholder voice timing (<strong>PR #24</strong>).</li><li>Choreographed the full opening act (<strong>PR #25</strong>) leading seamlessly out of Duke's ordinary house into the stark title reveal.</li></ul><h3>Problems I hit</h3><p>Pacing the bright opening so players feel comfortable without dragging out the wait before the first uncanny beat took careful line trimming and room layout tightening.</p><h3>What I learned</h3><p>Warm sunlight and normal clutter in Act I make the sudden drop into cold grey concrete ten times more jarring.</p><h3>Next devlog</h3><p>Choreograph the dream sequence, sudden waking vision, and polish camera shake.</p>"
+        },
+        {
+          "id": "devlog-18",
+          "title": "Devlog #18 | Dream Cuts, Waking Vision & Shake Fix",
+          "date": "2026-12-26",
+          "displayDate": "December 26, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up the December sprint across <strong>PR #26</strong>, <strong>PR #27</strong>, and <strong>PR #28</strong>: staged a surreal multi-shot dream sequence before waking, built swelling falling drops and a blood-stained chair glimpse, and refined camera shake so Duke's head clears naturally once he stands up.</p><h3>What changed</h3><ul><li>Added swelling/falling droplet effects, chair vision props, and haunting vision audio leading into a sudden unsteady wake-up (<strong>PR #26</strong>).</li><li>Built a cut-edited dream sequence of rapid shots paired with bed creaks, audio cuts, and the final tick of the dream before waking (<strong>PR #27</strong>).</li><li>Fixed lingering camera shake on December 26 (<strong>PR #28</strong>) so disorientation lasts only a brief, believable moment after waking instead of causing motion fatigue.</li></ul><h3>Problems I hit</h3><p>Continuous post-waking camera wobble felt cool in a 5-second clip but grew tiring while walking around the bedroom; gating wobble strictly to the first moments off the bed nailed the feel.</p><h3>What I learned</h3><p>300+ commits and 28 clean PRs in five days turned a single eerie image (one bright red chair in a grey room) into a complete 15-minute start-to-finish psychological horror experience.</p><h3>Next devlog</h3><p>Next up: final voice acting pass, teaser trailer cut, and public itch.io demo release!</p>"
+        }
+      ]
+    },
     {
       "slug": "unity-indie-experiments",
       "title": "Unity Mini-Jams | Devlogs",
