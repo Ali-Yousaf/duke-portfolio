@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T03:22:15.281Z",
+  "updatedAt": "2026-12-27T03:22:15.824Z",
   "categories": [
     {
       "id": "devlog",
@@ -560,6 +560,99 @@
           "displayDate": "December 26, 2026",
           "readTime": "4 min read",
           "html": "<h3>What I worked on</h3><p>Capped December 26 (commits 67-79) with a huge polish and content drop: widened city roads, built three dedicated race circuits, introduced a secondary Diamonds currency tied to Stats goals, added four new vehicles plus 39 new shop items, and fixed black screens on Android Vulkan phones.</p><h3>What changed</h3><ul><li>Widened roads across rebuilt map scenes, made later levels longer and tougher, added clearer direction arrows, a new job card, and slide-up nitro powered exclusively by drifting.</li><li>Constructed <strong>three dedicated Race Circuits</strong> shared across every race level and Delivery Race mode.</li><li>Introduced <strong>Diamonds</strong> earned from Stat Goals, redesigned the Stats &amp; Style Shop with per-part windows, 4 new vehicles, and 39 new Style items.</li><li>Locked Android builds strictly to <strong>OpenGL ES 3</strong> to eliminate black screens triggered by buggy mobile Vulkan drivers.</li></ul><h3>Problems I hit</h3><p>Testing on real Android hardware revealed black render screens under certain mobile Vulkan drivers despite working cleanly in the Editor; switching the Android graphics API strictly to OpenGL ES 3 fixed compatibility instantly.</p><h3>What I learned</h3><p>79 commits and 250 scripts later, tying drifting straight into nitro refill and stats straight into Diamond unlocks turned Delivery Chaos into a genuinely deep arcade game.</p><h3>Next devlog</h3><p>Next milestone: live cross-device multiplayer soak tests and public Android &amp; PC playtest release!</p>"
+        }
+      ]
+    },
+    {
+      "slug": "duke-plus-plus",
+      "title": "Duke++ Compiler & VM | Devlogs",
+      "excerpt": "Building Duke++, a minimal programming language powered by a real 4-phase C++ compiler, byte-addressed Virtual Machine, and live zero-build browser playground at dukeplusplus.vercel.app.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-12-24",
+      "displayDate": "Dec 24, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/devlog-cover-imgs/duke-plus-plus.jpg",
+      "tags": [
+        "C++",
+        "Compiler",
+        "Virtual Machine",
+        "JavaScript",
+        "Systems"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1 | Designing Duke++ Syntax & Grammar",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off <strong>Duke++</strong> (<code>dukelang</code>) on December 22, turning my university C-- Compiler Construction project into an expressive, readable toy programming language with a playful custom syntax and live interactive browser playground.</p><h3>What changed</h3><ul><li>Defined the clean Duke++ keyword set: <code>duke { ... }</code> entry point, <code>num</code> (32-bit int), <code>ch</code> (1-byte char), <code>when / else when / else</code> conditionals, <code>loop</code> and <code>for</code> loops, <code>say</code> output, <code>ask</code> input, and <code>give</code> returns.</li><li>Locked down unambiguous LL(1)-friendly grammar rules supporting recursive functions, expressions, local scopes, and boolean literals.</li><li>Prepared sample programs (including recursive factorial and loop fizz-style outputs) to stress-test every compiler stage.</li></ul><h3>Problems I hit</h3><p>Designing <code>else when</code> chaining without creating dangling-else ambiguity required tightening statement block braces cleanly in the grammar.</p><h3>What I learned</h3><p>Giving a compiler project a fun custom keyword palette makes demonstrating lexing, parsing, and bytecode way more memorable than generic toy syntax.</p><h3>Next devlog</h3><p>Build Phase 1 &amp; Phase 2: Lexical Analysis and Recursive-Descent Parsing.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2 | Lexer & Recursive-Descent Parser",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Implemented the first two compiler phases across both the C++ engine and the mirrored JavaScript web runtime: tokenizing raw source text cleanly and parsing structured ASTs with clear syntax error reporting.</p><h3>What changed</h3><ul><li>Built the scanner/lexer handling keywords, numeric/char/string literals, multi-character relational operators, comments, and line/column metadata.</li><li>Implemented a clean recursive-descent parser respecting operator precedence, function declarations, calls, and nested blocks.</li><li>Added explicit symbol table validation tracking variable types (<code>num</code> vs <code>ch</code>) and byte offsets across scopes.</li></ul><h3>Problems I hit</h3><p>Surfacing exact line numbers on mismatched braces or missing semicolons meant carrying source span positions on every token right out of the lexer.</p><h3>What I learned</h3><p>Writing a hand-crafted recursive-descent parser teaches you more about how programming languages actually work than reading five chapters of parsing theory.</p><h3>Next devlog</h3><p>Build Phase 3 &amp; Phase 4: Intermediate Bytecode Generation and the Byte-Addressed VM.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3 | Three-Address Code & Byte-Addressed VM",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Completed the back half of the 4-phase compiler pipeline: lowering parsed Duke++ programs into flat intermediate instructions and executing them on a real <strong>byte-addressed Virtual Machine</strong> with 4-byte integers and 1-byte characters.</p><h3>What changed</h3><ul><li>Implemented Three-Address Code (TAC) / instruction lowering with label patching for <code>when</code> branches, <code>loop</code>/<code>for</code> jumps, and recursive function call frames.</li><li>Built the byte-addressed Virtual Machine managing raw memory offsets (4 bytes per <code>num</code>, 1 byte per <code>ch</code>), call stack frames, return values, and <code>say</code> / <code>ask</code> I/O hooks.</li><li>Verified deep recursion (like <code>fact(5)</code>) executing identically across both the native C++ compiler and the browser VM.</li></ul><h3>Problems I hit</h3><p>Mixing 4-byte <code>num</code> slots and 1-byte <code>ch</code> slots inside a raw byte-addressed memory array caused subtle misreads until every load/store instruction respected explicit type width.</p><h3>What I learned</h3><p>Watching your own hand-built byte-addressed VM execute recursive functions cleanly feels like magic.</p><h3>Next devlog</h3><p>Build the zero-build browser playground and rebrand cleanly to Duke++.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4 | Browser Playground & Duke++ Branding",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Ported the 4-phase pipeline into a sleek zero-build HTML/CSS/JS playground (<code>dukelang/index.html</code>) so anyone can write, inspect compiler phases, and run Duke++ straight in the browser, then rebranded the entire project from DukeLang to <strong>Duke++</strong>.</p><h3>What changed</h3><ul><li>Created the interactive browser playground exposing live code editing, phase inspection (tokens, symbols, instructions), console output, and interactive <code>ask</code> prompts.</li><li>Renamed branding, headers, docs, and site titles cleanly across the repo to <strong>Duke++</strong>.</li><li>Kept the playground 100% dependency-free so opening <code>index.html</code> works instantly without bundlers or build steps.</li></ul><h3>Problems I hit</h3><p>Keeping visual phase tabs compact so visitors can see their Duke++ code, compiler IR, and live VM console side by side took careful split-pane layout tuning.</p><h3>What I learned</h3><p>A compiler sitting in a terminal repo rarely gets tried by recruiters; putting the full 4-phase VM in a browser playground lets anyone run code in three seconds.</p><h3>Next devlog</h3><p>Deploy Duke++ live on Vercel and drop redundant GitHub Pages configs.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5 | Vercel Live Launch & Deployment Cleanup",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Shipped the Duke++ playground live to <strong>https://dukeplusplus.vercel.app</strong>, removed legacy GitHub Pages workflow files to keep deployments clean, and linked the live URL prominently in <code>README.md</code>.</p><h3>What changed</h3><ul><li>Removed the unused GitHub Pages deployment setup so Vercel acts as the single clean hosting target.</li><li>Published the live interactive playground at <strong>dukeplusplus.vercel.app</strong> and updated <code>README.md</code> with the live link and syntax cheat sheet.</li><li>Verified zero-error cold loads across desktop and mobile browsers.</li></ul><h3>Problems I hit</h3><p>Maintaining two parallel static hosts risked stale builds diverging; consolidating strictly onto Vercel eliminated deploy drift.</p><h3>What I learned</h3><p>Pairing a clean syntax table with a live Vercel link right at the top of a README turns a coursework compiler into an impressive portfolio showcase.</p><h3>Next devlog</h3><p>Polish SEO metadata, browser tab titles, and developer documentation.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6 | Metadata, Browser Titles & Docs Polish",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Finished Day 1 of the Duke++ launch with clean web polish: added descriptive SEO metadata, updated the browser tab title to <strong>Duke++</strong>, and documented all four compiler stages clearly for readers exploring the repo.</p><h3>What changed</h3><ul><li>Added meta descriptions describing the 4-phase compiler, byte-addressed VM, and live browser playground.</li><li>Standardized the browser tab title to <strong>Duke++</strong> across the app shell.</li><li>Expanded README architecture notes detailing how the native C++ compiler and JS browser VM stay in lockstep.</li></ul><h3>Problems I hit</h3><p>Shared preview links previously displayed generic default titles before adding explicit meta description and page title tags.</p><h3>What I learned</h3><p>Small web polish details matter just as much on developer tools as on games.</p><h3>Next devlog</h3><p>Fix editor caret drift and add real IDE ergonomics: auto-close pairs and smart indentation.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7 | Caret Alignment, Auto-Close & Smart Indent",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Returned on December 23 to make writing Duke++ code in the browser feel like a real mini-IDE: hunted down a sneaky syntax-overlay caret alignment bug and added auto-closing brackets, quotes, and smart indentation.</p><h3>What changed</h3><ul><li>Fixed subtle font-metric and padding mismatches between the transparent <code>&lt;textarea&gt;</code> and highlighted code backdrop so the typing caret stays pixel-aligned even on long files.</li><li>Implemented auto-closing pairs for <code>()</code>, <code>{}</code>, <code>[]</code>, and <code>\"\"</code> quotes.</li><li>Added smart Enter indentation that automatically indents inside <code>{ ... }</code> blocks and aligns closing braces cleanly.</li></ul><h3>Problems I hit</h3><p>Even a 1px scrollbar-width or line-height mismatch between the input textarea and syntax-highlighted <code>&lt;pre&gt;</code> layer causes the blinking cursor to drift right off the characters after 30 lines; matching exact monospace metrics and box sizing locked both layers dead-on.</p><h3>What I learned</h3><p>Custom overlay code editors live or die by caret alignment: once the cursor tracks smoothly and braces auto-indent, typing feels effortless.</p><h3>Next devlog</h3><p>Add a one-click built-in Duke++ code formatter to tidy messy snippets.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8 | Built-In Duke++ Code Formatter",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Built a one-click code formatter directly into the Duke++ editor toolbar so students and visitors experimenting with nested <code>when</code> and <code>loop</code> blocks can snap messy code into clean canonical indentation instantly.</p><h3>What changed</h3><ul><li>Implemented token/brace-aware formatting rules normalizing indentation depth, brace spacing, and clean blank lines inside Duke++ scripts.</li><li>Wired the Format button straight into the playground toolbar while preserving scroll position and syntax highlighting sync.</li><li>Tested edge cases like string literals containing braces (<code>say \"{hello}\"</code>) so formatting never mangles quoted text.</li></ul><h3>Problems I hit</h3><p>Naive regex formatting broke whenever a string inside <code>say \"...\"</code> contained curly braces or semicolons; skipping quoted spans cleanly fixed string preservation.</p><h3>What I learned</h3><p>Respecting string literal boundaries in a tiny formatter prevents 99% of nasty formatting bugs.</p><h3>Next devlog</h3><p>Protect the browser from accidental infinite loops and stack overflows using chunked async VM execution.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9 | Chunked Async VM & Infinite Loop Stop",
+          "date": "2026-12-24",
+          "displayDate": "December 24, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Closed out the December sprint on December 24 by solving the #1 hazard of any live browser VM: accidental infinite <code>loop (true)</code> scripts or runaway recursion freezing the browser tab!</p><h3>What changed</h3><ul><li>Refactored the VM execution loop into <strong>chunked async execution</strong>, yielding back to the browser event loop every instruction slice so the UI stays 100% responsive even during tight loops.</li><li>Added a live <strong>Stop</strong> button letting users abort running or runaway programs instantly without killing the tab.</li><li>Added explicit call-stack depth guards catching runaway recursion with a clean, friendly Stack Overflow diagnostic instead of crashing JS.</li></ul><h3>Problems I hit</h3><p>Synchronous JS loops block DOM repaints completely, meaning even a visible Stop button cannot receive click events while the VM spins; chunking instructions across async frames made Stop clicks instantaneous.</p><h3>What I learned</h3><p>Time-sliced async VM execution is what turns a neat compiler toy into a genuinely resilient public web playground.</p><h3>Next devlog</h3><p>Try writing and running Duke++ live right now at dukeplusplus.vercel.app!</p>"
         }
       ]
     },
