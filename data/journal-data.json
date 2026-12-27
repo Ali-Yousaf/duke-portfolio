@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T03:19:42.827Z",
+  "updatedAt": "2026-12-27T03:22:15.824Z",
   "categories": [
     {
       "id": "devlog",
@@ -44,6 +44,171 @@
     }
   ],
   "articles": [
+    {
+      "slug": "better-flappy-bird",
+      "title": "Better Flappy Bird (Wingit!) | Devlogs",
+      "excerpt": "Evolving a Unity arcade flyer into Wingit! | 6 themed zones, near-miss combos, daily/weekly missions, Bubble Shield & Rocket Dash, Unity IAP 5.6.2, zero-GC pooling, and 3 cartoon atlases.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-12-27",
+      "displayDate": "Dec 27, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/icons/betterflappybird.png",
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Mobile",
+        "2D",
+        "Monetization"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1 | Core Flapping & Pipe Loop",
+          "date": "2026-01-23",
+          "displayDate": "January 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off the project on January 22 and shipped a clean playable core by January 23. My goal was to recreate the razor-sharp arcade feel of Flappy Bird while structuring the C# codebase cleanly enough to support buffs, upgrades, and mobile monetization later.</p><h3>What changed</h3><ul><li>Set up the Unity 2D project and core loop in <code>GameManager.cs</code>.</li><li>Implemented responsive flap physics, collision handling, and score triggers across <code>Player.cs</code>, <code>PlayerDie.cs</code>, and <code>PlayerScore.cs</code>.</li><li>Built obstacle spawning and scrolling logic in <code>Pipe.cs</code>, <code>PipeSpawner.cs</code>, and <code>MoveObjects.cs</code>.</li><li>Completed the base playable build within 24 hours.</li></ul><h3>Problems I hit</h3><p>Dialing in gravity scale versus flap impulse took several test builds before taps felt crisp instead of floaty or punishing.</p><h3>What I learned</h3><p>Locking in core movement feel on day one gives you an honest baseline for balancing every powerup and pipe variation you add afterward.</p><h3>Next devlog</h3><p>Build a modular powerup framework to break up the classic endless rhythm.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2 | Modular Powerup Buffs",
+          "date": "2026-01-26",
+          "displayDate": "January 26, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Between January 25 and 26 I upgraded the Unity editor version and architected an extensible buff system so every pickup shares a clean lifecycle without cluttering <code>Player.cs</code>.</p><h3>What changed</h3><ul><li>Created the base <code>PowerupEffect.cs</code> abstraction alongside <code>PowerupManager.cs</code>, <code>PowerupSpawner.cs</code>, and <code>PowerupPickup.cs</code>.</li><li>Implemented distinct gameplay modifiers: <code>InvincibilityBuff.cs</code>, <code>ShrinkBuff.cs</code>, <code>TimeSlowBuff.cs</code>, and <code>ScoreMultiplierBuff.cs</code>.</li><li>Added active timer feedback in <code>PowerUpUI.cs</code> so players can see when a buff is about to expire.</li></ul><h3>Problems I hit</h3><p>Stacking two buffs back-to-back (like Time Slow plus Shrink) initially caused one buff's teardown to reset shared player parameters prematurely.</p><h3>What I learned</h3><p>Giving each buff its own encapsulated apply/revert contract in <code>PowerupEffect.cs</code> makes adding new powerups trivial and prevents state leaks.</p><h3>Next devlog</h3><p>Introduce collectible coins, persistent saving, and a permanent upgrade shop.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3 | Coins, Saves & Upgrade Shop",
+          "date": "2026-01-30",
+          "displayDate": "January 30, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Across January 28-30 I added the meta-progression loop: spawning collectible coins between pipe gaps, persisting totals via <code>PlayerPrefsManager.cs</code>, and building the Upgrade Panel UI so runs feed into long-term power.</p><h3>What changed</h3><ul><li>Implemented coin pickups and spawning via <code>CoinPickup.cs</code>, <code>CoinManager.cs</code>, <code>CoinSpawner.cs</code>, and <code>CoinUI.cs</code>.</li><li>Centralized persistent stats, coin balances, and upgrade levels inside <code>PlayerPrefsManager.cs</code>.</li><li>Built the shop interface with <code>UpgradeManager.cs</code>, <code>UpgradeUIElement.cs</code>, and <code>ShowTotalCoin.cs</code>.</li><li>Polished spawner spacing so coins never overlap unfairly with pipe colliders.</li></ul><h3>Problems I hit</h3><p>Coin and powerup spawners occasionally spawned items on the exact same vertical lane as a pipe wall until I synchronized spawn bounds with gap centers.</p><h3>What I learned</h3><p>Separating permanent meta-upgrades from temporary run buffs creates a clean progression hook that keeps players coming back after a crash.</p><h3>Next devlog</h3><p>Track down singleton lifecycle bugs across scene reloads and add the Magnet buff.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4 | Singleton Fixes & Magnet",
+          "date": "2026-02-15",
+          "displayDate": "February 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Spent February 1 and February 15 hunting down singleton instance bugs across scene transitions, hooking every upgrade tier directly into gameplay values, and implementing the fan-favorite Magnet powerup.</p><h3>What changed</h3><ul><li>Fixed duplicate/null singleton reference bugs across <code>GameManager.cs</code>, <code>UpgradeManager.cs</code>, and <code>PowerupManager.cs</code> when returning to the main menu.</li><li>Connected purchased upgrade tiers directly into active buff durations and bonuses.</li><li>Added <code>MagnetBuff.cs</code> to pull nearby coins toward the bird, scaling its duration and pull radius with player upgrades.</li><li>Started drafting the layout for an in-game Info Panel explaining every powerup and pipe mechanic.</li></ul><h3>Problems I hit</h3><p>Returning from gameplay to the main menu left stale static references pointing to destroyed scene objects, breaking upgrade purchases on the second run.</p><h3>What I learned</h3><p>Auditing singleton teardown on scene unload early prevents ghost bugs that otherwise masquerade as broken UI buttons.</p><h3>Next devlog</h3><p>Finish the Info Panel, wire up full audio, and run a first polish pass.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5 | Info Panel & Game Audio",
+          "date": "2026-02-17",
+          "displayDate": "February 17, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Completed the interactive Info Panel on February 16 and layered in sound effects, menu music, and subtle UI motion on February 17 so the game felt cohesive from title screen to game over.</p><h3>What changed</h3><ul><li>Finished <code>InfoPanelManager.cs</code> so players can inspect what every powerup and upgrade does without guessing.</li><li>Added dedicated audio controllers in <code>GameAudio.cs</code> and <code>MainMenuAudio.cs</code> for flaps, pickups, button clicks, and crashes.</li><li>Added playful micro-animations with <code>UIButtonAnimator.cs</code>, <code>IconFlap.cs</code>, and <code>PickupItemAnim.cs</code>.</li></ul><h3>Problems I hit</h3><p>Rapidly tapping upgrade tabs triggered overlapping hover/click audio and stacked button scale tweens until I clamped animation resets inside <code>UIButtonAnimator.cs</code>.</p><h3>What I learned</h3><p>A crisp info panel and responsive UI audio immediately make a small arcade game feel like an intentional mobile product rather than a prototype.</p><h3>Next devlog</h3><p>Clean up responsive UI layouts, fix fonts across aspect ratios, and tighten visual polish.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6 | Mobile UI & Font Polish",
+          "date": "2026-05-01",
+          "displayDate": "May 1, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Returned to the project in April and May to resolve mobile screen-ratio layout issues, replace inconsistent font assets, and polish transitions and parallax depth.</p><h3>What changed</h3><ul><li>Refactored HUD anchors and panel scaling inside <code>UIManager.cs</code> and <code>MainMenuManager.cs</code> across tall and standard mobile aspect ratios.</li><li>Standardized fonts and contrast across score counters, upgrade cards, and game-over prompts.</li><li>Smoothed scene transitions using <code>ScreenFade.cs</code> and tuned background scroll layers in <code>Parallax.cs</code>.</li></ul><h3>Problems I hit</h3><p>As more panels (Upgrades, Info, Pause, Game Over) accumulated, small anchor inconsistencies became glaring on ultra-tall phone resolutions.</p><h3>What I learned</h3><p>Testing on extreme aspect ratios early saves a ton of tedious anchor rework once every menu screen is populated.</p><h3>Next devlog</h3><p>Integrate Unity Ads; rewarded revives, double-coin payouts, interstitials, and menu banners.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7 | Unity Ads & Revive System",
+          "date": "2026-05-02",
+          "displayDate": "May 2, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Dedicated May 2 to a complete, non-intrusive mobile monetization suite built around Unity Ads, letting players opt into rewarded ads for a run revival or 2x post-run coins while keeping menu banners unobtrusive.</p><h3>What changed</h3><ul><li>Implemented SDK initialization and ad lifecycle hooks in <code>AdsInitializer.cs</code>, <code>Banner.cs</code>, <code>Interstitial.cs</code>, and <code>RewardedAds.cs</code>.</li><li>Built the post-run 2x payout button in <code>DoubleCoinButton.cs</code> and wired rewarded revival into <code>RevivalSequence.cs</code>.</li><li>Fixed rewarded-ad completion callbacks so bonuses only fire after a verified full view.</li><li>Restricted banner placement strictly to menu screens so active gameplay stays distraction-free.</li></ul><h3>Problems I hit</h3><p>Early callback wiring allowed the double-coin button to remain clickable twice or grant coins if an ad failed to load; gating button interactability on ad readiness resolved it.</p><h3>What I learned</h3><p>Keeping monetization isolated behind dedicated scripts (<code>AdsInitializer.cs</code>, <code>RewardedAds.cs</code>) prevents ad SDK quirks from leaking into gameplay managers.</p><h3>Next devlog</h3><p>Fix late-run spawner edge cases, tune moving pipes, and lock in final release balance.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8 | Moving Pipes & Balance Pass",
+          "date": "2026-07-08",
+          "displayDate": "July 8, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Across July 5-8 I ran extended playtest sessions to track down rare spawner bugs, fine-tune moving obstacle pacing, and push through the \"finalization ;-;\" polish milestone.</p><h3>What changed</h3><ul><li>Fixed spawn-timing drift in <code>PipeSpawner.cs</code> that occasionally created tight gaps during long runs or after a revival.</li><li>Balanced vertical travel speeds and visual readability in <code>MovingPipe.cs</code> and <code>PipeVisual.cs</code>.</li><li>Cleaned up object pooling/destruction lifecycles and minor audio timing bugs uncovered during endurance testing.</li></ul><h3>Problems I hit</h3><p>Several spawner edge cases only surfaced after passing 40+ pipes or reviving mid-wave, making reproduction slow until I simulated high-score states directly.</p><h3>What I learned</h3><p>Final balancing almost always takes more patience than building the initial mechanic, but fixing rare late-run glitches is what separates a jam build from a reliable release.</p><h3>Next devlog</h3><p>Add one last visual treat: a smooth dynamic Day & Night cycle.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9 | Dynamic Day & Night Cycle",
+          "date": "2026-07-22",
+          "displayDate": "July 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>For the final feature commit on July 22, I implemented a dynamic Day & Night background transition so extended arcade runs feel visually alive as your score climbs.</p><h3>What changed</h3><ul><li>Built smooth sky, lighting, and backdrop blending inside <code>BackgroundTransition.cs</code>.</li><li>Coordinated environmental layers with <code>Parallax.cs</code> so dusk, night, and dawn phases cycle seamlessly without hitching frame times.</li><li>Adjusted foreground pipe and coin contrast so pickups stay unmistakably readable even during the darkest night phase.</li></ul><h3>Problems I hit</h3><p>First pass nighttime palettes made dark pipe edges blend into the sky; nudging silhouette brightness and coin glow restored instant visual clarity.</p><h3>What I learned</h3><p>Visual progression tied to survival time rewards skilled players with a sense of journey, even in a single-button endless flyer.</p><h3>Next devlog</h3><p>Project feature-complete! Play Better Flappy Bird on itch.io.</p>"
+        },
+        {
+          "id": "devlog-10",
+          "title": "Devlog #10 | Wingit! Rebrand, Original Art & Store Setup",
+          "date": "2026-12-15",
+          "displayDate": "December 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Returned to <em>Better Flappy Bird</em> on December 15 for a full commercial mobile overhaul, rebranding the project to <strong>Wingit!</strong> with original artwork, fresh audio, fixed ads, unlockable cosmetics, and Google Play Store production setup.</p><h3>What changed</h3><ul><li>Replaced placeholder visuals and sounds with cohesive original art and audio tailored for a real mobile store release.</li><li>Fixed lingering Unity Ads lifecycle glitches and introduced the first wave of unlockable bird cosmetics.</li><li>Configured Android / Google Play Store package settings and signing prep.</li></ul><h3>Problems I hit</h3><p>Transitioning a quick arcade prototype into a Play Store-ready title meant auditing every third-party sprite and audio clip to ensure 100% original commercial-safe assets.</p><h3>What I learned</h3><p>Original art direction and cosmetics instantly elevate a classic arcade loop from a clone into its own charming brand.</p><h3>Next devlog</h3><p>Upgrade to Unity 6.6 and integrate Unity In-App Purchasing (IAP) 5.6.2.</p>"
+        },
+        {
+          "id": "devlog-11",
+          "title": "Devlog #11 | Unity 6.6 Upgrade & Unity IAP 5.6.2",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Upgraded the mobile project to Unity 6.6 and built a production-ready monetization backbone on <strong>Unity In-App Purchasing 5.6.2</strong>, complete with persistent transaction tracking and localized currency fallback fonts.</p><h3>What changed</h3><ul><li>Upgraded project settings cleanly to Unity 6.6 and installed Unity IAP 5.6.2.</li><li>Built the purchase manager handling SKU lookups, verified transaction IDs, daily free rewarded videos, and persistent <strong>Remove Ads</strong> entitlement.</li><li>Added device-font fallback for currency symbols so localized Google Play store prices (PKR, EUR, JPY, INR, USD) never show missing glyph boxes.</li><li>Added clean toast notifications confirming purchase outcomes and restores.</li></ul><h3>Problems I hit</h3><p>Stylized bitmap game fonts rarely include every international currency glyph returned by Google Play Billing; falling back cleanly to a system font for price strings solved broken symbols worldwide.</p><h3>What I learned</h3><p>Deduplicating processed transaction IDs in local persistence prevents double-crediting bugs when Play Billing replays pending purchases on app restart.</p><h3>Next devlog</h3><p>Build the full In-Game Shop, premium bird cosmetics, and juicy shiny offer buttons.</p>"
+        },
+        {
+          "id": "devlog-12",
+          "title": "Devlog #12 | Remove Ads, Premium Birds & Offer Glow",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Built out the storefront UI and visual polish on December 19: drew premium birds and shop icons, wired Remove Ads to immediately silence banners and interstitials, and added tactile light-sweep offer animations.</p><h3>What changed</h3><ul><li>Drew custom premium birds, shop badges, and fuller-core shine sprites.</li><li>Wired Remove Ads ownership directly into banner and interstitial controllers so paying players never see another forced ad.</li><li>Built the Shop featuring Remove Ads, coin packs, real-money premium cosmetics, daily free coin videos, and Restore Purchases.</li><li>Added light-sweep glow, icon wiggle animations, and a clear double-coins offer displaying both base and doubled payouts (strictly claimable once).</li></ul><h3>Problems I hit</h3><p>Allowing the double-coins post-run offer to re-trigger after returning from a slow ad callback risked duplicate payouts; locking the offer flag per run made it airtight.</p><h3>What I learned</h3><p>Subtle light sweeps and playful icon wiggles make store cards feel alive and crafted without being pushy.</p><h3>Next devlog</h3><p>Automate scene/catalog assembly and write end-to-end purchase, restore, and receipt tests.</p>"
+        },
+        {
+          "id": "devlog-13",
+          "title": "Devlog #13 | Shop Scene Builder & Purchase Tests",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Locked down the entire December 19 IAP release by wiring the shop and premium catalog into an automated scene builder, writing automated store tests, and documenting receipt validation and product SKUs.</p><h3>What changed</h3><ul><li>Extended the Unity scene builder to assemble the Shop, premium items, and shiny offers reproducibly across scenes and prefabs.</li><li>Wrote automated tests covering real-money purchases, Remove Ads suppression, Restore Purchases, and one-time Double Coins claims.</li><li>Documented every IAP product ID, Google Play receipt validation step, and test checklist cleanly in repo docs.</li></ul><h3>Problems I hit</h3><p>Re-importing new offer glow sprites while keeping prefab references intact was error-prone by hand until the scene builder rewired catalog icons automatically.</p><h3>What I learned</h3><p>Automated IAP flow tests give massive peace of mind before ever uploading an AAB to Google Play Console.</p><h3>Next devlog</h3><p>Profile real mobile texture memory, pack 3 chunky cartoon atlases, and optimize for locked 60 FPS.</p>"
+        },
+        {
+          "id": "devlog-14",
+          "title": "Devlog #14 | Memory Profiling, 3 Atlases & 60 FPS",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Dedicated December 23 to serious mobile performance engineering on the <code>development</code> branch: measured real texture memory, draw state, and GC allocations, redrew UI art into 3 packed cartoon atlases, and stripped dead Unity packages.</p><h3>What changed</h3><ul><li>Added playtest telemetry measuring live texture memory, draw batches, and garbage collection spikes.</li><li>Redrew UI art as crisp chunky cartoon pieces and packed them cleanly into three Sprite Atlases to crush UI batch counts.</li><li>Removed unused Unity packages (including stray terrain shader references), configured IL2CPP code stripping with explicit IAP preservation rules, tuned physics collision layers, and locked 60 FPS rendering.</li></ul><h3>Problems I hit</h3><p>Aggressive Unity managed code stripping can silently strip Unity IAP reflection callbacks in release Android builds; adding link-preservation rules protected purchase code while still shrinking APK size.</p><h3>What I learned</h3><p>Measure first, optimize second: packing UI into three atlases and splitting dirtying sub-canvases slashed frame times dramatically.</p><h3>Next devlog</h3><p>Eliminate runtime GC with full object pooling and add springy UI + confetti juice.</p>"
+        },
+        {
+          "id": "devlog-15",
+          "title": "Devlog #15 | Zero-GC Pooling, Springy UI & Confetti",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Finished the December 23 optimization and feel sprint by pooling every high-frequency gameplay object, deferring ad/store boot until the menu is visible, and upgrading every screen with springy animation juice.</p><h3>What changed</h3><ul><li>Pooled pillars, collectible coins, power-ups, and HUD timer widgets so runs allocate practically zero garbage mid-flight.</li><li>Deferred Unity Ads and IAP store startup until after the Main Menu renders on screen, cutting cold-start time noticeably.</li><li>Rebuilt every menu screen with decorative ribbons, isolated sub-canvases, springy buttons, window pops, animated score count-ups, and celebratory confetti bursts.</li><li>Added automated verification tests checking pool reuse, comfortable mobile tap-target sizes, and persistent settings.</li></ul><h3>Problems I hit</h3><p>Initializing Ads and IAP synchronously inside <code>Awake()</code> froze the splash frame for over a second on low-end Android phones; deferring initialization post-first-frame made the app feel instant.</p><h3>What I learned</h3><p>Isolated UI sub-canvases ensure ticking HUD counters never force static menu backgrounds to rebuild every frame.</p><h3>Next devlog</h3><p>Add six themed flying zones, weather, near-miss combos, and a daily missions screen.</p>"
+        },
+        {
+          "id": "devlog-16",
+          "title": "Devlog #16 | Six Zones, Weather & Near-Miss Combos",
+          "date": "2026-12-27",
+          "displayDate": "December 27, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Launched a massive gameplay content expansion on December 27 transforming endless runs into a dynamic journey across <strong>six themed zones</strong> with weather effects, high-risk near-miss combos, and live zone banners!</p><h3>What changed</h3><ul><li>Drew artwork, weather effects, mission icons, and matching audio for four brand-new zones (bringing the total to six themed biomes).</li><li>Implemented a <strong>Near-Miss Combo</strong> mechanic rewarding players who skim razor-close to pillar lips with stacking multipliers and a live combo badge.</li><li>Built the Daily Missions tracker, zone transition banners, and updated store copy and release notes.</li></ul><h3>Problems I hit</h3><p>Triggering near-miss detection without accidentally registering a collision death required adding a slightly wider concentric sensor zone around pillar edges that pays out only after clearing the gap safely.</p><h3>What I learned</h3><p>Near-miss combos completely change how skilled players play an endless flyer: instead of safely flying center-gap, they intentionally dance along pillar edges chasing streaks!</p><h3>Next devlog</h3><p>Add weekly missions, pickup particles, three new power-ups, and unique abilities for premium birds.</p>"
+        },
+        {
+          "id": "devlog-17",
+          "title": "Devlog #17 | Weekly Missions, Bubble Shield & Abilities",
+          "date": "2026-12-27",
+          "displayDate": "December 27, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Expanded replayability and bird variety right after zones landed on December 27: added harder Weekly Missions alongside daily goals, juicy pickup bursts, three brand-new power-ups, and signature passive/active abilities for premium birds.</p><h3>What changed</h3><ul><li>Added sparkling pickup particles and harder Weekly Missions sitting right next to Daily Missions for longer retention loops.</li><li>Drew icons, recorded SFX, and coded three new power-ups: <strong>Bubble Shield</strong> (absorbs one fatal crash), <strong>Rocket Dash</strong> (invincible forward burst), and <strong>Coin Rush</strong> (spawns rich coin streams).</li><li>Gave premium birds distinct gameplay abilities and rebuilt all scenes and prefabs cleanly through the automated builder.</li></ul><h3>Problems I hit</h3><p>Triggering Rocket Dash right as a zone weather transition began briefly desynced scroll speeds; routing dash multipliers through a single world-speed scalar kept weather, pillars, and parallax synced cleanly.</p><h3>What I learned</h3><p>Giving premium birds genuine signature abilities makes unlocking each character exciting instead of purely cosmetic.</p><h3>Next devlog</h3><p>Add escalating pillar formations, new hats/trails/pillars, and a sleek two-tab shop.</p>"
+        },
+        {
+          "id": "devlog-18",
+          "title": "Devlog #18 | Pillar Formations & Two-Tab Cosmetics Shop",
+          "date": "2026-12-27",
+          "displayDate": "December 27, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up the December 27 feature blitz by making late runs smoothly ramp up with handcrafted pillar formations, expanding cosmetics with new birds, hats, trails, and pillar skins, and rolling out a clean two-tab storefront with friendly bundles.</p><h3>What changed</h3><ul><li>Tuned progressive speed and difficulty curves so runs intensify naturally with varied pillar formations and fiercer late zones.</li><li>Drew fresh birds, equippable hats, flight trails, custom pillar themes, and crisp shop icons.</li><li>Rebuilt the Store into a clean two-tab layout introducing Double Coins, Starter Pack, All Birds bundle, and a Mega Coin Pack with lower, player-friendly pricing, plus activated Unity Ads project services.</li><li>Documented every new product, price tier, and cosmetic asset in full.</li></ul><h3>Problems I hit</h3><p>Balancing late-run speed increases alongside tighter pillar formations risked creating unavoidable jumps; clamping vertical gap deltas relative to current scroll velocity kept every pattern 100% fair.</p><h3>What I learned</h3><p>Watching a 2-day January Flappy Bird clone evolve over 80+ commits into <em>Wingit!</em> (with 6 zones, IAP, pooling, missions, hats, trails, and bird abilities) is wild proof of iterative polish.</p><h3>Next devlog</h3><p>Wingit! is gearing up for closed Google Play testing!</p>"
+        }
+      ]
+    },
     {
       "slug": "the-red-chair",
       "title": "The Red Chair | Devlogs",
@@ -399,6 +564,216 @@
       ]
     },
     {
+      "slug": "duke-plus-plus",
+      "title": "Duke++ Compiler & VM | Devlogs",
+      "excerpt": "Building Duke++, a minimal programming language powered by a real 4-phase C++ compiler, byte-addressed Virtual Machine, and live zero-build browser playground at dukeplusplus.vercel.app.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-12-24",
+      "displayDate": "Dec 24, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/devlog-cover-imgs/duke-plus-plus.jpg",
+      "tags": [
+        "C++",
+        "Compiler",
+        "Virtual Machine",
+        "JavaScript",
+        "Systems"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1 | Designing Duke++ Syntax & Grammar",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off <strong>Duke++</strong> (<code>dukelang</code>) on December 22, turning my university C-- Compiler Construction project into an expressive, readable toy programming language with a playful custom syntax and live interactive browser playground.</p><h3>What changed</h3><ul><li>Defined the clean Duke++ keyword set: <code>duke { ... }</code> entry point, <code>num</code> (32-bit int), <code>ch</code> (1-byte char), <code>when / else when / else</code> conditionals, <code>loop</code> and <code>for</code> loops, <code>say</code> output, <code>ask</code> input, and <code>give</code> returns.</li><li>Locked down unambiguous LL(1)-friendly grammar rules supporting recursive functions, expressions, local scopes, and boolean literals.</li><li>Prepared sample programs (including recursive factorial and loop fizz-style outputs) to stress-test every compiler stage.</li></ul><h3>Problems I hit</h3><p>Designing <code>else when</code> chaining without creating dangling-else ambiguity required tightening statement block braces cleanly in the grammar.</p><h3>What I learned</h3><p>Giving a compiler project a fun custom keyword palette makes demonstrating lexing, parsing, and bytecode way more memorable than generic toy syntax.</p><h3>Next devlog</h3><p>Build Phase 1 &amp; Phase 2: Lexical Analysis and Recursive-Descent Parsing.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2 | Lexer & Recursive-Descent Parser",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Implemented the first two compiler phases across both the C++ engine and the mirrored JavaScript web runtime: tokenizing raw source text cleanly and parsing structured ASTs with clear syntax error reporting.</p><h3>What changed</h3><ul><li>Built the scanner/lexer handling keywords, numeric/char/string literals, multi-character relational operators, comments, and line/column metadata.</li><li>Implemented a clean recursive-descent parser respecting operator precedence, function declarations, calls, and nested blocks.</li><li>Added explicit symbol table validation tracking variable types (<code>num</code> vs <code>ch</code>) and byte offsets across scopes.</li></ul><h3>Problems I hit</h3><p>Surfacing exact line numbers on mismatched braces or missing semicolons meant carrying source span positions on every token right out of the lexer.</p><h3>What I learned</h3><p>Writing a hand-crafted recursive-descent parser teaches you more about how programming languages actually work than reading five chapters of parsing theory.</p><h3>Next devlog</h3><p>Build Phase 3 &amp; Phase 4: Intermediate Bytecode Generation and the Byte-Addressed VM.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3 | Three-Address Code & Byte-Addressed VM",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Completed the back half of the 4-phase compiler pipeline: lowering parsed Duke++ programs into flat intermediate instructions and executing them on a real <strong>byte-addressed Virtual Machine</strong> with 4-byte integers and 1-byte characters.</p><h3>What changed</h3><ul><li>Implemented Three-Address Code (TAC) / instruction lowering with label patching for <code>when</code> branches, <code>loop</code>/<code>for</code> jumps, and recursive function call frames.</li><li>Built the byte-addressed Virtual Machine managing raw memory offsets (4 bytes per <code>num</code>, 1 byte per <code>ch</code>), call stack frames, return values, and <code>say</code> / <code>ask</code> I/O hooks.</li><li>Verified deep recursion (like <code>fact(5)</code>) executing identically across both the native C++ compiler and the browser VM.</li></ul><h3>Problems I hit</h3><p>Mixing 4-byte <code>num</code> slots and 1-byte <code>ch</code> slots inside a raw byte-addressed memory array caused subtle misreads until every load/store instruction respected explicit type width.</p><h3>What I learned</h3><p>Watching your own hand-built byte-addressed VM execute recursive functions cleanly feels like magic.</p><h3>Next devlog</h3><p>Build the zero-build browser playground and rebrand cleanly to Duke++.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4 | Browser Playground & Duke++ Branding",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Ported the 4-phase pipeline into a sleek zero-build HTML/CSS/JS playground (<code>dukelang/index.html</code>) so anyone can write, inspect compiler phases, and run Duke++ straight in the browser, then rebranded the entire project from DukeLang to <strong>Duke++</strong>.</p><h3>What changed</h3><ul><li>Created the interactive browser playground exposing live code editing, phase inspection (tokens, symbols, instructions), console output, and interactive <code>ask</code> prompts.</li><li>Renamed branding, headers, docs, and site titles cleanly across the repo to <strong>Duke++</strong>.</li><li>Kept the playground 100% dependency-free so opening <code>index.html</code> works instantly without bundlers or build steps.</li></ul><h3>Problems I hit</h3><p>Keeping visual phase tabs compact so visitors can see their Duke++ code, compiler IR, and live VM console side by side took careful split-pane layout tuning.</p><h3>What I learned</h3><p>A compiler sitting in a terminal repo rarely gets tried by recruiters; putting the full 4-phase VM in a browser playground lets anyone run code in three seconds.</p><h3>Next devlog</h3><p>Deploy Duke++ live on Vercel and drop redundant GitHub Pages configs.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5 | Vercel Live Launch & Deployment Cleanup",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Shipped the Duke++ playground live to <strong>https://dukeplusplus.vercel.app</strong>, removed legacy GitHub Pages workflow files to keep deployments clean, and linked the live URL prominently in <code>README.md</code>.</p><h3>What changed</h3><ul><li>Removed the unused GitHub Pages deployment setup so Vercel acts as the single clean hosting target.</li><li>Published the live interactive playground at <strong>dukeplusplus.vercel.app</strong> and updated <code>README.md</code> with the live link and syntax cheat sheet.</li><li>Verified zero-error cold loads across desktop and mobile browsers.</li></ul><h3>Problems I hit</h3><p>Maintaining two parallel static hosts risked stale builds diverging; consolidating strictly onto Vercel eliminated deploy drift.</p><h3>What I learned</h3><p>Pairing a clean syntax table with a live Vercel link right at the top of a README turns a coursework compiler into an impressive portfolio showcase.</p><h3>Next devlog</h3><p>Polish SEO metadata, browser tab titles, and developer documentation.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6 | Metadata, Browser Titles & Docs Polish",
+          "date": "2026-12-22",
+          "displayDate": "December 22, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Finished Day 1 of the Duke++ launch with clean web polish: added descriptive SEO metadata, updated the browser tab title to <strong>Duke++</strong>, and documented all four compiler stages clearly for readers exploring the repo.</p><h3>What changed</h3><ul><li>Added meta descriptions describing the 4-phase compiler, byte-addressed VM, and live browser playground.</li><li>Standardized the browser tab title to <strong>Duke++</strong> across the app shell.</li><li>Expanded README architecture notes detailing how the native C++ compiler and JS browser VM stay in lockstep.</li></ul><h3>Problems I hit</h3><p>Shared preview links previously displayed generic default titles before adding explicit meta description and page title tags.</p><h3>What I learned</h3><p>Small web polish details matter just as much on developer tools as on games.</p><h3>Next devlog</h3><p>Fix editor caret drift and add real IDE ergonomics: auto-close pairs and smart indentation.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7 | Caret Alignment, Auto-Close & Smart Indent",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Returned on December 23 to make writing Duke++ code in the browser feel like a real mini-IDE: hunted down a sneaky syntax-overlay caret alignment bug and added auto-closing brackets, quotes, and smart indentation.</p><h3>What changed</h3><ul><li>Fixed subtle font-metric and padding mismatches between the transparent <code>&lt;textarea&gt;</code> and highlighted code backdrop so the typing caret stays pixel-aligned even on long files.</li><li>Implemented auto-closing pairs for <code>()</code>, <code>{}</code>, <code>[]</code>, and <code>\"\"</code> quotes.</li><li>Added smart Enter indentation that automatically indents inside <code>{ ... }</code> blocks and aligns closing braces cleanly.</li></ul><h3>Problems I hit</h3><p>Even a 1px scrollbar-width or line-height mismatch between the input textarea and syntax-highlighted <code>&lt;pre&gt;</code> layer causes the blinking cursor to drift right off the characters after 30 lines; matching exact monospace metrics and box sizing locked both layers dead-on.</p><h3>What I learned</h3><p>Custom overlay code editors live or die by caret alignment: once the cursor tracks smoothly and braces auto-indent, typing feels effortless.</p><h3>Next devlog</h3><p>Add a one-click built-in Duke++ code formatter to tidy messy snippets.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8 | Built-In Duke++ Code Formatter",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Built a one-click code formatter directly into the Duke++ editor toolbar so students and visitors experimenting with nested <code>when</code> and <code>loop</code> blocks can snap messy code into clean canonical indentation instantly.</p><h3>What changed</h3><ul><li>Implemented token/brace-aware formatting rules normalizing indentation depth, brace spacing, and clean blank lines inside Duke++ scripts.</li><li>Wired the Format button straight into the playground toolbar while preserving scroll position and syntax highlighting sync.</li><li>Tested edge cases like string literals containing braces (<code>say \"{hello}\"</code>) so formatting never mangles quoted text.</li></ul><h3>Problems I hit</h3><p>Naive regex formatting broke whenever a string inside <code>say \"...\"</code> contained curly braces or semicolons; skipping quoted spans cleanly fixed string preservation.</p><h3>What I learned</h3><p>Respecting string literal boundaries in a tiny formatter prevents 99% of nasty formatting bugs.</p><h3>Next devlog</h3><p>Protect the browser from accidental infinite loops and stack overflows using chunked async VM execution.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9 | Chunked Async VM & Infinite Loop Stop",
+          "date": "2026-12-24",
+          "displayDate": "December 24, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Closed out the December sprint on December 24 by solving the #1 hazard of any live browser VM: accidental infinite <code>loop (true)</code> scripts or runaway recursion freezing the browser tab!</p><h3>What changed</h3><ul><li>Refactored the VM execution loop into <strong>chunked async execution</strong>, yielding back to the browser event loop every instruction slice so the UI stays 100% responsive even during tight loops.</li><li>Added a live <strong>Stop</strong> button letting users abort running or runaway programs instantly without killing the tab.</li><li>Added explicit call-stack depth guards catching runaway recursion with a clean, friendly Stack Overflow diagnostic instead of crashing JS.</li></ul><h3>Problems I hit</h3><p>Synchronous JS loops block DOM repaints completely, meaning even a visible Stop button cannot receive click events while the VM spins; chunking instructions across async frames made Stop clicks instantaneous.</p><h3>What I learned</h3><p>Time-sliced async VM execution is what turns a neat compiler toy into a genuinely resilient public web playground.</p><h3>Next devlog</h3><p>Try writing and running Duke++ live right now at dukeplusplus.vercel.app!</p>"
+        }
+      ]
+    },
+    {
+      "slug": "the-last-60-seconds",
+      "title": "The Last 60 Seconds | Devlogs",
+      "excerpt": "77 commits for Jam for the Planet (\"Everything Has a Cost!\") | a 25-minute first-person painterly story game about trading minutes, sacrifices, seven town jobs, six residents, and three endings.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-12-20",
+      "displayDate": "Dec 20, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/devlog-cover-imgs/the-last-60-seconds.jpg",
+      "tags": [
+        "Unity 6",
+        "Game Jam",
+        "Narrative",
+        "First-Person",
+        "Painterly"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1 | Jam Kickoff & Unity 6000.6 Setup",
+          "date": "2026-12-14",
+          "displayDate": "December 14, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off <em>The Last 60 Seconds</em> (<code>JFTP-Game-Jam</code>) for <strong>Jam for the Planet</strong> around the theme <em>\"Everything Has a Cost!\"</em>. Upgraded cleanly to Unity 6000.6, stripped template clutter, and laid out a crisp first-person narrative scope where time itself is currency.</p><h3>What changed</h3><ul><li>Checked in the clean Unity 6000.6 project settings, removed default template samples, and configured Python cache ignores for procedural asset tooling.</li><li>Scoped the full jam arc: a roughly 25-minute coastal town story game featuring three distinct endings driven by what you are willing to sacrifice for extra minutes.</li><li>Opened branch <code>feature/day-1-foundation</code> to ship a complete vertical slice on Day 1.</li></ul><h3>Problems I hit</h3><p>Narrative jam games easily sprawl into half-finished dialogue trees; fixing the central Exchange premise early kept every town system tied straight to the theme.</p><h3>What I learned</h3><p>Treating a 7-day jam with production hygiene (automated scene generation, tests, and clear docs) lets you spend late jam days on storytelling instead of broken Inspector references.</p><h3>Next devlog</h3><p>Build procedural town models, the Exchange, the Keeper, and painterly custom shaders.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2 | Town Models & Painterly Shaders",
+          "date": "2026-12-14",
+          "displayDate": "December 14, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Established the hand-crafted visual voice of the coastal town on Day 1: built procedural Python generators for textures and 3D architecture, refined ground mortar and awning proportions, and authored custom painterly URP shaders.</p><h3>What changed</h3><ul><li>Added procedural sources for textures, architectural models, and an original musical score.</li><li>Generated the core town buildings, the central Exchange counter, and Keeper models with cohesive hand-painted textures.</li><li>Authored custom painterly shaders and materials, then refined mortar widths, awning heights, and ground plaza layout.</li></ul><h3>Problems I hit</h3><p>Early awning heights hung slightly too low for the first-person eye camera, making doorways feel claustrophobic; nudging vertical proportions across the generator script fixed sightlines across the entire plaza at once.</p><h3>What I learned</h3><p>Procedural source scripts let a solo jam developer tweak proportions across an entire town in seconds.</p><h3>Next devlog</h3><p>Add original music, the life clock, credits, sacrifices, quests, and complete HUD/Exchange UI.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3 | Life Clock, Sacrifices & Original Score",
+          "date": "2026-12-14",
+          "displayDate": "December 14, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Wired the mechanical heart of <em>The Last 60 Seconds</em>: an original soundtrack and ambient soundscape paired with the ticking life clock, credit ledger, irreversible sacrifices, quest states, saves, and full UI screens.</p><h3>What changed</h3><ul><li>Added original music, coastal ambience, and tactile UI/world sound effects.</li><li>Built the core gameplay loop: Input System mapping, ticking Life Clock, credit tracking, sacrifice bargains, quest states, and persistent save slots.</li><li>Built Title, HUD, Dialogue, Exchange counter, Pause, and Settings screens cleanly on Day 1.</li></ul><h3>Problems I hit</h3><p>Balancing clock pressure so players feel genuine weight behind every minute without stressing them out of reading dialogue meant pausing or softening clock tension cleanly during key conversations.</p><h3>What I learned</h3><p>When your theme is \"Everything Has a Cost!\", putting a visible life clock right in the HUD makes every decision emotionally real immediately.</p><h3>Next devlog</h3><p>Build a one-command scene generator, developer panel, and automated Day 1 test suite.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4 | One-Command Builder & Day 1 Tests",
+          "date": "2026-12-14",
+          "displayDate": "December 14, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up and merged Day 1's foundation (15 commits!) by investing in tooling that would supercharge the entire week: a one-command scene/data/render builder, a Developer Panel with automated playthrough support, and full unit/rule tests.</p><h3>What changed</h3><ul><li>Added a single-command Unity Editor generator producing scenes, ScriptableObject data, and render settings deterministically.</li><li>Built an in-game Developer Panel plus automated playthrough scripting so entire story paths could be verified quickly.</li><li>Wrote automated tests covering life clock ticks, credits, sacrifices, quests, world state, and saves, alongside full design, credits, and build docs before merging <code>feature/day-1-foundation</code>.</li></ul><h3>Problems I hit</h3><p>Manually verifying save reloads and edge-case sacrifice combinations took forever by hand; turning every rule into an automated test made Day 2 through Day 5 fearless.</p><h3>What I learned</h3><p>Spending two hours on a one-command builder and rule tests on Day 1 gives you superpowers when the jam clock gets tight.</p><h3>Next devlog</h3><p>Populate the town with six original residents, side quests, keepsakes, and a hand-drawn map journal.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5 | Six Residents, Quests & Map Journal",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Brought the town to life with six distinct townspeople, conversation-triggered side quests, collectible keepsakes, and an illustrated Journal featuring active objectives and a hand-drawn town map.</p><h3>What changed</h3><ul><li>Modeled six unique townspeople and implemented resident behaviors plus quests launched naturally from conversations.</li><li>Authored six distinct voices and six side quests alongside market stalls, a flower cart, a workbench, and physical keepsake props.</li><li>Built the player Journal (<code>J</code> or <code>Tab</code>) tracking notes, discovered places, parts, objectives, keepsakes, and a hand-drawn map.</li><li>Built an Editor photography tool that captures screenshots of town locations without even entering Play Mode!</li></ul><h3>Problems I hit</h3><p>Early NPC placement left Mira and Tam clipping right up against building walls; pulling both residents clear of masonry and giving Tam a proper bench made conversations feel natural and grounded.</p><h3>What I learned</h3><p>A no-Play-Mode Editor camera snapshot tool is magic for catching clipped props and awkward framing across big maps.</p><h3>Next devlog</h3><p>Build out the Market Lane, Park, five town districts, accessibility options, and visible town recovery.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6 | Five Districts & Visible Town Recovery",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Expanded the town into five recognizable districts (Market Lane, Park, Stream Bank, Plaza, and Exchange) and made player actions physically transform the environment: saplings grow and birdsong returns as the town heals.</p><h3>What changed</h3><ul><li>Constructed the Market Lane, Park, and all five districts, then rebuilt the town scene with residents, keepsakes, and a cross-reference checker verifying people, keepsakes, and quests all match up.</li><li>Made completed town work visibly alter world props, growing saplings and layering living birdsong as recovery progresses.</li><li>Added accessibility options including Always-Run and Longer Interaction Reach, backed by tests covering conversation quests, keepsakes, and saved flags.</li></ul><h3>Problems I hit</h3><p>A small keepsake count mismatch slipped between documentation and scene assets until the automated cross-reference checker flagged it instantly.</p><h3>What I learned</h3><p>Nothing rewards players in a story game more than walking back past a corner they helped fix and seeing green saplings and hearing birdsong where silence used to sit.</p><h3>Next devlog</h3><p>Build the activity system: seven paid town jobs, carryable items, and tactile clock/gauge puzzles.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7 | Seven Town Jobs & Carryable Activities",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Gave players honest ways to earn time and help the town before facing the Exchange: built a complete Activity System powering seven distinct paid jobs, visible carried items, and hands-on dial/gauge puzzles.</p><h3>What changed</h3><ul><li>Built the activity framework, job rewards, carried-item HUD, job panel, and interactive puzzle screen where clocks and gauges can be set directly by hand.</li><li>Authored seven distinct paid jobs and modeled all matching world props: parcels, bins, litter, a barrow, a gauge, and route flags.</li><li>Split every activity behavior into its own dedicated C# file so Unity scene serialization stays rock-solid across rebuilds.</li></ul><h3>Problems I hit</h3><p>Packing multiple MonoBehaviour activity classes into shared files broke Unity script GUID binding during scene rebuilds; giving every activity behavior its own file immediately fixed scene persistence.</p><h3>What I learned</h3><p>One MonoBehaviour per file is an iron law in Unity, especially when Editor scripts rebuild scenes programmatically.</p><h3>Next devlog</h3><p>Deepen sacrifice consequences (muffling sound, erasing memories, doubling prices) and add smart one-time hints.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8 | Sacrifice Costs, Dial Puzzles & Hints",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Made every bargain at the Exchange genuinely sting: sacrifices now unlock in stages, muffle world audio, make you forget details, or double future prices, balanced by non-intrusive one-time hints (dismissible with <code>H</code>).</p><h3>What changed</h3><ul><li>Implemented escalating sacrifice penalties (unlock gates, audio muffling, forgetting cues, and price doubling) alongside a new sacrifice tier.</li><li>Added the Hint Director that surfaces contextual guidance once and steps aside permanently when dismissed.</li><li>Wired the Developer Panel to drive jobs, prices, and hints directly, backed by automated tests covering all seven jobs, dial puzzles, and sacrifice unlocks.</li></ul><h3>Problems I hit</h3><p>Tuning hint triggers so new players never feel lost while curious explorers never feel nagged took gating hints behind explicit delay timers and a one-key dismiss option.</p><h3>What I learned</h3><p>Sacrifices that physically change what you hear and remember embody \"Everything Has a Cost!\" far deeper than just subtracting numbers on a ledger.</p><h3>Next devlog</h3><p>Write a placement verifier to keep every bin, litter prop, and gauge firmly on dry land.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9 | Placement Checker & Stream Bank Fixes",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Ran an automated geometry sanity audit across the entire town after noticing a few newly placed jobs sat awkwardly near the water, building a checker that guarantees no reachable prop ever floats or stands in the stream.</p><h3>What changed</h3><ul><li>Moved bins, litter pickups, and gauge readings cleanly onto solid stream-bank ground.</li><li>Built an automated scene checker validating that every player-reachable object sits grounded on firm land and outside stream water volumes.</li><li>Photographed every updated job site with the Editor camera tool and rebuilt the town cleanly.</li></ul><h3>Problems I hit</h3><p>Manual walkarounds can easily miss one floating parcel tucked behind a market stall; writing a raycast-to-ground placement check caught every stray offset in seconds.</p><h3>What I learned</h3><p>Automated spatial validators turn late-jam level polish from stressful guesswork into deterministic engineering.</p><h3>Next devlog</h3><p>Connect the full main story arc from the first bargain to the Last Bargain on the Exchange counter.</p>"
+        },
+        {
+          "id": "devlog-10",
+          "title": "Devlog #10 | The Last Bargain & Draining Town Audio",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Wove every system together into the emotional climax: chained the main story from the opening bargain all the way to the Last Bargain on the Exchange counter, backed by multi-proof objectives, ledger props, and audio that audibly drains the town.</p><h3>What changed</h3><ul><li>Made emotional and shadow sacrifices cost the town's living attention, and let a single objective tally multiple forms of proof cleanly inside the Journal.</li><li>Placed the Last Bargain directly on the Exchange counter alongside the physical ledger and bank intake.</li><li>Added draining ambient audio layers and winding-down clock rings when stopped, verified by story-chain independence tests.</li></ul><h3>Problems I hit</h3><p>Ensuring the main storyline remained completable even if players skipped optional side jobs required writing a dedicated independence test verifying the main chain never deadlocks.</p><h3>What I learned</h3><p>Hearing the town's background warmth literally wind down as you trade pieces of it away delivers a gut punch no cutscene alone could match.</p><h3>Next devlog</h3><p>Run an automated dialogue pacing audit and craft all three distinct endings.</p>"
+        },
+        {
+          "id": "devlog-11",
+          "title": "Devlog #11 | Dialogue Pacing Check & Three Endings",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Polished the narrative voice so every character feels human instead of preachy: built an automated dialogue checker ensuring no line turns into a wall-of-text lecture and every resident gets a proper final word, then signed each of the three endings.</p><h3>What changed</h3><ul><li>Wrote an automated dialogue quality check auditing line length, pacing, and character closure across all six townspeople.</li><li>Gave each of the three endings its own distinct closing note reflecting the bargains you made and refused.</li><li>Updated the Day 4 build logs and signed the title screen cleanly.</li></ul><h3>Problems I hit</h3><p>In a climate/cost themed jam (\"Jam for the Planet\"), dialogue can accidentally slip into lecturing the player; flagging overly long speeches automatically kept conversations tight, personal, and bittersweet.</p><h3>What I learned</h3><p>Short, restrained dialogue lets players feel the weight of their own choices instead of telling them what to feel.</p><h3>Next devlog</h3><p>Add the Duke Labs splash mark, package v1.0.0 with one command, and ship on itch.io!</p>"
+        },
+        {
+          "id": "devlog-12",
+          "title": "Devlog #12 | Duke Labs Splash & v1.0.0 Jam Release",
+          "date": "2026-12-20",
+          "displayDate": "December 20, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up 77 commits across 7 intense days and shipped <strong>The Last 60 Seconds v1.0.0</strong> for Jam for the Planet, complete with studio branding, one-command Windows x64 packaging, itch.io copy, and custom store cover artwork.</p><h3>What changed</h3><ul><li>Added the Duke Labs studio mark, custom game icon, and splash screen, bumping the release cleanly to <strong>v1.0.0</strong>.</li><li>Wrote a one-command packaging script and authored full itch.io store page copy (<code>ITCH.md</code>), release checklist, and known-issues notes.</li><li>Painted the final store cover art and verified the full Windows x64 jam build end to end.</li></ul><h3>Problems I hit</h3><p>Last-minute zip packaging under jam deadlines is where missing DLLs or stray debug flags sneak in; scripting the build export into one repeatable command kept the v1.0.0 release spotless.</p><h3>What I learned</h3><p>Shipping a 25-minute, 3-ending story game in a week with automated spatial checks, rule tests, and painterly procedural art is easily my cleanest jam production pipeline yet.</p><h3>Next devlog</h3><p>The Last 60 Seconds v1.0.0 is shipped for Jam for the Planet!</p>"
+        }
+      ]
+    },
+    {
       "slug": "unity-indie-experiments",
       "title": "Unity Mini-Jams | Devlogs",
       "excerpt": "Chronicle of my rapid Unity experiments & jam prototypes | Ragebait 3D physics trolling, Box Collider 2D (Mini Jam 187, 47 scripts), Growing Virus cellular spread, and fresh horror/jam seeds.",
@@ -552,11 +927,11 @@
     {
       "slug": "be-free",
       "title": "Be Free | Devlogs",
-      "excerpt": "79 commits and 7 merged PRs building a two-act Unity story game | an office-grind Act I with a syntax-highlighted code fixer, wallet & shops, transitioning via a mysterious pamphlet into an Act II dungeon powered by UI Toolkit.",
+      "excerpt": "Two-act Unity story & survival game | Act I coding office & wallet transitioning into a 5-Hall pixel-art dungeon with Balaaj stealth AI, 7 task types, Duchess Altar, and UI Toolkit 9-slice frames.",
       "category": "devlog",
       "categoryLabel": "Devlog",
-      "date": "2026-11-01",
-      "displayDate": "Nov 1, 2026",
+      "date": "2026-11-19",
+      "displayDate": "Nov 19, 2026",
       "author": "Duke",
       "featured": true,
       "coverImage": "assets/devlog-cover-imgs/be-free.jpg",
@@ -647,6 +1022,54 @@
           "displayDate": "November 1, 2026",
           "readTime": "3 min read",
           "html": "<h3>What I worked on</h3><p>Opened November 1 with the first full combat and traversal foundations for Act II on the <code>dungeon-system</code> branch; restructuring folders cleanly, introducing <code>BalaajController.cs</code>, building a reusable health system, and merging <strong>PR #7</strong>.</p><h3>What changed</h3><ul><li>Restructured project folders cleanly to house Act II dungeon systems alongside Act I life-sim scripts.</li><li>Created <code>BalaajController.cs</code> to power dungeon-act character/entity behavior.</li><li>Implemented a generic, reusable <code>HealthBar.cs</code> paired with a singleton <code>PlayerHealth.cs</code> controller and quick keyboard damage-testing hooks for rapid combat iteration.</li><li>Merged <strong>PR #7 from Ali-Yousaf/dungeon-system</strong> into main, capping 79 commits of clean, PR-driven Unity development.</li></ul><h3>Problems I hit</h3><p>Making <code>HealthBar.cs</code> work cleanly for both the player HUD and future dungeon enemies meant decoupling it from <code>PlayerHealth.cs</code> via clean event/value updates instead of tight singleton polling.</p><h3>What I learned</h3><p>Seven cleanly merged PRs across 79 commits proved how far disciplined branching, ScriptableObjects, and UI Toolkit can scale a solo narrative Unity project.</p><h3>Next devlog</h3><p>Act II dungeon combat, enemy AI, and boss rooms are next on the roadmap for Be Free!</p>"
+        },
+        {
+          "id": "devlog-11",
+          "title": "Devlog #11 | Dungeon Core: Events, Noise & Saves",
+          "date": "2026-11-19",
+          "displayDate": "November 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Opened the massive Act II <code>enemy-system</code> milestone on November 19 by architecting the decoupled dungeon core: centralized game events, sound-propagation noise emitters, persistent dungeon saves, and ScriptableObject configs.</p><h3>What changed</h3><ul><li>Built core Act II infrastructure: <code>GameEvents</code>, <code>SaveSystem</code>, <code>NoiseEmitter</code>, and <code>AudioManager</code> backed by clean ScriptableObject data definitions.</li><li>Wired spatial noise emission so footsteps, dropped objects, and failed tasks broadcast audible radii that dungeon threats can actually hear.</li><li>Structured Act II data assets cleanly so level rules, dialogues, and threat stats tune without recompiling C#.</li></ul><h3>Problems I hit</h3><p>Direct references between dungeon traps, enemies, and HUD elements quickly tangled across Act II prototypes; routing alerts cleanly through <code>GameEvents</code> kept every system independent.</p><h3>What I learned</h3><p>Building a shared <code>NoiseEmitter</code> early turns stealth tension into a systemic rule rather than scripted triggers.</p><h3>Next devlog</h3><p>Implement player survival tools (stamina, hiding spots, pickups), the Haze system, and Balaaj AI.</p>"
+        },
+        {
+          "id": "devlog-12",
+          "title": "Devlog #12 | Survival Tools, Haze & Balaaj State AI",
+          "date": "2026-11-19",
+          "displayDate": "November 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Turned the Act II dungeon into a tense cat-and-mouse survival arena by giving the player stamina, inventory pickups, and hiding spots while bringing the dungeon's stalker, <strong>Balaaj</strong>, to life with a full state machine and encroaching Haze system.</p><h3>What changed</h3><ul><li>Implemented player survival tools: sprint stamina drain/regen, carry inventory, world pickups, and enterable <code>HidingSpot</code> refuges.</li><li>Built the <strong>Balaaj</strong> enemy state machine reacting to sightlines and <code>NoiseEmitter</code> pings across patrol, investigate, and hunt phases.</li><li>Implemented the creeping <strong>Haze</strong> atmospheric pressure system raising tension when players linger too long.</li></ul><h3>Problems I hit</h3><p>Entering a hiding spot right as Balaaj spotted the player initially caused Balaaj to freeze awkwardly outside the locker; adding an explicit \"saw you hide\" check made stealth smart and fair.</p><h3>What I learned</h3><p>Pairing stamina management with audible noise emitters creates thrilling risk-reward choices: sprint to beat the Haze, or walk quietly to stay off Balaaj's radar.</p><h3>Next devlog</h3><p>Build the 7-type Dungeon Task System and 5-Hall Dungeon World Bootstrap.</p>"
+        },
+        {
+          "id": "devlog-13",
+          "title": "Devlog #13 | 7-Type Task System & 5-Hall Bootstrap",
+          "date": "2026-11-19",
+          "displayDate": "November 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Built the gameplay engine driving progression through Act II's five interconnected dungeon halls: a modular <code>TaskManager</code> supporting seven distinct task mechanics plus automated 5-Hall scene setup tooling.</p><h3>What changed</h3><ul><li>Implemented seven modular task archetypes inside <code>TaskManager</code>: Interact, Carry, Sequence, Reach, Rhythm, Quiz, and Composite tasks.</li><li>Built <code>DungeonWorldBootstrap</code> and <code>DungeonSceneSetup</code> Editor automation to construct and wire all five dungeon halls cleanly.</li><li>Persisted <strong>34 ScriptableObject data assets</strong> (<code>LevelData</code>, <code>TaskData</code>, <code>BalaajConfigs</code>, Tributes, Whim, Dialogue, and VolumeProfiles) and resolved Unity 6.6 API warnings across <code>Dungeon.unity</code>.</li></ul><h3>Problems I hit</h3><p>Hand-wiring 34 ScriptableObject assets and five hall hierarchies inside one Unity scene was brittle; automating hall assembly in <code>DungeonSceneSetup</code> kept references 100% consistent.</p><h3>What I learned</h3><p>Composing complex objectives from seven small task primitives (including Rhythm and Composite tasks) keeps Act II fresh from Hall 1 through Hall 5.</p><h3>Next devlog</h3><p>Wire up Favor, the Duchess Altar, Whim Manager, UI Toolkit Dungeon HUD, and a Cheat Console.</p>"
+        },
+        {
+          "id": "devlog-14",
+          "title": "Devlog #14 | Favor, Duchess Altar & Cheat Console",
+          "date": "2026-11-19",
+          "displayDate": "November 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Layered high-stakes dungeon mechanics on top of the five halls: Favor tributes at the Duchess Altar, unpredictable Whim modifiers, Lights-Out blackout sequences, safe checkpoints, a UI Toolkit Dungeon HUD, and an F1-F7 Cheat Console.</p><h3>What changed</h3><ul><li>Implemented <code>FavorSystem</code>, <code>SafeZoneCheckpoint</code>, <code>CheckpointManager</code>, <code>DuchessAltar</code>, <code>WhimManager</code>, <code>LightsOutSequence</code>, <code>ExitDoor</code>, <code>DungeonHall</code>, and <code>DungeonManager</code>.</li><li>Built the dedicated UI Toolkit dungeon overlay (<code>DungeonHud.uxml</code>, <code>DungeonHud.uss</code>, <code>DungeonHudController</code>).</li><li>Added a developer <code>CheatConsole</code> (F1-F7) to jump halls, spawn whims, test blackouts, and toggle god-mode instantly, and wired full scene handoffs across <code>Home.unity</code>, <code>Office.unity</code>, and <code>Dungeon.unity</code>.</li></ul><h3>Problems I hit</h3><p>Testing Hall 5 blackouts and ExitDoor unlocks after playing straight through Halls 1-4 took over ten minutes per tweak until the F1-F7 <code>CheatConsole</code> cut iteration time down to seconds.</p><h3>What I learned</h3><p>Never ship a multi-hall dungeon without a built-in debug console: testing Lights-Out sequences on demand makes tuning lighting and audio ten times faster.</p><h3>Next devlog</h3><p>Kick off the complete pixel-art and dark-fantasy UI visual overhaul!</p>"
+        },
+        {
+          "id": "devlog-15",
+          "title": "Devlog #15 | PixelArtGenerator & Dark Fantasy 9-Slice",
+          "date": "2026-11-19",
+          "displayDate": "November 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Cut branch <code>feature/art-ui-overhaul</code> to replace every greybox placeholder in <em>Be Free</em> with bespoke pixel art and gothic dark-fantasy UI, starting with programmatic sprite generators and crisp 9-slice USS stylesheets.</p><h3>What changed</h3><ul><li>Built <code>PixelArtAssetGenerator</code>, <code>CharacterSpriteAnimator</code>, and <code>CharacterAnimationBuilder</code> to generate character sheets, environment tilesets, props, and 9-slice UI graphics cleanly.</li><li>Redesigned UI Toolkit stylesheets with dark-fantasy 9-slice Stone, Crimson, Wood, and Button frames, plus a custom Wax Seal, Crown Icon, and Duchess portrait.</li><li>Configured zero-warning USS 9-slice rules so HUD panels scale razor-sharp at every resolution without stretched corners.</li></ul><h3>Problems I hit</h3><p>UI Toolkit threw USS slicing warnings whenever border-width values fell out of sync with texture pixel padding; standardizing exact 9-slice inset metrics eliminated every console warning.</p><h3>What I learned</h3><p>Swapping plain flat rectangles for pixel-art stone, wood, and wax-seal 9-slice frames instantly gives a UI Toolkit HUD real indie RPG soul.</p><h3>Next devlog</h3><p>Ship animated spritesheets for Arlo, Balaaj, and Duchess Maelisande across full Home, Office, and Dungeon Tilemaps.</p>"
+        },
+        {
+          "id": "devlog-16",
+          "title": "Devlog #16 | Arlo, Balaaj & Duchess Full Tilemaps",
+          "date": "2026-11-19",
+          "displayDate": "November 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Completed the visual overhaul across all three worlds of <em>Be Free</em>: generated animated character rigs for Arlo, Balaaj, and Duchess Maelisande, sliced 24 modular Tile assets, and rebuilt Home, Office, and all five Dungeon Halls on crisp pixel-art Tilemaps!</p><h3>What changed</h3><ul><li>Generated pixel-art spritesheets, portraits, <code>AnimationClips</code>, and <code>AnimatorControllers</code> for <strong>Player (Arlo)</strong>, <strong>Balaaj</strong>, and <strong>Duchess Maelisande</strong>, integrated cleanly via <code>EnvironmentAndCharacterIntegrator</code>.</li><li>Sliced pixel-art environment tilesets (Home, Office, Dungeon) into 24 Tile assets and modular prop atlases.</li><li>Rebuilt <code>Home.unity</code> (city landmark buildings &amp; ground Tilemaps), <code>Office.unity</code> (corporate floorplan, room zones &amp; cubicle pods), and <code>Dungeon.unity</code> (all 5 halls, animated Balaaj sprites, ExitDoor gates, and Duchess Maelisande NPC).</li></ul><h3>Problems I hit</h3><p>Aligning animated sprite pivot points consistently across Home, Office, and Dungeon Tilemap layers was tricky until <code>EnvironmentAndCharacterIntegrator</code> standardized bottom-center sorting pivots across every character rig.</p><h3>What I learned</h3><p>Seeing Home, Office, and the 5-Hall Dungeon jump from greyboxes to unified pixel-art maps with animated Arlo, Balaaj, and Duchess sprites makes the entire two-act vision click visually.</p><h3>Next devlog</h3><p>Next step: merging <code>enemy-system</code> and <code>feature/art-ui-overhaul</code> into main and running full Act I to Act II playtests!</p>"
         }
       ]
     },
@@ -1043,99 +1466,6 @@
           "displayDate": "July 31, 2026",
           "readTime": "2 min read",
           "html": "<h3>What I worked on</h3><p>Closed out Didzis Game Jam #1 on July 31 with a full end-to-end QA pass across all campaign levels, portals, settings persistence, and Endless Mode before packaging and shipping the final build.</p><h3>What changed</h3><ul><li>Completed final level collision checks, star counter resets, and audio mix balancing across menus and gameplay.</li><li>Verified Endless Mode pipe cleanup in <code>DestroyPipe.cs</code> so extended runs never leak off-screen GameObjects.</li><li>Tagged and shipped the finalized build (\"game is finalized and shipped\") for itch.io and WebGL play.</li></ul><h3>Problems I hit</h3><p>WebGL audio autoplay restrictions muted menu music until first user click, which required verifying that <code>AudioManager.cs</code> gracefully resumed on menu interaction.</p><h3>What I learned</h3><p>Shipping 25 tight commits across 5 days proved how much polish you can pack into a solo jam entry when core mechanics lock in by Day 2.</p><h3>Next devlog</h3><p>Gravity Falls is live; play it directly directly on itch.io!</p>"
-        }
-      ]
-    },
-    {
-      "slug": "better-flappy-bird",
-      "title": "Better Flappy Bird | Devlogs",
-      "excerpt": "Developing a modern mobile take on Flappy Bird in Unity across 33 commits | modular powerups, magnet & coin upgrades, info panels, Unity Ads monetization, moving pipes, and a day-night cycle.",
-      "category": "devlog",
-      "categoryLabel": "Devlog",
-      "date": "2026-07-22",
-      "displayDate": "Jul 22, 2026",
-      "author": "Duke",
-      "featured": false,
-      "coverImage": "assets/icons/betterflappybird.png",
-      "tags": [
-        "Devlog",
-        "Unity",
-        "Mobile",
-        "2D",
-        "Monetization"
-      ],
-      "devlogs": [
-        {
-          "id": "devlog-1",
-          "title": "Devlog #1 | Core Flapping & Pipe Loop",
-          "date": "2026-01-23",
-          "displayDate": "January 23, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Kicked off the project on January 22 and shipped a clean playable core by January 23. My goal was to recreate the razor-sharp arcade feel of Flappy Bird while structuring the C# codebase cleanly enough to support buffs, upgrades, and mobile monetization later.</p><h3>What changed</h3><ul><li>Set up the Unity 2D project and core loop in <code>GameManager.cs</code>.</li><li>Implemented responsive flap physics, collision handling, and score triggers across <code>Player.cs</code>, <code>PlayerDie.cs</code>, and <code>PlayerScore.cs</code>.</li><li>Built obstacle spawning and scrolling logic in <code>Pipe.cs</code>, <code>PipeSpawner.cs</code>, and <code>MoveObjects.cs</code>.</li><li>Completed the base playable build within 24 hours.</li></ul><h3>Problems I hit</h3><p>Dialing in gravity scale versus flap impulse took several test builds before taps felt crisp instead of floaty or punishing.</p><h3>What I learned</h3><p>Locking in core movement feel on day one gives you an honest baseline for balancing every powerup and pipe variation you add afterward.</p><h3>Next devlog</h3><p>Build a modular powerup framework to break up the classic endless rhythm.</p>"
-        },
-        {
-          "id": "devlog-2",
-          "title": "Devlog #2 | Modular Powerup Buffs",
-          "date": "2026-01-26",
-          "displayDate": "January 26, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Between January 25 and 26 I upgraded the Unity editor version and architected an extensible buff system so every pickup shares a clean lifecycle without cluttering <code>Player.cs</code>.</p><h3>What changed</h3><ul><li>Created the base <code>PowerupEffect.cs</code> abstraction alongside <code>PowerupManager.cs</code>, <code>PowerupSpawner.cs</code>, and <code>PowerupPickup.cs</code>.</li><li>Implemented distinct gameplay modifiers: <code>InvincibilityBuff.cs</code>, <code>ShrinkBuff.cs</code>, <code>TimeSlowBuff.cs</code>, and <code>ScoreMultiplierBuff.cs</code>.</li><li>Added active timer feedback in <code>PowerUpUI.cs</code> so players can see when a buff is about to expire.</li></ul><h3>Problems I hit</h3><p>Stacking two buffs back-to-back (like Time Slow plus Shrink) initially caused one buff's teardown to reset shared player parameters prematurely.</p><h3>What I learned</h3><p>Giving each buff its own encapsulated apply/revert contract in <code>PowerupEffect.cs</code> makes adding new powerups trivial and prevents state leaks.</p><h3>Next devlog</h3><p>Introduce collectible coins, persistent saving, and a permanent upgrade shop.</p>"
-        },
-        {
-          "id": "devlog-3",
-          "title": "Devlog #3 | Coins, Saves & Upgrade Shop",
-          "date": "2026-01-30",
-          "displayDate": "January 30, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Across January 28-30 I added the meta-progression loop: spawning collectible coins between pipe gaps, persisting totals via <code>PlayerPrefsManager.cs</code>, and building the Upgrade Panel UI so runs feed into long-term power.</p><h3>What changed</h3><ul><li>Implemented coin pickups and spawning via <code>CoinPickup.cs</code>, <code>CoinManager.cs</code>, <code>CoinSpawner.cs</code>, and <code>CoinUI.cs</code>.</li><li>Centralized persistent stats, coin balances, and upgrade levels inside <code>PlayerPrefsManager.cs</code>.</li><li>Built the shop interface with <code>UpgradeManager.cs</code>, <code>UpgradeUIElement.cs</code>, and <code>ShowTotalCoin.cs</code>.</li><li>Polished spawner spacing so coins never overlap unfairly with pipe colliders.</li></ul><h3>Problems I hit</h3><p>Coin and powerup spawners occasionally spawned items on the exact same vertical lane as a pipe wall until I synchronized spawn bounds with gap centers.</p><h3>What I learned</h3><p>Separating permanent meta-upgrades from temporary run buffs creates a clean progression hook that keeps players coming back after a crash.</p><h3>Next devlog</h3><p>Track down singleton lifecycle bugs across scene reloads and add the Magnet buff.</p>"
-        },
-        {
-          "id": "devlog-4",
-          "title": "Devlog #4 | Singleton Fixes & Magnet",
-          "date": "2026-02-15",
-          "displayDate": "February 15, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Spent February 1 and February 15 hunting down singleton instance bugs across scene transitions, hooking every upgrade tier directly into gameplay values, and implementing the fan-favorite Magnet powerup.</p><h3>What changed</h3><ul><li>Fixed duplicate/null singleton reference bugs across <code>GameManager.cs</code>, <code>UpgradeManager.cs</code>, and <code>PowerupManager.cs</code> when returning to the main menu.</li><li>Connected purchased upgrade tiers directly into active buff durations and bonuses.</li><li>Added <code>MagnetBuff.cs</code> to pull nearby coins toward the bird, scaling its duration and pull radius with player upgrades.</li><li>Started drafting the layout for an in-game Info Panel explaining every powerup and pipe mechanic.</li></ul><h3>Problems I hit</h3><p>Returning from gameplay to the main menu left stale static references pointing to destroyed scene objects, breaking upgrade purchases on the second run.</p><h3>What I learned</h3><p>Auditing singleton teardown on scene unload early prevents ghost bugs that otherwise masquerade as broken UI buttons.</p><h3>Next devlog</h3><p>Finish the Info Panel, wire up full audio, and run a first polish pass.</p>"
-        },
-        {
-          "id": "devlog-5",
-          "title": "Devlog #5 | Info Panel & Game Audio",
-          "date": "2026-02-17",
-          "displayDate": "February 17, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Completed the interactive Info Panel on February 16 and layered in sound effects, menu music, and subtle UI motion on February 17 so the game felt cohesive from title screen to game over.</p><h3>What changed</h3><ul><li>Finished <code>InfoPanelManager.cs</code> so players can inspect what every powerup and upgrade does without guessing.</li><li>Added dedicated audio controllers in <code>GameAudio.cs</code> and <code>MainMenuAudio.cs</code> for flaps, pickups, button clicks, and crashes.</li><li>Added playful micro-animations with <code>UIButtonAnimator.cs</code>, <code>IconFlap.cs</code>, and <code>PickupItemAnim.cs</code>.</li></ul><h3>Problems I hit</h3><p>Rapidly tapping upgrade tabs triggered overlapping hover/click audio and stacked button scale tweens until I clamped animation resets inside <code>UIButtonAnimator.cs</code>.</p><h3>What I learned</h3><p>A crisp info panel and responsive UI audio immediately make a small arcade game feel like an intentional mobile product rather than a prototype.</p><h3>Next devlog</h3><p>Clean up responsive UI layouts, fix fonts across aspect ratios, and tighten visual polish.</p>"
-        },
-        {
-          "id": "devlog-6",
-          "title": "Devlog #6 | Mobile UI & Font Polish",
-          "date": "2026-05-01",
-          "displayDate": "May 1, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Returned to the project in April and May to resolve mobile screen-ratio layout issues, replace inconsistent font assets, and polish transitions and parallax depth.</p><h3>What changed</h3><ul><li>Refactored HUD anchors and panel scaling inside <code>UIManager.cs</code> and <code>MainMenuManager.cs</code> across tall and standard mobile aspect ratios.</li><li>Standardized fonts and contrast across score counters, upgrade cards, and game-over prompts.</li><li>Smoothed scene transitions using <code>ScreenFade.cs</code> and tuned background scroll layers in <code>Parallax.cs</code>.</li></ul><h3>Problems I hit</h3><p>As more panels (Upgrades, Info, Pause, Game Over) accumulated, small anchor inconsistencies became glaring on ultra-tall phone resolutions.</p><h3>What I learned</h3><p>Testing on extreme aspect ratios early saves a ton of tedious anchor rework once every menu screen is populated.</p><h3>Next devlog</h3><p>Integrate Unity Ads; rewarded revives, double-coin payouts, interstitials, and menu banners.</p>"
-        },
-        {
-          "id": "devlog-7",
-          "title": "Devlog #7 | Unity Ads & Revive System",
-          "date": "2026-05-02",
-          "displayDate": "May 2, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Dedicated May 2 to a complete, non-intrusive mobile monetization suite built around Unity Ads, letting players opt into rewarded ads for a run revival or 2x post-run coins while keeping menu banners unobtrusive.</p><h3>What changed</h3><ul><li>Implemented SDK initialization and ad lifecycle hooks in <code>AdsInitializer.cs</code>, <code>Banner.cs</code>, <code>Interstitial.cs</code>, and <code>RewardedAds.cs</code>.</li><li>Built the post-run 2x payout button in <code>DoubleCoinButton.cs</code> and wired rewarded revival into <code>RevivalSequence.cs</code>.</li><li>Fixed rewarded-ad completion callbacks so bonuses only fire after a verified full view.</li><li>Restricted banner placement strictly to menu screens so active gameplay stays distraction-free.</li></ul><h3>Problems I hit</h3><p>Early callback wiring allowed the double-coin button to remain clickable twice or grant coins if an ad failed to load; gating button interactability on ad readiness resolved it.</p><h3>What I learned</h3><p>Keeping monetization isolated behind dedicated scripts (<code>AdsInitializer.cs</code>, <code>RewardedAds.cs</code>) prevents ad SDK quirks from leaking into gameplay managers.</p><h3>Next devlog</h3><p>Fix late-run spawner edge cases, tune moving pipes, and lock in final release balance.</p>"
-        },
-        {
-          "id": "devlog-8",
-          "title": "Devlog #8 | Moving Pipes & Balance Pass",
-          "date": "2026-07-08",
-          "displayDate": "July 8, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Across July 5-8 I ran extended playtest sessions to track down rare spawner bugs, fine-tune moving obstacle pacing, and push through the \"finalization ;-;\" polish milestone.</p><h3>What changed</h3><ul><li>Fixed spawn-timing drift in <code>PipeSpawner.cs</code> that occasionally created tight gaps during long runs or after a revival.</li><li>Balanced vertical travel speeds and visual readability in <code>MovingPipe.cs</code> and <code>PipeVisual.cs</code>.</li><li>Cleaned up object pooling/destruction lifecycles and minor audio timing bugs uncovered during endurance testing.</li></ul><h3>Problems I hit</h3><p>Several spawner edge cases only surfaced after passing 40+ pipes or reviving mid-wave, making reproduction slow until I simulated high-score states directly.</p><h3>What I learned</h3><p>Final balancing almost always takes more patience than building the initial mechanic, but fixing rare late-run glitches is what separates a jam build from a reliable release.</p><h3>Next devlog</h3><p>Add one last visual treat: a smooth dynamic Day & Night cycle.</p>"
-        },
-        {
-          "id": "devlog-9",
-          "title": "Devlog #9 | Dynamic Day & Night Cycle",
-          "date": "2026-07-22",
-          "displayDate": "July 22, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>For the final feature commit on July 22, I implemented a dynamic Day & Night background transition so extended arcade runs feel visually alive as your score climbs.</p><h3>What changed</h3><ul><li>Built smooth sky, lighting, and backdrop blending inside <code>BackgroundTransition.cs</code>.</li><li>Coordinated environmental layers with <code>Parallax.cs</code> so dusk, night, and dawn phases cycle seamlessly without hitching frame times.</li><li>Adjusted foreground pipe and coin contrast so pickups stay unmistakably readable even during the darkest night phase.</li></ul><h3>Problems I hit</h3><p>First pass nighttime palettes made dark pipe edges blend into the sky; nudging silhouette brightness and coin glow restored instant visual clarity.</p><h3>What I learned</h3><p>Visual progression tied to survival time rewards skilled players with a sense of journey, even in a single-button endless flyer.</p><h3>Next devlog</h3><p>Project feature-complete! Play Better Flappy Bird on itch.io.</p>"
         }
       ]
     },
