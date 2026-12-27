@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T03:19:42.827Z",
+  "updatedAt": "2026-12-27T03:22:14.258Z",
   "categories": [
     {
       "id": "devlog",
@@ -395,6 +395,123 @@
           "displayDate": "December 26, 2026",
           "readTime": "4 min read",
           "html": "<h3>What I worked on</h3><p>Capped December 26 (commits 67-79) with a huge polish and content drop: widened city roads, built three dedicated race circuits, introduced a secondary Diamonds currency tied to Stats goals, added four new vehicles plus 39 new shop items, and fixed black screens on Android Vulkan phones.</p><h3>What changed</h3><ul><li>Widened roads across rebuilt map scenes, made later levels longer and tougher, added clearer direction arrows, a new job card, and slide-up nitro powered exclusively by drifting.</li><li>Constructed <strong>three dedicated Race Circuits</strong> shared across every race level and Delivery Race mode.</li><li>Introduced <strong>Diamonds</strong> earned from Stat Goals, redesigned the Stats &amp; Style Shop with per-part windows, 4 new vehicles, and 39 new Style items.</li><li>Locked Android builds strictly to <strong>OpenGL ES 3</strong> to eliminate black screens triggered by buggy mobile Vulkan drivers.</li></ul><h3>Problems I hit</h3><p>Testing on real Android hardware revealed black render screens under certain mobile Vulkan drivers despite working cleanly in the Editor; switching the Android graphics API strictly to OpenGL ES 3 fixed compatibility instantly.</p><h3>What I learned</h3><p>79 commits and 250 scripts later, tying drifting straight into nitro refill and stats straight into Diamond unlocks turned Delivery Chaos into a genuinely deep arcade game.</p><h3>Next devlog</h3><p>Next milestone: live cross-device multiplayer soak tests and public Android &amp; PC playtest release!</p>"
+        }
+      ]
+    },
+    {
+      "slug": "the-last-60-seconds",
+      "title": "The Last 60 Seconds | Devlogs",
+      "excerpt": "77 commits for Jam for the Planet (\"Everything Has a Cost!\") | a 25-minute first-person painterly story game about trading minutes, sacrifices, seven town jobs, six residents, and three endings.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-12-20",
+      "displayDate": "Dec 20, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/devlog-cover-imgs/the-last-60-seconds.jpg",
+      "tags": [
+        "Unity 6",
+        "Game Jam",
+        "Narrative",
+        "First-Person",
+        "Painterly"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1 | Jam Kickoff & Unity 6000.6 Setup",
+          "date": "2026-12-14",
+          "displayDate": "December 14, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off <em>The Last 60 Seconds</em> (<code>JFTP-Game-Jam</code>) for <strong>Jam for the Planet</strong> around the theme <em>\"Everything Has a Cost!\"</em>. Upgraded cleanly to Unity 6000.6, stripped template clutter, and laid out a crisp first-person narrative scope where time itself is currency.</p><h3>What changed</h3><ul><li>Checked in the clean Unity 6000.6 project settings, removed default template samples, and configured Python cache ignores for procedural asset tooling.</li><li>Scoped the full jam arc: a roughly 25-minute coastal town story game featuring three distinct endings driven by what you are willing to sacrifice for extra minutes.</li><li>Opened branch <code>feature/day-1-foundation</code> to ship a complete vertical slice on Day 1.</li></ul><h3>Problems I hit</h3><p>Narrative jam games easily sprawl into half-finished dialogue trees; fixing the central Exchange premise early kept every town system tied straight to the theme.</p><h3>What I learned</h3><p>Treating a 7-day jam with production hygiene (automated scene generation, tests, and clear docs) lets you spend late jam days on storytelling instead of broken Inspector references.</p><h3>Next devlog</h3><p>Build procedural town models, the Exchange, the Keeper, and painterly custom shaders.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2 | Town Models & Painterly Shaders",
+          "date": "2026-12-14",
+          "displayDate": "December 14, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Established the hand-crafted visual voice of the coastal town on Day 1: built procedural Python generators for textures and 3D architecture, refined ground mortar and awning proportions, and authored custom painterly URP shaders.</p><h3>What changed</h3><ul><li>Added procedural sources for textures, architectural models, and an original musical score.</li><li>Generated the core town buildings, the central Exchange counter, and Keeper models with cohesive hand-painted textures.</li><li>Authored custom painterly shaders and materials, then refined mortar widths, awning heights, and ground plaza layout.</li></ul><h3>Problems I hit</h3><p>Early awning heights hung slightly too low for the first-person eye camera, making doorways feel claustrophobic; nudging vertical proportions across the generator script fixed sightlines across the entire plaza at once.</p><h3>What I learned</h3><p>Procedural source scripts let a solo jam developer tweak proportions across an entire town in seconds.</p><h3>Next devlog</h3><p>Add original music, the life clock, credits, sacrifices, quests, and complete HUD/Exchange UI.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3 | Life Clock, Sacrifices & Original Score",
+          "date": "2026-12-14",
+          "displayDate": "December 14, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Wired the mechanical heart of <em>The Last 60 Seconds</em>: an original soundtrack and ambient soundscape paired with the ticking life clock, credit ledger, irreversible sacrifices, quest states, saves, and full UI screens.</p><h3>What changed</h3><ul><li>Added original music, coastal ambience, and tactile UI/world sound effects.</li><li>Built the core gameplay loop: Input System mapping, ticking Life Clock, credit tracking, sacrifice bargains, quest states, and persistent save slots.</li><li>Built Title, HUD, Dialogue, Exchange counter, Pause, and Settings screens cleanly on Day 1.</li></ul><h3>Problems I hit</h3><p>Balancing clock pressure so players feel genuine weight behind every minute without stressing them out of reading dialogue meant pausing or softening clock tension cleanly during key conversations.</p><h3>What I learned</h3><p>When your theme is \"Everything Has a Cost!\", putting a visible life clock right in the HUD makes every decision emotionally real immediately.</p><h3>Next devlog</h3><p>Build a one-command scene generator, developer panel, and automated Day 1 test suite.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4 | One-Command Builder & Day 1 Tests",
+          "date": "2026-12-14",
+          "displayDate": "December 14, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up and merged Day 1's foundation (15 commits!) by investing in tooling that would supercharge the entire week: a one-command scene/data/render builder, a Developer Panel with automated playthrough support, and full unit/rule tests.</p><h3>What changed</h3><ul><li>Added a single-command Unity Editor generator producing scenes, ScriptableObject data, and render settings deterministically.</li><li>Built an in-game Developer Panel plus automated playthrough scripting so entire story paths could be verified quickly.</li><li>Wrote automated tests covering life clock ticks, credits, sacrifices, quests, world state, and saves, alongside full design, credits, and build docs before merging <code>feature/day-1-foundation</code>.</li></ul><h3>Problems I hit</h3><p>Manually verifying save reloads and edge-case sacrifice combinations took forever by hand; turning every rule into an automated test made Day 2 through Day 5 fearless.</p><h3>What I learned</h3><p>Spending two hours on a one-command builder and rule tests on Day 1 gives you superpowers when the jam clock gets tight.</p><h3>Next devlog</h3><p>Populate the town with six original residents, side quests, keepsakes, and a hand-drawn map journal.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5 | Six Residents, Quests & Map Journal",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Brought the town to life with six distinct townspeople, conversation-triggered side quests, collectible keepsakes, and an illustrated Journal featuring active objectives and a hand-drawn town map.</p><h3>What changed</h3><ul><li>Modeled six unique townspeople and implemented resident behaviors plus quests launched naturally from conversations.</li><li>Authored six distinct voices and six side quests alongside market stalls, a flower cart, a workbench, and physical keepsake props.</li><li>Built the player Journal (<code>J</code> or <code>Tab</code>) tracking notes, discovered places, parts, objectives, keepsakes, and a hand-drawn map.</li><li>Built an Editor photography tool that captures screenshots of town locations without even entering Play Mode!</li></ul><h3>Problems I hit</h3><p>Early NPC placement left Mira and Tam clipping right up against building walls; pulling both residents clear of masonry and giving Tam a proper bench made conversations feel natural and grounded.</p><h3>What I learned</h3><p>A no-Play-Mode Editor camera snapshot tool is magic for catching clipped props and awkward framing across big maps.</p><h3>Next devlog</h3><p>Build out the Market Lane, Park, five town districts, accessibility options, and visible town recovery.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6 | Five Districts & Visible Town Recovery",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Expanded the town into five recognizable districts (Market Lane, Park, Stream Bank, Plaza, and Exchange) and made player actions physically transform the environment: saplings grow and birdsong returns as the town heals.</p><h3>What changed</h3><ul><li>Constructed the Market Lane, Park, and all five districts, then rebuilt the town scene with residents, keepsakes, and a cross-reference checker verifying people, keepsakes, and quests all match up.</li><li>Made completed town work visibly alter world props, growing saplings and layering living birdsong as recovery progresses.</li><li>Added accessibility options including Always-Run and Longer Interaction Reach, backed by tests covering conversation quests, keepsakes, and saved flags.</li></ul><h3>Problems I hit</h3><p>A small keepsake count mismatch slipped between documentation and scene assets until the automated cross-reference checker flagged it instantly.</p><h3>What I learned</h3><p>Nothing rewards players in a story game more than walking back past a corner they helped fix and seeing green saplings and hearing birdsong where silence used to sit.</p><h3>Next devlog</h3><p>Build the activity system: seven paid town jobs, carryable items, and tactile clock/gauge puzzles.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7 | Seven Town Jobs & Carryable Activities",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Gave players honest ways to earn time and help the town before facing the Exchange: built a complete Activity System powering seven distinct paid jobs, visible carried items, and hands-on dial/gauge puzzles.</p><h3>What changed</h3><ul><li>Built the activity framework, job rewards, carried-item HUD, job panel, and interactive puzzle screen where clocks and gauges can be set directly by hand.</li><li>Authored seven distinct paid jobs and modeled all matching world props: parcels, bins, litter, a barrow, a gauge, and route flags.</li><li>Split every activity behavior into its own dedicated C# file so Unity scene serialization stays rock-solid across rebuilds.</li></ul><h3>Problems I hit</h3><p>Packing multiple MonoBehaviour activity classes into shared files broke Unity script GUID binding during scene rebuilds; giving every activity behavior its own file immediately fixed scene persistence.</p><h3>What I learned</h3><p>One MonoBehaviour per file is an iron law in Unity, especially when Editor scripts rebuild scenes programmatically.</p><h3>Next devlog</h3><p>Deepen sacrifice consequences (muffling sound, erasing memories, doubling prices) and add smart one-time hints.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8 | Sacrifice Costs, Dial Puzzles & Hints",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Made every bargain at the Exchange genuinely sting: sacrifices now unlock in stages, muffle world audio, make you forget details, or double future prices, balanced by non-intrusive one-time hints (dismissible with <code>H</code>).</p><h3>What changed</h3><ul><li>Implemented escalating sacrifice penalties (unlock gates, audio muffling, forgetting cues, and price doubling) alongside a new sacrifice tier.</li><li>Added the Hint Director that surfaces contextual guidance once and steps aside permanently when dismissed.</li><li>Wired the Developer Panel to drive jobs, prices, and hints directly, backed by automated tests covering all seven jobs, dial puzzles, and sacrifice unlocks.</li></ul><h3>Problems I hit</h3><p>Tuning hint triggers so new players never feel lost while curious explorers never feel nagged took gating hints behind explicit delay timers and a one-key dismiss option.</p><h3>What I learned</h3><p>Sacrifices that physically change what you hear and remember embody \"Everything Has a Cost!\" far deeper than just subtracting numbers on a ledger.</p><h3>Next devlog</h3><p>Write a placement verifier to keep every bin, litter prop, and gauge firmly on dry land.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9 | Placement Checker & Stream Bank Fixes",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Ran an automated geometry sanity audit across the entire town after noticing a few newly placed jobs sat awkwardly near the water, building a checker that guarantees no reachable prop ever floats or stands in the stream.</p><h3>What changed</h3><ul><li>Moved bins, litter pickups, and gauge readings cleanly onto solid stream-bank ground.</li><li>Built an automated scene checker validating that every player-reachable object sits grounded on firm land and outside stream water volumes.</li><li>Photographed every updated job site with the Editor camera tool and rebuilt the town cleanly.</li></ul><h3>Problems I hit</h3><p>Manual walkarounds can easily miss one floating parcel tucked behind a market stall; writing a raycast-to-ground placement check caught every stray offset in seconds.</p><h3>What I learned</h3><p>Automated spatial validators turn late-jam level polish from stressful guesswork into deterministic engineering.</p><h3>Next devlog</h3><p>Connect the full main story arc from the first bargain to the Last Bargain on the Exchange counter.</p>"
+        },
+        {
+          "id": "devlog-10",
+          "title": "Devlog #10 | The Last Bargain & Draining Town Audio",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Wove every system together into the emotional climax: chained the main story from the opening bargain all the way to the Last Bargain on the Exchange counter, backed by multi-proof objectives, ledger props, and audio that audibly drains the town.</p><h3>What changed</h3><ul><li>Made emotional and shadow sacrifices cost the town's living attention, and let a single objective tally multiple forms of proof cleanly inside the Journal.</li><li>Placed the Last Bargain directly on the Exchange counter alongside the physical ledger and bank intake.</li><li>Added draining ambient audio layers and winding-down clock rings when stopped, verified by story-chain independence tests.</li></ul><h3>Problems I hit</h3><p>Ensuring the main storyline remained completable even if players skipped optional side jobs required writing a dedicated independence test verifying the main chain never deadlocks.</p><h3>What I learned</h3><p>Hearing the town's background warmth literally wind down as you trade pieces of it away delivers a gut punch no cutscene alone could match.</p><h3>Next devlog</h3><p>Run an automated dialogue pacing audit and craft all three distinct endings.</p>"
+        },
+        {
+          "id": "devlog-11",
+          "title": "Devlog #11 | Dialogue Pacing Check & Three Endings",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Polished the narrative voice so every character feels human instead of preachy: built an automated dialogue checker ensuring no line turns into a wall-of-text lecture and every resident gets a proper final word, then signed each of the three endings.</p><h3>What changed</h3><ul><li>Wrote an automated dialogue quality check auditing line length, pacing, and character closure across all six townspeople.</li><li>Gave each of the three endings its own distinct closing note reflecting the bargains you made and refused.</li><li>Updated the Day 4 build logs and signed the title screen cleanly.</li></ul><h3>Problems I hit</h3><p>In a climate/cost themed jam (\"Jam for the Planet\"), dialogue can accidentally slip into lecturing the player; flagging overly long speeches automatically kept conversations tight, personal, and bittersweet.</p><h3>What I learned</h3><p>Short, restrained dialogue lets players feel the weight of their own choices instead of telling them what to feel.</p><h3>Next devlog</h3><p>Add the Duke Labs splash mark, package v1.0.0 with one command, and ship on itch.io!</p>"
+        },
+        {
+          "id": "devlog-12",
+          "title": "Devlog #12 | Duke Labs Splash & v1.0.0 Jam Release",
+          "date": "2026-12-20",
+          "displayDate": "December 20, 2026",
+          "readTime": "2 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up 77 commits across 7 intense days and shipped <strong>The Last 60 Seconds v1.0.0</strong> for Jam for the Planet, complete with studio branding, one-command Windows x64 packaging, itch.io copy, and custom store cover artwork.</p><h3>What changed</h3><ul><li>Added the Duke Labs studio mark, custom game icon, and splash screen, bumping the release cleanly to <strong>v1.0.0</strong>.</li><li>Wrote a one-command packaging script and authored full itch.io store page copy (<code>ITCH.md</code>), release checklist, and known-issues notes.</li><li>Painted the final store cover art and verified the full Windows x64 jam build end to end.</li></ul><h3>Problems I hit</h3><p>Last-minute zip packaging under jam deadlines is where missing DLLs or stray debug flags sneak in; scripting the build export into one repeatable command kept the v1.0.0 release spotless.</p><h3>What I learned</h3><p>Shipping a 25-minute, 3-ending story game in a week with automated spatial checks, rule tests, and painterly procedural art is easily my cleanest jam production pipeline yet.</p><h3>Next devlog</h3><p>The Last 60 Seconds v1.0.0 is shipped for Jam for the Planet!</p>"
         }
       ]
     },
