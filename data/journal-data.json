@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T03:22:14.258Z",
+  "updatedAt": "2026-12-27T03:22:14.791Z",
   "categories": [
     {
       "id": "devlog",
@@ -44,6 +44,171 @@
     }
   ],
   "articles": [
+    {
+      "slug": "better-flappy-bird",
+      "title": "Better Flappy Bird (Wingit!) | Devlogs",
+      "excerpt": "Evolving a Unity arcade flyer into Wingit! | 6 themed zones, near-miss combos, daily/weekly missions, Bubble Shield & Rocket Dash, Unity IAP 5.6.2, zero-GC pooling, and 3 cartoon atlases.",
+      "category": "devlog",
+      "categoryLabel": "Devlog",
+      "date": "2026-12-27",
+      "displayDate": "Dec 27, 2026",
+      "author": "Duke",
+      "featured": false,
+      "coverImage": "assets/icons/betterflappybird.png",
+      "tags": [
+        "Devlog",
+        "Unity",
+        "Mobile",
+        "2D",
+        "Monetization"
+      ],
+      "devlogs": [
+        {
+          "id": "devlog-1",
+          "title": "Devlog #1 | Core Flapping & Pipe Loop",
+          "date": "2026-01-23",
+          "displayDate": "January 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Kicked off the project on January 22 and shipped a clean playable core by January 23. My goal was to recreate the razor-sharp arcade feel of Flappy Bird while structuring the C# codebase cleanly enough to support buffs, upgrades, and mobile monetization later.</p><h3>What changed</h3><ul><li>Set up the Unity 2D project and core loop in <code>GameManager.cs</code>.</li><li>Implemented responsive flap physics, collision handling, and score triggers across <code>Player.cs</code>, <code>PlayerDie.cs</code>, and <code>PlayerScore.cs</code>.</li><li>Built obstacle spawning and scrolling logic in <code>Pipe.cs</code>, <code>PipeSpawner.cs</code>, and <code>MoveObjects.cs</code>.</li><li>Completed the base playable build within 24 hours.</li></ul><h3>Problems I hit</h3><p>Dialing in gravity scale versus flap impulse took several test builds before taps felt crisp instead of floaty or punishing.</p><h3>What I learned</h3><p>Locking in core movement feel on day one gives you an honest baseline for balancing every powerup and pipe variation you add afterward.</p><h3>Next devlog</h3><p>Build a modular powerup framework to break up the classic endless rhythm.</p>"
+        },
+        {
+          "id": "devlog-2",
+          "title": "Devlog #2 | Modular Powerup Buffs",
+          "date": "2026-01-26",
+          "displayDate": "January 26, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Between January 25 and 26 I upgraded the Unity editor version and architected an extensible buff system so every pickup shares a clean lifecycle without cluttering <code>Player.cs</code>.</p><h3>What changed</h3><ul><li>Created the base <code>PowerupEffect.cs</code> abstraction alongside <code>PowerupManager.cs</code>, <code>PowerupSpawner.cs</code>, and <code>PowerupPickup.cs</code>.</li><li>Implemented distinct gameplay modifiers: <code>InvincibilityBuff.cs</code>, <code>ShrinkBuff.cs</code>, <code>TimeSlowBuff.cs</code>, and <code>ScoreMultiplierBuff.cs</code>.</li><li>Added active timer feedback in <code>PowerUpUI.cs</code> so players can see when a buff is about to expire.</li></ul><h3>Problems I hit</h3><p>Stacking two buffs back-to-back (like Time Slow plus Shrink) initially caused one buff's teardown to reset shared player parameters prematurely.</p><h3>What I learned</h3><p>Giving each buff its own encapsulated apply/revert contract in <code>PowerupEffect.cs</code> makes adding new powerups trivial and prevents state leaks.</p><h3>Next devlog</h3><p>Introduce collectible coins, persistent saving, and a permanent upgrade shop.</p>"
+        },
+        {
+          "id": "devlog-3",
+          "title": "Devlog #3 | Coins, Saves & Upgrade Shop",
+          "date": "2026-01-30",
+          "displayDate": "January 30, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Across January 28-30 I added the meta-progression loop: spawning collectible coins between pipe gaps, persisting totals via <code>PlayerPrefsManager.cs</code>, and building the Upgrade Panel UI so runs feed into long-term power.</p><h3>What changed</h3><ul><li>Implemented coin pickups and spawning via <code>CoinPickup.cs</code>, <code>CoinManager.cs</code>, <code>CoinSpawner.cs</code>, and <code>CoinUI.cs</code>.</li><li>Centralized persistent stats, coin balances, and upgrade levels inside <code>PlayerPrefsManager.cs</code>.</li><li>Built the shop interface with <code>UpgradeManager.cs</code>, <code>UpgradeUIElement.cs</code>, and <code>ShowTotalCoin.cs</code>.</li><li>Polished spawner spacing so coins never overlap unfairly with pipe colliders.</li></ul><h3>Problems I hit</h3><p>Coin and powerup spawners occasionally spawned items on the exact same vertical lane as a pipe wall until I synchronized spawn bounds with gap centers.</p><h3>What I learned</h3><p>Separating permanent meta-upgrades from temporary run buffs creates a clean progression hook that keeps players coming back after a crash.</p><h3>Next devlog</h3><p>Track down singleton lifecycle bugs across scene reloads and add the Magnet buff.</p>"
+        },
+        {
+          "id": "devlog-4",
+          "title": "Devlog #4 | Singleton Fixes & Magnet",
+          "date": "2026-02-15",
+          "displayDate": "February 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Spent February 1 and February 15 hunting down singleton instance bugs across scene transitions, hooking every upgrade tier directly into gameplay values, and implementing the fan-favorite Magnet powerup.</p><h3>What changed</h3><ul><li>Fixed duplicate/null singleton reference bugs across <code>GameManager.cs</code>, <code>UpgradeManager.cs</code>, and <code>PowerupManager.cs</code> when returning to the main menu.</li><li>Connected purchased upgrade tiers directly into active buff durations and bonuses.</li><li>Added <code>MagnetBuff.cs</code> to pull nearby coins toward the bird, scaling its duration and pull radius with player upgrades.</li><li>Started drafting the layout for an in-game Info Panel explaining every powerup and pipe mechanic.</li></ul><h3>Problems I hit</h3><p>Returning from gameplay to the main menu left stale static references pointing to destroyed scene objects, breaking upgrade purchases on the second run.</p><h3>What I learned</h3><p>Auditing singleton teardown on scene unload early prevents ghost bugs that otherwise masquerade as broken UI buttons.</p><h3>Next devlog</h3><p>Finish the Info Panel, wire up full audio, and run a first polish pass.</p>"
+        },
+        {
+          "id": "devlog-5",
+          "title": "Devlog #5 | Info Panel & Game Audio",
+          "date": "2026-02-17",
+          "displayDate": "February 17, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Completed the interactive Info Panel on February 16 and layered in sound effects, menu music, and subtle UI motion on February 17 so the game felt cohesive from title screen to game over.</p><h3>What changed</h3><ul><li>Finished <code>InfoPanelManager.cs</code> so players can inspect what every powerup and upgrade does without guessing.</li><li>Added dedicated audio controllers in <code>GameAudio.cs</code> and <code>MainMenuAudio.cs</code> for flaps, pickups, button clicks, and crashes.</li><li>Added playful micro-animations with <code>UIButtonAnimator.cs</code>, <code>IconFlap.cs</code>, and <code>PickupItemAnim.cs</code>.</li></ul><h3>Problems I hit</h3><p>Rapidly tapping upgrade tabs triggered overlapping hover/click audio and stacked button scale tweens until I clamped animation resets inside <code>UIButtonAnimator.cs</code>.</p><h3>What I learned</h3><p>A crisp info panel and responsive UI audio immediately make a small arcade game feel like an intentional mobile product rather than a prototype.</p><h3>Next devlog</h3><p>Clean up responsive UI layouts, fix fonts across aspect ratios, and tighten visual polish.</p>"
+        },
+        {
+          "id": "devlog-6",
+          "title": "Devlog #6 | Mobile UI & Font Polish",
+          "date": "2026-05-01",
+          "displayDate": "May 1, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Returned to the project in April and May to resolve mobile screen-ratio layout issues, replace inconsistent font assets, and polish transitions and parallax depth.</p><h3>What changed</h3><ul><li>Refactored HUD anchors and panel scaling inside <code>UIManager.cs</code> and <code>MainMenuManager.cs</code> across tall and standard mobile aspect ratios.</li><li>Standardized fonts and contrast across score counters, upgrade cards, and game-over prompts.</li><li>Smoothed scene transitions using <code>ScreenFade.cs</code> and tuned background scroll layers in <code>Parallax.cs</code>.</li></ul><h3>Problems I hit</h3><p>As more panels (Upgrades, Info, Pause, Game Over) accumulated, small anchor inconsistencies became glaring on ultra-tall phone resolutions.</p><h3>What I learned</h3><p>Testing on extreme aspect ratios early saves a ton of tedious anchor rework once every menu screen is populated.</p><h3>Next devlog</h3><p>Integrate Unity Ads; rewarded revives, double-coin payouts, interstitials, and menu banners.</p>"
+        },
+        {
+          "id": "devlog-7",
+          "title": "Devlog #7 | Unity Ads & Revive System",
+          "date": "2026-05-02",
+          "displayDate": "May 2, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Dedicated May 2 to a complete, non-intrusive mobile monetization suite built around Unity Ads, letting players opt into rewarded ads for a run revival or 2x post-run coins while keeping menu banners unobtrusive.</p><h3>What changed</h3><ul><li>Implemented SDK initialization and ad lifecycle hooks in <code>AdsInitializer.cs</code>, <code>Banner.cs</code>, <code>Interstitial.cs</code>, and <code>RewardedAds.cs</code>.</li><li>Built the post-run 2x payout button in <code>DoubleCoinButton.cs</code> and wired rewarded revival into <code>RevivalSequence.cs</code>.</li><li>Fixed rewarded-ad completion callbacks so bonuses only fire after a verified full view.</li><li>Restricted banner placement strictly to menu screens so active gameplay stays distraction-free.</li></ul><h3>Problems I hit</h3><p>Early callback wiring allowed the double-coin button to remain clickable twice or grant coins if an ad failed to load; gating button interactability on ad readiness resolved it.</p><h3>What I learned</h3><p>Keeping monetization isolated behind dedicated scripts (<code>AdsInitializer.cs</code>, <code>RewardedAds.cs</code>) prevents ad SDK quirks from leaking into gameplay managers.</p><h3>Next devlog</h3><p>Fix late-run spawner edge cases, tune moving pipes, and lock in final release balance.</p>"
+        },
+        {
+          "id": "devlog-8",
+          "title": "Devlog #8 | Moving Pipes & Balance Pass",
+          "date": "2026-07-08",
+          "displayDate": "July 8, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Across July 5-8 I ran extended playtest sessions to track down rare spawner bugs, fine-tune moving obstacle pacing, and push through the \"finalization ;-;\" polish milestone.</p><h3>What changed</h3><ul><li>Fixed spawn-timing drift in <code>PipeSpawner.cs</code> that occasionally created tight gaps during long runs or after a revival.</li><li>Balanced vertical travel speeds and visual readability in <code>MovingPipe.cs</code> and <code>PipeVisual.cs</code>.</li><li>Cleaned up object pooling/destruction lifecycles and minor audio timing bugs uncovered during endurance testing.</li></ul><h3>Problems I hit</h3><p>Several spawner edge cases only surfaced after passing 40+ pipes or reviving mid-wave, making reproduction slow until I simulated high-score states directly.</p><h3>What I learned</h3><p>Final balancing almost always takes more patience than building the initial mechanic, but fixing rare late-run glitches is what separates a jam build from a reliable release.</p><h3>Next devlog</h3><p>Add one last visual treat: a smooth dynamic Day & Night cycle.</p>"
+        },
+        {
+          "id": "devlog-9",
+          "title": "Devlog #9 | Dynamic Day & Night Cycle",
+          "date": "2026-07-22",
+          "displayDate": "July 22, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>For the final feature commit on July 22, I implemented a dynamic Day & Night background transition so extended arcade runs feel visually alive as your score climbs.</p><h3>What changed</h3><ul><li>Built smooth sky, lighting, and backdrop blending inside <code>BackgroundTransition.cs</code>.</li><li>Coordinated environmental layers with <code>Parallax.cs</code> so dusk, night, and dawn phases cycle seamlessly without hitching frame times.</li><li>Adjusted foreground pipe and coin contrast so pickups stay unmistakably readable even during the darkest night phase.</li></ul><h3>Problems I hit</h3><p>First pass nighttime palettes made dark pipe edges blend into the sky; nudging silhouette brightness and coin glow restored instant visual clarity.</p><h3>What I learned</h3><p>Visual progression tied to survival time rewards skilled players with a sense of journey, even in a single-button endless flyer.</p><h3>Next devlog</h3><p>Project feature-complete! Play Better Flappy Bird on itch.io.</p>"
+        },
+        {
+          "id": "devlog-10",
+          "title": "Devlog #10 | Wingit! Rebrand, Original Art & Store Setup",
+          "date": "2026-12-15",
+          "displayDate": "December 15, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Returned to <em>Better Flappy Bird</em> on December 15 for a full commercial mobile overhaul, rebranding the project to <strong>Wingit!</strong> with original artwork, fresh audio, fixed ads, unlockable cosmetics, and Google Play Store production setup.</p><h3>What changed</h3><ul><li>Replaced placeholder visuals and sounds with cohesive original art and audio tailored for a real mobile store release.</li><li>Fixed lingering Unity Ads lifecycle glitches and introduced the first wave of unlockable bird cosmetics.</li><li>Configured Android / Google Play Store package settings and signing prep.</li></ul><h3>Problems I hit</h3><p>Transitioning a quick arcade prototype into a Play Store-ready title meant auditing every third-party sprite and audio clip to ensure 100% original commercial-safe assets.</p><h3>What I learned</h3><p>Original art direction and cosmetics instantly elevate a classic arcade loop from a clone into its own charming brand.</p><h3>Next devlog</h3><p>Upgrade to Unity 6.6 and integrate Unity In-App Purchasing (IAP) 5.6.2.</p>"
+        },
+        {
+          "id": "devlog-11",
+          "title": "Devlog #11 | Unity 6.6 Upgrade & Unity IAP 5.6.2",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Upgraded the mobile project to Unity 6.6 and built a production-ready monetization backbone on <strong>Unity In-App Purchasing 5.6.2</strong>, complete with persistent transaction tracking and localized currency fallback fonts.</p><h3>What changed</h3><ul><li>Upgraded project settings cleanly to Unity 6.6 and installed Unity IAP 5.6.2.</li><li>Built the purchase manager handling SKU lookups, verified transaction IDs, daily free rewarded videos, and persistent <strong>Remove Ads</strong> entitlement.</li><li>Added device-font fallback for currency symbols so localized Google Play store prices (PKR, EUR, JPY, INR, USD) never show missing glyph boxes.</li><li>Added clean toast notifications confirming purchase outcomes and restores.</li></ul><h3>Problems I hit</h3><p>Stylized bitmap game fonts rarely include every international currency glyph returned by Google Play Billing; falling back cleanly to a system font for price strings solved broken symbols worldwide.</p><h3>What I learned</h3><p>Deduplicating processed transaction IDs in local persistence prevents double-crediting bugs when Play Billing replays pending purchases on app restart.</p><h3>Next devlog</h3><p>Build the full In-Game Shop, premium bird cosmetics, and juicy shiny offer buttons.</p>"
+        },
+        {
+          "id": "devlog-12",
+          "title": "Devlog #12 | Remove Ads, Premium Birds & Offer Glow",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Built out the storefront UI and visual polish on December 19: drew premium birds and shop icons, wired Remove Ads to immediately silence banners and interstitials, and added tactile light-sweep offer animations.</p><h3>What changed</h3><ul><li>Drew custom premium birds, shop badges, and fuller-core shine sprites.</li><li>Wired Remove Ads ownership directly into banner and interstitial controllers so paying players never see another forced ad.</li><li>Built the Shop featuring Remove Ads, coin packs, real-money premium cosmetics, daily free coin videos, and Restore Purchases.</li><li>Added light-sweep glow, icon wiggle animations, and a clear double-coins offer displaying both base and doubled payouts (strictly claimable once).</li></ul><h3>Problems I hit</h3><p>Allowing the double-coins post-run offer to re-trigger after returning from a slow ad callback risked duplicate payouts; locking the offer flag per run made it airtight.</p><h3>What I learned</h3><p>Subtle light sweeps and playful icon wiggles make store cards feel alive and crafted without being pushy.</p><h3>Next devlog</h3><p>Automate scene/catalog assembly and write end-to-end purchase, restore, and receipt tests.</p>"
+        },
+        {
+          "id": "devlog-13",
+          "title": "Devlog #13 | Shop Scene Builder & Purchase Tests",
+          "date": "2026-12-19",
+          "displayDate": "December 19, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Locked down the entire December 19 IAP release by wiring the shop and premium catalog into an automated scene builder, writing automated store tests, and documenting receipt validation and product SKUs.</p><h3>What changed</h3><ul><li>Extended the Unity scene builder to assemble the Shop, premium items, and shiny offers reproducibly across scenes and prefabs.</li><li>Wrote automated tests covering real-money purchases, Remove Ads suppression, Restore Purchases, and one-time Double Coins claims.</li><li>Documented every IAP product ID, Google Play receipt validation step, and test checklist cleanly in repo docs.</li></ul><h3>Problems I hit</h3><p>Re-importing new offer glow sprites while keeping prefab references intact was error-prone by hand until the scene builder rewired catalog icons automatically.</p><h3>What I learned</h3><p>Automated IAP flow tests give massive peace of mind before ever uploading an AAB to Google Play Console.</p><h3>Next devlog</h3><p>Profile real mobile texture memory, pack 3 chunky cartoon atlases, and optimize for locked 60 FPS.</p>"
+        },
+        {
+          "id": "devlog-14",
+          "title": "Devlog #14 | Memory Profiling, 3 Atlases & 60 FPS",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Dedicated December 23 to serious mobile performance engineering on the <code>development</code> branch: measured real texture memory, draw state, and GC allocations, redrew UI art into 3 packed cartoon atlases, and stripped dead Unity packages.</p><h3>What changed</h3><ul><li>Added playtest telemetry measuring live texture memory, draw batches, and garbage collection spikes.</li><li>Redrew UI art as crisp chunky cartoon pieces and packed them cleanly into three Sprite Atlases to crush UI batch counts.</li><li>Removed unused Unity packages (including stray terrain shader references), configured IL2CPP code stripping with explicit IAP preservation rules, tuned physics collision layers, and locked 60 FPS rendering.</li></ul><h3>Problems I hit</h3><p>Aggressive Unity managed code stripping can silently strip Unity IAP reflection callbacks in release Android builds; adding link-preservation rules protected purchase code while still shrinking APK size.</p><h3>What I learned</h3><p>Measure first, optimize second: packing UI into three atlases and splitting dirtying sub-canvases slashed frame times dramatically.</p><h3>Next devlog</h3><p>Eliminate runtime GC with full object pooling and add springy UI + confetti juice.</p>"
+        },
+        {
+          "id": "devlog-15",
+          "title": "Devlog #15 | Zero-GC Pooling, Springy UI & Confetti",
+          "date": "2026-12-23",
+          "displayDate": "December 23, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Finished the December 23 optimization and feel sprint by pooling every high-frequency gameplay object, deferring ad/store boot until the menu is visible, and upgrading every screen with springy animation juice.</p><h3>What changed</h3><ul><li>Pooled pillars, collectible coins, power-ups, and HUD timer widgets so runs allocate practically zero garbage mid-flight.</li><li>Deferred Unity Ads and IAP store startup until after the Main Menu renders on screen, cutting cold-start time noticeably.</li><li>Rebuilt every menu screen with decorative ribbons, isolated sub-canvases, springy buttons, window pops, animated score count-ups, and celebratory confetti bursts.</li><li>Added automated verification tests checking pool reuse, comfortable mobile tap-target sizes, and persistent settings.</li></ul><h3>Problems I hit</h3><p>Initializing Ads and IAP synchronously inside <code>Awake()</code> froze the splash frame for over a second on low-end Android phones; deferring initialization post-first-frame made the app feel instant.</p><h3>What I learned</h3><p>Isolated UI sub-canvases ensure ticking HUD counters never force static menu backgrounds to rebuild every frame.</p><h3>Next devlog</h3><p>Add six themed flying zones, weather, near-miss combos, and a daily missions screen.</p>"
+        },
+        {
+          "id": "devlog-16",
+          "title": "Devlog #16 | Six Zones, Weather & Near-Miss Combos",
+          "date": "2026-12-27",
+          "displayDate": "December 27, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Launched a massive gameplay content expansion on December 27 transforming endless runs into a dynamic journey across <strong>six themed zones</strong> with weather effects, high-risk near-miss combos, and live zone banners!</p><h3>What changed</h3><ul><li>Drew artwork, weather effects, mission icons, and matching audio for four brand-new zones (bringing the total to six themed biomes).</li><li>Implemented a <strong>Near-Miss Combo</strong> mechanic rewarding players who skim razor-close to pillar lips with stacking multipliers and a live combo badge.</li><li>Built the Daily Missions tracker, zone transition banners, and updated store copy and release notes.</li></ul><h3>Problems I hit</h3><p>Triggering near-miss detection without accidentally registering a collision death required adding a slightly wider concentric sensor zone around pillar edges that pays out only after clearing the gap safely.</p><h3>What I learned</h3><p>Near-miss combos completely change how skilled players play an endless flyer: instead of safely flying center-gap, they intentionally dance along pillar edges chasing streaks!</p><h3>Next devlog</h3><p>Add weekly missions, pickup particles, three new power-ups, and unique abilities for premium birds.</p>"
+        },
+        {
+          "id": "devlog-17",
+          "title": "Devlog #17 | Weekly Missions, Bubble Shield & Abilities",
+          "date": "2026-12-27",
+          "displayDate": "December 27, 2026",
+          "readTime": "4 min read",
+          "html": "<h3>What I worked on</h3><p>Expanded replayability and bird variety right after zones landed on December 27: added harder Weekly Missions alongside daily goals, juicy pickup bursts, three brand-new power-ups, and signature passive/active abilities for premium birds.</p><h3>What changed</h3><ul><li>Added sparkling pickup particles and harder Weekly Missions sitting right next to Daily Missions for longer retention loops.</li><li>Drew icons, recorded SFX, and coded three new power-ups: <strong>Bubble Shield</strong> (absorbs one fatal crash), <strong>Rocket Dash</strong> (invincible forward burst), and <strong>Coin Rush</strong> (spawns rich coin streams).</li><li>Gave premium birds distinct gameplay abilities and rebuilt all scenes and prefabs cleanly through the automated builder.</li></ul><h3>Problems I hit</h3><p>Triggering Rocket Dash right as a zone weather transition began briefly desynced scroll speeds; routing dash multipliers through a single world-speed scalar kept weather, pillars, and parallax synced cleanly.</p><h3>What I learned</h3><p>Giving premium birds genuine signature abilities makes unlocking each character exciting instead of purely cosmetic.</p><h3>Next devlog</h3><p>Add escalating pillar formations, new hats/trails/pillars, and a sleek two-tab shop.</p>"
+        },
+        {
+          "id": "devlog-18",
+          "title": "Devlog #18 | Pillar Formations & Two-Tab Cosmetics Shop",
+          "date": "2026-12-27",
+          "displayDate": "December 27, 2026",
+          "readTime": "3 min read",
+          "html": "<h3>What I worked on</h3><p>Wrapped up the December 27 feature blitz by making late runs smoothly ramp up with handcrafted pillar formations, expanding cosmetics with new birds, hats, trails, and pillar skins, and rolling out a clean two-tab storefront with friendly bundles.</p><h3>What changed</h3><ul><li>Tuned progressive speed and difficulty curves so runs intensify naturally with varied pillar formations and fiercer late zones.</li><li>Drew fresh birds, equippable hats, flight trails, custom pillar themes, and crisp shop icons.</li><li>Rebuilt the Store into a clean two-tab layout introducing Double Coins, Starter Pack, All Birds bundle, and a Mega Coin Pack with lower, player-friendly pricing, plus activated Unity Ads project services.</li><li>Documented every new product, price tier, and cosmetic asset in full.</li></ul><h3>Problems I hit</h3><p>Balancing late-run speed increases alongside tighter pillar formations risked creating unavoidable jumps; clamping vertical gap deltas relative to current scroll velocity kept every pattern 100% fair.</p><h3>What I learned</h3><p>Watching a 2-day January Flappy Bird clone evolve over 80+ commits into <em>Wingit!</em> (with 6 zones, IAP, pooling, missions, hats, trails, and bird abilities) is wild proof of iterative polish.</p><h3>Next devlog</h3><p>Wingit! is gearing up for closed Google Play testing!</p>"
+        }
+      ]
+    },
     {
       "slug": "the-red-chair",
       "title": "The Red Chair | Devlogs",
@@ -1160,99 +1325,6 @@
           "displayDate": "July 31, 2026",
           "readTime": "2 min read",
           "html": "<h3>What I worked on</h3><p>Closed out Didzis Game Jam #1 on July 31 with a full end-to-end QA pass across all campaign levels, portals, settings persistence, and Endless Mode before packaging and shipping the final build.</p><h3>What changed</h3><ul><li>Completed final level collision checks, star counter resets, and audio mix balancing across menus and gameplay.</li><li>Verified Endless Mode pipe cleanup in <code>DestroyPipe.cs</code> so extended runs never leak off-screen GameObjects.</li><li>Tagged and shipped the finalized build (\"game is finalized and shipped\") for itch.io and WebGL play.</li></ul><h3>Problems I hit</h3><p>WebGL audio autoplay restrictions muted menu music until first user click, which required verifying that <code>AudioManager.cs</code> gracefully resumed on menu interaction.</p><h3>What I learned</h3><p>Shipping 25 tight commits across 5 days proved how much polish you can pack into a solo jam entry when core mechanics lock in by Day 2.</p><h3>Next devlog</h3><p>Gravity Falls is live; play it directly directly on itch.io!</p>"
-        }
-      ]
-    },
-    {
-      "slug": "better-flappy-bird",
-      "title": "Better Flappy Bird | Devlogs",
-      "excerpt": "Developing a modern mobile take on Flappy Bird in Unity across 33 commits | modular powerups, magnet & coin upgrades, info panels, Unity Ads monetization, moving pipes, and a day-night cycle.",
-      "category": "devlog",
-      "categoryLabel": "Devlog",
-      "date": "2026-07-22",
-      "displayDate": "Jul 22, 2026",
-      "author": "Duke",
-      "featured": false,
-      "coverImage": "assets/icons/betterflappybird.png",
-      "tags": [
-        "Devlog",
-        "Unity",
-        "Mobile",
-        "2D",
-        "Monetization"
-      ],
-      "devlogs": [
-        {
-          "id": "devlog-1",
-          "title": "Devlog #1 | Core Flapping & Pipe Loop",
-          "date": "2026-01-23",
-          "displayDate": "January 23, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Kicked off the project on January 22 and shipped a clean playable core by January 23. My goal was to recreate the razor-sharp arcade feel of Flappy Bird while structuring the C# codebase cleanly enough to support buffs, upgrades, and mobile monetization later.</p><h3>What changed</h3><ul><li>Set up the Unity 2D project and core loop in <code>GameManager.cs</code>.</li><li>Implemented responsive flap physics, collision handling, and score triggers across <code>Player.cs</code>, <code>PlayerDie.cs</code>, and <code>PlayerScore.cs</code>.</li><li>Built obstacle spawning and scrolling logic in <code>Pipe.cs</code>, <code>PipeSpawner.cs</code>, and <code>MoveObjects.cs</code>.</li><li>Completed the base playable build within 24 hours.</li></ul><h3>Problems I hit</h3><p>Dialing in gravity scale versus flap impulse took several test builds before taps felt crisp instead of floaty or punishing.</p><h3>What I learned</h3><p>Locking in core movement feel on day one gives you an honest baseline for balancing every powerup and pipe variation you add afterward.</p><h3>Next devlog</h3><p>Build a modular powerup framework to break up the classic endless rhythm.</p>"
-        },
-        {
-          "id": "devlog-2",
-          "title": "Devlog #2 | Modular Powerup Buffs",
-          "date": "2026-01-26",
-          "displayDate": "January 26, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Between January 25 and 26 I upgraded the Unity editor version and architected an extensible buff system so every pickup shares a clean lifecycle without cluttering <code>Player.cs</code>.</p><h3>What changed</h3><ul><li>Created the base <code>PowerupEffect.cs</code> abstraction alongside <code>PowerupManager.cs</code>, <code>PowerupSpawner.cs</code>, and <code>PowerupPickup.cs</code>.</li><li>Implemented distinct gameplay modifiers: <code>InvincibilityBuff.cs</code>, <code>ShrinkBuff.cs</code>, <code>TimeSlowBuff.cs</code>, and <code>ScoreMultiplierBuff.cs</code>.</li><li>Added active timer feedback in <code>PowerUpUI.cs</code> so players can see when a buff is about to expire.</li></ul><h3>Problems I hit</h3><p>Stacking two buffs back-to-back (like Time Slow plus Shrink) initially caused one buff's teardown to reset shared player parameters prematurely.</p><h3>What I learned</h3><p>Giving each buff its own encapsulated apply/revert contract in <code>PowerupEffect.cs</code> makes adding new powerups trivial and prevents state leaks.</p><h3>Next devlog</h3><p>Introduce collectible coins, persistent saving, and a permanent upgrade shop.</p>"
-        },
-        {
-          "id": "devlog-3",
-          "title": "Devlog #3 | Coins, Saves & Upgrade Shop",
-          "date": "2026-01-30",
-          "displayDate": "January 30, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Across January 28-30 I added the meta-progression loop: spawning collectible coins between pipe gaps, persisting totals via <code>PlayerPrefsManager.cs</code>, and building the Upgrade Panel UI so runs feed into long-term power.</p><h3>What changed</h3><ul><li>Implemented coin pickups and spawning via <code>CoinPickup.cs</code>, <code>CoinManager.cs</code>, <code>CoinSpawner.cs</code>, and <code>CoinUI.cs</code>.</li><li>Centralized persistent stats, coin balances, and upgrade levels inside <code>PlayerPrefsManager.cs</code>.</li><li>Built the shop interface with <code>UpgradeManager.cs</code>, <code>UpgradeUIElement.cs</code>, and <code>ShowTotalCoin.cs</code>.</li><li>Polished spawner spacing so coins never overlap unfairly with pipe colliders.</li></ul><h3>Problems I hit</h3><p>Coin and powerup spawners occasionally spawned items on the exact same vertical lane as a pipe wall until I synchronized spawn bounds with gap centers.</p><h3>What I learned</h3><p>Separating permanent meta-upgrades from temporary run buffs creates a clean progression hook that keeps players coming back after a crash.</p><h3>Next devlog</h3><p>Track down singleton lifecycle bugs across scene reloads and add the Magnet buff.</p>"
-        },
-        {
-          "id": "devlog-4",
-          "title": "Devlog #4 | Singleton Fixes & Magnet",
-          "date": "2026-02-15",
-          "displayDate": "February 15, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Spent February 1 and February 15 hunting down singleton instance bugs across scene transitions, hooking every upgrade tier directly into gameplay values, and implementing the fan-favorite Magnet powerup.</p><h3>What changed</h3><ul><li>Fixed duplicate/null singleton reference bugs across <code>GameManager.cs</code>, <code>UpgradeManager.cs</code>, and <code>PowerupManager.cs</code> when returning to the main menu.</li><li>Connected purchased upgrade tiers directly into active buff durations and bonuses.</li><li>Added <code>MagnetBuff.cs</code> to pull nearby coins toward the bird, scaling its duration and pull radius with player upgrades.</li><li>Started drafting the layout for an in-game Info Panel explaining every powerup and pipe mechanic.</li></ul><h3>Problems I hit</h3><p>Returning from gameplay to the main menu left stale static references pointing to destroyed scene objects, breaking upgrade purchases on the second run.</p><h3>What I learned</h3><p>Auditing singleton teardown on scene unload early prevents ghost bugs that otherwise masquerade as broken UI buttons.</p><h3>Next devlog</h3><p>Finish the Info Panel, wire up full audio, and run a first polish pass.</p>"
-        },
-        {
-          "id": "devlog-5",
-          "title": "Devlog #5 | Info Panel & Game Audio",
-          "date": "2026-02-17",
-          "displayDate": "February 17, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Completed the interactive Info Panel on February 16 and layered in sound effects, menu music, and subtle UI motion on February 17 so the game felt cohesive from title screen to game over.</p><h3>What changed</h3><ul><li>Finished <code>InfoPanelManager.cs</code> so players can inspect what every powerup and upgrade does without guessing.</li><li>Added dedicated audio controllers in <code>GameAudio.cs</code> and <code>MainMenuAudio.cs</code> for flaps, pickups, button clicks, and crashes.</li><li>Added playful micro-animations with <code>UIButtonAnimator.cs</code>, <code>IconFlap.cs</code>, and <code>PickupItemAnim.cs</code>.</li></ul><h3>Problems I hit</h3><p>Rapidly tapping upgrade tabs triggered overlapping hover/click audio and stacked button scale tweens until I clamped animation resets inside <code>UIButtonAnimator.cs</code>.</p><h3>What I learned</h3><p>A crisp info panel and responsive UI audio immediately make a small arcade game feel like an intentional mobile product rather than a prototype.</p><h3>Next devlog</h3><p>Clean up responsive UI layouts, fix fonts across aspect ratios, and tighten visual polish.</p>"
-        },
-        {
-          "id": "devlog-6",
-          "title": "Devlog #6 | Mobile UI & Font Polish",
-          "date": "2026-05-01",
-          "displayDate": "May 1, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Returned to the project in April and May to resolve mobile screen-ratio layout issues, replace inconsistent font assets, and polish transitions and parallax depth.</p><h3>What changed</h3><ul><li>Refactored HUD anchors and panel scaling inside <code>UIManager.cs</code> and <code>MainMenuManager.cs</code> across tall and standard mobile aspect ratios.</li><li>Standardized fonts and contrast across score counters, upgrade cards, and game-over prompts.</li><li>Smoothed scene transitions using <code>ScreenFade.cs</code> and tuned background scroll layers in <code>Parallax.cs</code>.</li></ul><h3>Problems I hit</h3><p>As more panels (Upgrades, Info, Pause, Game Over) accumulated, small anchor inconsistencies became glaring on ultra-tall phone resolutions.</p><h3>What I learned</h3><p>Testing on extreme aspect ratios early saves a ton of tedious anchor rework once every menu screen is populated.</p><h3>Next devlog</h3><p>Integrate Unity Ads; rewarded revives, double-coin payouts, interstitials, and menu banners.</p>"
-        },
-        {
-          "id": "devlog-7",
-          "title": "Devlog #7 | Unity Ads & Revive System",
-          "date": "2026-05-02",
-          "displayDate": "May 2, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Dedicated May 2 to a complete, non-intrusive mobile monetization suite built around Unity Ads, letting players opt into rewarded ads for a run revival or 2x post-run coins while keeping menu banners unobtrusive.</p><h3>What changed</h3><ul><li>Implemented SDK initialization and ad lifecycle hooks in <code>AdsInitializer.cs</code>, <code>Banner.cs</code>, <code>Interstitial.cs</code>, and <code>RewardedAds.cs</code>.</li><li>Built the post-run 2x payout button in <code>DoubleCoinButton.cs</code> and wired rewarded revival into <code>RevivalSequence.cs</code>.</li><li>Fixed rewarded-ad completion callbacks so bonuses only fire after a verified full view.</li><li>Restricted banner placement strictly to menu screens so active gameplay stays distraction-free.</li></ul><h3>Problems I hit</h3><p>Early callback wiring allowed the double-coin button to remain clickable twice or grant coins if an ad failed to load; gating button interactability on ad readiness resolved it.</p><h3>What I learned</h3><p>Keeping monetization isolated behind dedicated scripts (<code>AdsInitializer.cs</code>, <code>RewardedAds.cs</code>) prevents ad SDK quirks from leaking into gameplay managers.</p><h3>Next devlog</h3><p>Fix late-run spawner edge cases, tune moving pipes, and lock in final release balance.</p>"
-        },
-        {
-          "id": "devlog-8",
-          "title": "Devlog #8 | Moving Pipes & Balance Pass",
-          "date": "2026-07-08",
-          "displayDate": "July 8, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>Across July 5-8 I ran extended playtest sessions to track down rare spawner bugs, fine-tune moving obstacle pacing, and push through the \"finalization ;-;\" polish milestone.</p><h3>What changed</h3><ul><li>Fixed spawn-timing drift in <code>PipeSpawner.cs</code> that occasionally created tight gaps during long runs or after a revival.</li><li>Balanced vertical travel speeds and visual readability in <code>MovingPipe.cs</code> and <code>PipeVisual.cs</code>.</li><li>Cleaned up object pooling/destruction lifecycles and minor audio timing bugs uncovered during endurance testing.</li></ul><h3>Problems I hit</h3><p>Several spawner edge cases only surfaced after passing 40+ pipes or reviving mid-wave, making reproduction slow until I simulated high-score states directly.</p><h3>What I learned</h3><p>Final balancing almost always takes more patience than building the initial mechanic, but fixing rare late-run glitches is what separates a jam build from a reliable release.</p><h3>Next devlog</h3><p>Add one last visual treat: a smooth dynamic Day & Night cycle.</p>"
-        },
-        {
-          "id": "devlog-9",
-          "title": "Devlog #9 | Dynamic Day & Night Cycle",
-          "date": "2026-07-22",
-          "displayDate": "July 22, 2026",
-          "readTime": "3 min read",
-          "html": "<h3>What I worked on</h3><p>For the final feature commit on July 22, I implemented a dynamic Day & Night background transition so extended arcade runs feel visually alive as your score climbs.</p><h3>What changed</h3><ul><li>Built smooth sky, lighting, and backdrop blending inside <code>BackgroundTransition.cs</code>.</li><li>Coordinated environmental layers with <code>Parallax.cs</code> so dusk, night, and dawn phases cycle seamlessly without hitching frame times.</li><li>Adjusted foreground pipe and coin contrast so pickups stay unmistakably readable even during the darkest night phase.</li></ul><h3>Problems I hit</h3><p>First pass nighttime palettes made dark pipe edges blend into the sky; nudging silhouette brightness and coin glow restored instant visual clarity.</p><h3>What I learned</h3><p>Visual progression tied to survival time rewards skilled players with a sense of journey, even in a single-button endless flyer.</p><h3>Next devlog</h3><p>Project feature-complete! Play Better Flappy Bird on itch.io.</p>"
         }
       ]
     },
