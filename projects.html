@@ -175,7 +175,52 @@
           </div>
         </article>
 
-        <!-- 3. Gravity Falls -->
+        <!-- 3. The Last 60 Seconds -->
+        <article class="card reveal" data-category="games">
+          <div class="thumb">
+            <img src="assets/devlog-cover-imgs/the-last-60-seconds.jpg" alt="The Last 60 Seconds narrative game cover art" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-badge-row">
+              <span class="cat-pill">Games</span>
+              <span class="status-pill">v1.0.0</span>
+            </div>
+            <h3>The Last 60 Seconds</h3>
+            <p>Painterly first-person story game for Jam for the Planet: trade minutes, make lasting sacrifices, complete 7 town jobs, and reach 3 endings.</p>
+            <div class="card-tags">
+              <span class="tag">Unity 6</span><span class="tag">Narrative</span><span class="tag">Game Jam</span>
+            </div>
+            <div class="card-actions">
+              <a href="article.html?slug=the-last-60-seconds" class="btn btn-sm btn-primary">Devlogs (12)</a>
+              <button type="button" class="btn btn-sm btn-outline" data-modal-open="tpl-last-60">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Duke++ Compiler & VM -->
+        <article class="card reveal" data-category="extra">
+          <div class="thumb">
+            <img src="assets/devlog-cover-imgs/duke-plus-plus.jpg" alt="Duke++ 4-phase compiler and virtual machine cover art" loading="lazy">
+          </div>
+          <div class="card-body">
+            <div class="card-badge-row">
+              <span class="cat-pill">Systems</span>
+              <span class="status-pill">Live</span>
+            </div>
+            <h3>Duke++ Compiler &amp; VM</h3>
+            <p>Custom toy programming language powered by a 4-phase C++ compiler, byte-addressed VM, and zero-build interactive browser playground.</p>
+            <div class="card-tags">
+              <span class="tag">C++</span><span class="tag">Compiler</span><span class="tag">VM</span>
+            </div>
+            <div class="card-actions">
+              <a href="https://dukeplusplus.vercel.app" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Try Live</a>
+              <a href="https://github.com/Ali-Yousaf/dukelang" target="_blank" rel="noopener" class="btn btn-sm btn-ink">GitHub</a>
+              <button type="button" class="btn btn-sm btn-outline" data-modal-open="tpl-duke-plus-plus">Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Gravity Falls -->
         <article class="card reveal" data-category="games">
           <div class="thumb">
             <img src="assets/icons/gravityfalls.png" alt="Gravity Falls cover art" loading="lazy">
@@ -618,6 +663,22 @@
   <p>A cartoon 3D 1-4 player co-op delivery driving game built in Unity 6 and URP (79 commits, 250 scripts). Features 30 structured levels across 11 archetypes, Harbour City (580x500m island), Moon &amp; Toyland worlds, 5 game modes, 3 dedicated race circuits, fragile cargo physics (impact, tilt, handling, spoil), breakable props, stunt combos, custom HLSL toon shaders, Blender Python generators, Diamonds shop, and 60 FPS Android optimization (120 LODs + baked occlusion + OpenGL ES 3).</p>
   <p><strong>Devlogs:</strong> Follow the full 21-part engineering series in the <a href="article.html?slug=delivery-chaos" style="text-decoration:underline; font-weight:700;">Dev Journal</a>.</p>
   <div class="card-tags"><span class="tag tag-accent">Unity 6</span><span class="tag tag-accent">Co-op</span><span class="tag tag-accent">HLSL Toon</span><span class="tag tag-accent">Blender</span></div>
+</template>
+
+<template id="tpl-last-60">
+  <div class="thumb"></div>
+  <h3>The Last 60 Seconds</h3>
+  <p>A 25-minute first-person painterly story game shipped v1.0.0 across 77 commits for Jam for the Planet ("Everything Has a Cost!"). Features five coastal town districts, six original residents, seven paid jobs, tactile clock and gauge puzzles, escalating sacrifice costs that muffle sound and alter the town, a hand-drawn map journal, automated placement &amp; dialogue checkers, and three distinct endings.</p>
+  <p><strong>Devlogs:</strong> Read the 12-part build log in the <a href="article.html?slug=the-last-60-seconds" style="text-decoration:underline; font-weight:700;">Dev Journal</a>.</p>
+  <div class="card-tags"><span class="tag tag-accent">Unity 6</span><span class="tag tag-accent">Narrative</span><span class="tag tag-accent">Painterly Shaders</span><span class="tag tag-accent">Game Jam</span></div>
+</template>
+
+<template id="tpl-duke-plus-plus">
+  <div class="thumb"></div>
+  <h3>Duke++ Compiler &amp; VM</h3>
+  <p>A custom programming language featuring a complete 4-phase C++ compiler pipeline (lexer, recursive-descent parser, three-address bytecode generator, and byte-addressed Virtual Machine) paired with a live, dependency-free browser playground featuring syntax highlighting, smart indentation, a built-in formatter, and chunked async VM execution with an infinite-loop Stop guard.</p>
+  <p><strong>Devlogs:</strong> Follow the 9-part compiler journal in the <a href="article.html?slug=duke-plus-plus" style="text-decoration:underline; font-weight:700;">Dev Journal</a>.</p>
+  <div class="card-tags"><span class="tag tag-accent">C++</span><span class="tag tag-accent">Compiler</span><span class="tag tag-accent">Bytecode VM</span><span class="tag tag-accent">Web Playground</span></div>
 </template>
 
 <template id="tpl-gravity-falls">
